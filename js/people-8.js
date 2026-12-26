@@ -45,6 +45,7 @@
     /* thinner, and in black; a shawl for the street */
     grushenkaUp: () => give(CAST.grushenkaBlack(), { hanky: F('hanky'), bundle: B('bundle', { at: [2, -16], z: -4.2 }), cards: F('cards', { at: [2, -26], rot: 180 }), pie: F('pie', { at: [2, -16] }), notes: F('notes', { at: [4, -28], rot: 90, scale: 0.8, spot: PINK }), letter: F('letter', { at: [4, -26], rot: 180 }) }),
     maximovNap: () => give(CAST.maximovCap(), { hanky: F('hanky', { spot: '#8fb6dc' }), cards: F('cards', { at: [2, -26], rot: 180 }) }),
+    alyoshaNight: () => give(CAST.alyoshaOut(), { letter: F('envelope', { at: [4, -24], scale: 0.62 }) }), // in his hat, with the note from Lise
     /* "is it that little girl they've sent?" (XI.1) */
     polesGirl: () => give(CAST.nastya(), { parcel: F('bundle', { at: [2, -18], scale: 0.8 }), shawl: { box: [-60, 20, 120, 110], on: 'torso', at: [0, 0], z: 3.6, draw(p) { p.piece(blob([[-30, 118], [-6, 128], [24, 118], [30, 84], [8, 62, 1], [-8, 66], [-34, 60, 1], [-36, 92]]), { tone: 0.35, dir: 70, puff: 9, edge: 2.4 }); } } }),
     alyoshaSits: () => give(CAST.alyoshaCoat(), { hat: B('hat', { at: [2, -26] }), pie: F('pie', { at: [2, -16] }), letter: F('envelope', { at: [4, -24], scale: 0.62 }), towelHand: F('towel', { at: [2, -14] }) }),

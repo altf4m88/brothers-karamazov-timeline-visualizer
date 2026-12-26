@@ -246,5 +246,113 @@
   const nothing = () => put(-6, FULL, p => p.piece(rect(-13, 0, 26, 12.4), { tone: 0.05, dir: 0 }));
   function twovisits() { return { flats: [nothing(), ...dayParlour(), ...boudoirFront()], floor: FL.wood(71, 0.42) }; }
 
-  Object.assign(KT.SETS, { homecoming, funeral, hospital, secondvisit, letterroom, twovisits });
+  /* ---------- XI.3: Lise's room by the last daylight, with what she tells: a house on fire, the compote, Ivan, and the devils of her dream ---------- */
+  function demonroom() {
+    const s = KT.SETS.liseroom({ night: false }), f = s.flats;
+    f.push(put(-4.9, [-1.2, 1.8, 2.2, 1.0], p => { p.piece(blob([[-0.72, 2.12, 1], [-0.6, 2.26], [0.42, 2.26], [0.56, 2.12, 1]]), { tone: 0.5, dir: 0, puff: 0.08, edge: 0.05 }); p.piece(blob([[-0.44, 2.22, 1], [-0.42, 2.5], [-0.1, 2.6], [0.22, 2.5], [0.26, 2.22, 1]]), { tone: 0.42, dir: 80, puff: 0.14, edge: 0.05 }); }, { id: 'lhat' }));
+    f.push(pinned(-2.2, 6.0, 3.3, 2.3, 'lfire', (p, x, y, w, h) => { // "I keep wanting to set fire to the house."
+      p.piece(rect(x, y, w, h), { tone: 0.05, dir: 0, edge: 0.04 }); p.piece(rect(x + 0.95, y + 0.1, 1.5, 1.0), { tone: 0.5, dir: 0, edge: 0.05 }); p.piece(poly([[x + 0.8, y + 1.1], [x + 2.6, y + 1.1], [x + 1.7, y + 1.7]]), { tone: 0.3, dir: 90, edge: 0.05 }); for (const a of [1.12, 1.62, 2.1]) p.piece(rect(x + a, y + 0.42, 0.24, 0.36), { tone: 1, dir: 90, edge: 0.03 });
+    }, -3.9), put(-3.86, [-2.2, 6.0, 3.3, 2.3], p => { for (const [x, y, k] of [[-1.1, 7.0, 0.5], [-0.75, 7.5, 0.62], [-0.45, 7.7, 0.8], [-0.1, 7.5, 0.66], [0.3, 7.0, 0.5], [-0.95, 6.5, 0.36], [0.1, 6.5, 0.4]]) p.piece(blob([[x - 0.26 * k, y - 0.1, 1], [x - 0.32 * k, y + 0.3 * k], [x - 0.06, y + 0.95 * k, 1], [x + 0.1 * k, y + 0.5 * k], [x + 0.3 * k, y + 0.62 * k, 1], [x + 0.28 * k, y - 0.1, 1]]), { tone: 1, dir: 90, edge: 0.04 }); }, { id: 'lflame', self: 0.9, spot: '#ff9d45', spotK: 0.9 }));
+    f.push(pinned(-2.2, 6.0, 3.3, 2.3, 'lcompote', (p, x, y, w, h) => { // "eating pineapple compote"
+      p.piece(rect(x, y, w, h), { tone: 0.16, dir: 0, edge: 0.04 }); p.piece(rect(x, y, w, 0.4), { tone: 0.8, dir: 0, edge: 0.04 }); p.piece(blob([[x + 1.0, y + 1.25, 1], [x + 1.12, y + 0.82], [x + 1.65, y + 0.68], [x + 2.18, y + 0.82], [x + 2.3, y + 1.25, 1]]), { tone: 0.95, dir: 0, puff: 0.12, edge: 0.05 }); p.piece(rect(x + 1.6, y + 0.4, 0.12, 0.3), { tone: 1, edge: 0.04 }); p.piece(oval(x + 1.66, y + 0.38, 0.4, 0.07), { tone: 1, edge: 0.04 });
+      for (const [a, b] of [[1.3, 1.34], [1.66, 1.42], [2.02, 1.34], [1.48, 1.56], [1.84, 1.58]]) { p.piece(oval(x + a, y + b, 0.2, 0.13), { tone: 1, dir: 0, edge: 0.05 }); p.cut(oval(x + a, y + b, 0.06, 0.04), { tone: 0.1 }); } p.line(open([[x + 2.1, y + 1.4], [x + 2.75, y + 2.05]]), 0.08, 1); p.piece(oval(x + 2.8, y + 2.1, 0.13, 0.09), { tone: 1, edge: 0.04 });
+    }, -3.9));
+    f.push(pinned(-2.2, 6.0, 3.3, 2.3, 'livan', (p, x, y, w, h) => { // "He answered, laughed, got up and went away."
+      p.piece(rect(x, y, w, h), { tone: 0.85, dir: 0, edge: 0.04 }); p.piece(rect(x + 1.7, y, 1.1, 2.05), { tone: 0.03, dir: 90, edge: 0.05 }); p.piece(rect(x + 1.56, y, 0.16, 2.2), { tone: 1, dir: 90, edge: 0.04 }); p.piece(rect(x + 2.8, y, 0.16, 2.2), { tone: 1, dir: 90, edge: 0.04 });
+      p.piece(blob([[x + 0.86, y, 1], [x + 0.78, y + 0.8], [x + 0.82, y + 1.36], [x + 1.24, y + 1.46], [x + 1.5, y + 1.2], [x + 1.46, y + 0.6], [x + 1.62, y, 1]]), { tone: 0.24, dir: 84, puff: 0.18, edge: 0.06 }); p.piece(blob([[x + 1.0, y + 1.5], [x + 0.96, y + 1.82], [x + 1.2, y + 1.98], [x + 1.44, y + 1.8], [x + 1.4, y + 1.52]]), { tone: 1, dir: 0, edge: 0.05 }); p.piece(blob([[x + 0.92, y + 1.72], [x + 0.98, y + 2.02], [x + 1.28, y + 2.06], [x + 1.46, y + 1.9], [x + 1.14, y + 1.86]]), { tone: 0.2, dir: 40, edge: 0.03 });
+      p.line(open([[x + 1.02, y + 1.6], [x + 0.92, y + 1.66], [x + 0.98, y + 1.74]]), 0.05); for (const [a, b] of [[0.7, 1.95], [0.55, 1.7], [0.62, 1.42]]) p.line(open([[x + a, y + b], [x + a - 0.24, y + b + (b - 1.7) * 0.5]]), 0.05);
+    }, -3.9));
+    for (const [id, k, m, z] of [['ldevA', 1.05, 1, -3.7], ['ldevB', 0.8, 1, -5.6], ['ldevC', 0.9, -1, -4.4], ['ldevD', 1.15, -1, -3.8], ['ldevE', 0.75, -1, -5.6], ['ldevF', 0.85, 1, -3.5], ['ldevG', 1.0, -1, -4.2]]) f.push(put(z, [-2.2, 0, 4.4, 3.4], p => imp(p, 0, 0, k, m), { id, self: 0.3 }));
+    f.push(put(-3.55, [-5.1, 1.6, 1.0, 2.2], p => { candlestick(p, -4.6, 1.7, 0.9); }, { id: 'lcandle' }), { ...flames([[-4.6, 2.66, 0.9]], -3.5), id: 'lcflame' });
+    return s;
+  }
+  const DEMONS = { ldevA: [-7.0, 0], ldevB: [-5.0, 3.2], ldevC: [-0.7, 0], ldevD: [2.3, 0], ldevE: [-1.1, 3.2], ldevF: [-5.0, 0], ldevG: [3.9, 0] };
+  /* where the devils of the dream are: [second, how far in]; 0 = away, 1 = close to her */
+  KT.demons = (...keys) => Object.fromEntries(Object.entries(DEMONS).map(([id, [x, y]], i) => [id, keys.map(([t, k], n) => { const late = n ? 0.1 * (i % 3) : 0, side = x < -3 ? -1 : 1; return [t + late, k <= 0 ? { x: x + side * 1.5, y: -12 } : { x: x + side * 1.5 * (1 - k), y: y + (k > 0.9 ? 0.2 : 0), r: side * (k > 0.9 ? 0.16 : -0.08) }]; })]));
+
+  /* ---------- XI.4: the prison gate at dusk, the room for visitors, and the mine that Dmitri imagines beneath it ---------- */
+  function gateFront() {
+    const f = [{ ...skyFlat('dusk', { seed: 61 }), z: -3.97, id: 'jsky' }, dark('jdark', 0.9, 3.4, 5.8, -3.94)];
+    f.push(put(-3.6, FULL, p => { const r = seeded(63);
+      p.piece(rect(-13, 0, 26, 9.4), { tone: 0.42, dir: 0 }); for (let j = 0; j < 17; j++) for (let i = 0; i < 24; i++) if (r() > 0.16) p.piece(rect(-13 + i * 1.12 + (j % 2) * 0.56, 0.1 + j * 0.55, 1.06, 0.5), { tone: 0.36 + r() * 0.2, dir: (r() - 0.5) * 8, puff: 0.07, edge: 0.04 }); p.piece(rect(-13, 9.3, 26, 0.36), { tone: 0.95, dir: 0, puff: 0.1, edge: 0.06 });
+      for (const [x, lit] of [[-10.4, 0], [-7.0, 1], [-3.6, 0], [5.4, 1], [8.8, 0]]) { p.piece(rect(x - 0.2, 5.8, 2.0, 2.3), { tone: 0.9, dir: 90, puff: 0.1, edge: 0.06 }); p.piece(rect(x, 6.0, 1.6, 1.9), { tone: lit ? 1 : 0.05, dir: 90, edge: 0.04 }); for (let i = 1; i < 4; i++) p.piece(rect(x + i * 0.4 - 0.05, 6.0, 0.1, 1.9), { tone: lit ? 0.04 : 0.7, edge: 0.02 }); p.piece(rect(x, 6.9, 1.6, 0.1), { tone: lit ? 0.04 : 0.7, edge: 0.02 }); }
+      p.piece(blob([[0.7, 0, 1], [0.7, 5.2, 1], [1.4, 6.3], [2.5, 6.7], [3.6, 6.3], [4.3, 5.2, 1], [4.3, 0, 1]]), { tone: 0.88, dir: 90, puff: 0.14, edge: 0.07 }); p.piece(blob([[1.2, 5.2, 1], [1.7, 5.9], [2.5, 6.2], [3.3, 5.9], [3.8, 5.2, 1]]), { tone: 0.3, dir: 90, edge: 0.05 }); p.hole(rect(1.2, 0, 2.6, 5.2));
+    }, { id: 'jwall' }));
+    f.push(put(-3.56, [1.2, 0, 2.6, 5.2], p => { boards(p, 1.2, 0, 2.6, 5.2, { n: 6, vertical: true, dir: 90, tone: 0.5, r: seeded(4) }); for (const y of [0.6, 2.6, 4.5]) { p.piece(rect(1.25, y, 2.5, 0.24), { tone: 0.95, dir: 0, puff: 0.06, edge: 0.05 }); for (let i = 0; i < 6; i++) p.piece(oval(1.45 + i * 0.42, y + 0.12, 0.06), { tone: 0.3, edge: 0.02 }); } p.piece(rect(2.9, 3.3, 0.6, 0.7), { tone: 0.03, edge: 0.06 }); }, { id: 'jdoor', hinge: 3.8 }));
+    f.push(put(-3.4, [-1.1, 5.4, 1.8, 2.2], p => { p.line(open([[0.6, 7.0], [-0.5, 7.0], [-0.5, 6.7]]), 0.1, 0.95, 0); }, { id: 'jarm' }), put(-3.38, [-1.1, 5.5, 1.2, 1.4], p => p.piece(blob([[-0.58, 6.7], [-0.72, 6.3], [-0.9, 5.95, 1], [-0.1, 5.95, 1], [-0.28, 6.3], [-0.42, 6.7]]), { tone: 0.95, dir: 90, puff: 0.14, edge: 0.05 }), { id: 'jbell' }), put(-3.39, [-0.7, 2.6, 0.4, 3.5], p => { p.line(open([[-0.5, 6.0], [-0.5, 3.0]]), 0.06, 0.95, 90); p.piece(oval(-0.5, 2.92, 0.12), { tone: 1, puff: 0.06, edge: 0.04 }); }, { id: 'jcord' }));
+    f.push(put(-3.3, [4.4, 5.4, 1.8, 2.2], p => { p.line(open([[4.5, 7.2], [5.3, 7.2], [5.3, 6.9]]), 0.1, 0.95, 0); p.piece(poly([[4.9, 6.8], [5.7, 6.8], [5.55, 5.8], [5.05, 5.8]]), { tone: 0.5, dir: 90, edge: 0.05 }); p.piece(poly([[4.8, 6.8], [5.8, 6.8], [5.3, 7.2]]), { tone: 0.95, dir: 0, edge: 0.05 }); }, { id: 'jlamp' }), { ...flames([[5.3, 5.98, 1.1]], -3.26), id: 'jflame' });
+    f.push(put(-3.44, [-7.9, 0, 3.4, 7.2], p => { p.piece(poly([[-7.7, 5.6], [-4.7, 5.6], [-6.2, 7.0]]), { tone: 0.95, dir: 0, puff: 0.12, edge: 0.06 }); p.piece(rect(-7.5, 0, 2.6, 5.7), { tone: 0.95, dir: 90, edge: 0.06 }); for (let i = 0; i < 5; i++) p.piece(poly([[-7.5, 0.2 + i * 1.15], [-4.9, 0.8 + i * 1.15], [-4.9, 1.35 + i * 1.15], [-7.5, 0.75 + i * 1.15]].map(([x, y]) => [x, Math.min(5.7, y)])), { tone: 0.12, dir: 0 }); p.piece(rect(-7.1, 0, 1.8, 5.1), { tone: 0.03, dir: 90, edge: 0.05 }); }, { id: 'jbox' })); // the sentry's box
+    f.push(earth('jfloor', 65, 0.42, -3.7));
+    return f;
+  }
+  FRONT.gate = ['jsky', 'jdark', 'jwall', 'jdoor', 'jarm', 'jbell', 'jcord', 'jlamp', 'jflame', 'jbox'];
+  function mine() {
+    const f = [put(-9.4, [-13, 0, 26, 7], p => p.piece(rect(-13, 0, 26, 7), { tone: 0.08, dir: 30 }))];
+    f.push(put(-8.2, [-11, 0, 22, 5], p => { const r = seeded(17); for (let i = 0; i < 100; i++) { const x = -11 + r() * 22, y = r() * 4.6, s = 0.5 + r() * 0.8; p.piece(blob([[x - s, y, 1], [x - s * 0.4, y + s * 0.5, 1], [x + s * 0.6, y + s * 0.4, 1], [x + s, y - s * 0.1, 1], [x + s * 0.1, y - s * 0.4, 1]]), { tone: 0.2 + r() * 0.34, dir: r() * 180, puff: 0.14, edge: 0.05 }); } }));
+    f.push(put(-6.4, [-10, 0, 20, 5], p => { for (const x of [-7.6, -3.4, 2.6, 7.2]) { p.piece(rect(x, 0, 0.42, 4.1), { tone: 0.85, dir: 90, puff: 0.18, edge: 0.07 }); p.piece(rect(x - 0.6, 3.95, 1.6, 0.36), { tone: 0.95, dir: 0, puff: 0.12, edge: 0.06 }); } }));
+    f.push(put(-4.9, [-13, -0.6, 26, 7], p => { const r = seeded(29); p.piece(rect(-13, -0.6, 26, 7), { tone: 0.2, dir: 0 }); // the earth, cut through
+      for (let i = 0; i < 130; i++) { const x = -13 + r() * 26, y = -0.4 + r() * 6.6, s = 0.45 + r() * 0.75; p.piece(blob([[x - s, y + r() * 0.2, 1], [x - s * 0.4, y + s * 0.55, 1], [x + s * 0.5, y + s * 0.5, 1], [x + s, y, 1], [x + s * 0.3, y - s * 0.45, 1], [x - s * 0.6, y - s * 0.4, 1]]), { tone: 0.24 + r() * 0.24, dir: r() * 180, puff: 0.16, edge: 0.06 }); }
+      p.hole(blob([[-9.0, -0.8, 1], [-9.2, 1.4], [-8.2, 3.0], [-6.0, 3.6], [-3.0, 3.95], [0, 3.8], [3.4, 3.98], [6.4, 3.6], [8.4, 2.9], [9.2, 1.2], [9.0, -0.8, 1]])); }));
+    f.push(put(-4.7, [-7, 0, 14, 1.2], p => { for (let i = 0; i < 62; i++) { const x = -6.2 + i * 0.2, y = 0.42 + Math.abs(Math.sin((x + 6.2) * 0.78)) * -0.3; p.line(oval(x, y + 0.06, i % 2 ? 0.13 : 0.06, i % 2 ? 0.07 : 0.05), 0.04, 1); } }, { id: 'mchain', self: 0.2 })); // "Oh, yes, we shall be in chains"
+    f.push(put(-3.74, [-12, -0.2, 24, 1.4], p => { const r = seeded(31); for (let i = 0; i < 60; i++) { const s = i % 2 ? 1 : -1, x = s * (5.2 + r() * 6), y = r() * 0.1, w = 0.3 + r() * 0.4; p.piece(blob([[x - w, y, 1], [x - w * 0.5, y + w * 0.8, 1], [x + w * 0.6, y + w * 0.7, 1], [x + w, y, 1]]), { tone: 0.3 + r() * 0.4, dir: r() * 180, puff: 0.12, edge: 0.06 }); } }));
+    return f;
+  }
+  function prisonvisit() {
+    const f = [...mine(), ...gateFront(), ...prisonFront()];
+    f.push(put(-3.0, [0.8, 0, 1.6, 2.4], p => { p.piece(blob([[1.75, 0.02, 1], [1.62, 0.5], [1.26, 1.62, 1], [1.12, 1.68], [1.2, 1.44], [1.44, 0.44]]), { tone: 0.16, dir: 80, puff: 0.08, edge: 0.05 }); p.line(open([[1.16, 1.64], [1.06, 1.9], [1.2, 2.04], [1.34, 1.94]]), 0.08, 0.9, 80); }, { id: 'zumb' })); // Rakitin's umbrella
+    f.push(put(-3.92, [-5.6, 4.6, 1.8, 3.2], p => { p.piece(oval(-4.8, 6.0, 0.62, 0.7), { tone: 1, dir: 90 }); p.cut(oval(-4.8, 6.0, 0.26, 0.32), { tone: 0.5 }); }, { id: 'zlant', self: 1, spot: '#ffc766' })); // "There's the superintendent shouting in the yard."
+    f.push(put(-3.46, [-5, -0.2, 10, 4.6], p => { for (let i = 0; i < 11; i++) { const a = 2.62 - i * 0.21; p.piece(poly([[Math.cos(a) * 0.5, 0.05 + Math.sin(a) * 0.3], [Math.cos(a) * 4.4 - 0.14, 0.1 + Math.sin(a) * 3.9], [Math.cos(a) * 4.4 + 0.14, 0.1 + Math.sin(a) * 3.9]]), { tone: 1, dir: a * 57 }); } }, { self: 0.8, spot: '#ffd98a', spotK: 0.7, id: 'zhymn' })); // the hymn rises through the floor
+    f.push(pinned(2.6, 6.0, 3.6, 2.4, 'zship', (p, x, y, w, h) => { // Ivan's plan: escape, and America
+      p.piece(rect(x, y, w, h), { tone: 0.9, dir: 0, edge: 0.04 }); p.piece(rect(x, y, w, 0.7), { tone: 0.3, dir: 0 }); for (let i = 0; i < 5; i++) p.line(open([[x + 0.1 + i * 0.72, y + 0.42], [x + 0.36 + i * 0.72, y + 0.54], [x + 0.66 + i * 0.72, y + 0.42]]), 0.05, 1);
+      p.piece(poly([[x + 0.5, y + 1.0], [x + 3.1, y + 1.0], [x + 2.8, y + 0.52], [x + 0.8, y + 0.52]]), { tone: 0.12, dir: 0, edge: 0.05 }); p.piece(rect(x + 1.0, y + 1.0, 1.5, 0.22), { tone: 0.95, dir: 0, edge: 0.04 }); p.piece(rect(x + 1.6, y + 1.2, 0.3, 0.66), { tone: 0.2, dir: 90, edge: 0.04 }); for (const [a, b, k] of [[1.6, 1.98, 0.16], [1.28, 2.1, 0.2], [0.86, 2.14, 0.22]]) p.piece(oval(x + a, y + b, k, k * 0.7), { tone: 0.5, puff: 0.06, edge: 0.04 }); for (const a of [2.66, 2.88]) { p.piece(oval(x + a, y + 1.38, 0.07), { tone: 0.1 }); p.piece(poly([[x + a - 0.08, y + 1.0], [x + a + 0.08, y + 1.0], [x + a + 0.04, y + 1.32], [x + a - 0.04, y + 1.32]]), { tone: 0.1, edge: 0.02 }); }
+    }));
+    return { flats: f, floor: FL.road(33) };
+  }
+
+  /* ---------- XI.5: the stairs of Katerina's house, "dimly lighted by a Chinese lantern", her room, and the street with its lamp-posts ---------- */
+  function stairsFront() {
+    const f = [put(-3.98, [6.0, 3.4, 3.4, 6.2], p => p.piece(rect(6.0, 3.4, 3.4, 6.2), { tone: 0.95, dir: 90 }), { id: 'hdark', self: 0.5, spot: '#ffd9a0', spotK: 0.5 })], U = x => Math.max(0, Math.min(4, (x + 2.2) * 0.5556));
+    f.push(put(-3.6, FULL, p => { paper(p, -13, 0, 26, 12.4, { tone: 0.5, motif: 'stripe', dado: 0, step: 0.9, r: seeded(67) }); picture(p, -6.8, 4.6, 1.7, 2.1, 2); picture(p, 2.4, 7.6, 1.3, 1.6, 0);
+      p.piece(rect(6.3, 4.0, 2.6, 5.2), { tone: 0.95, dir: 90, puff: 0.1, edge: 0.06 }); p.hole(rect(6.6, 4.0, 2.0, 4.9)); }, { id: 'hwall' }));
+    f.push(put(-3.56, [6.6, 4.0, 2.0, 4.9], p => door(p, 6.6, 4.0, 2.0, 4.9, { tone: 0.7 }), { id: 'hdoor', hinge: 8.6 }));
+    f.push(put(-3.5, [-2.6, 0, 16, 4.4], p => { // the stairs, and the landing
+      const pts = [[-2.2, 0]]; for (let i = 0; i < 10; i++) pts.push([-2.2 + i * 0.72, 0.4 * (i + 1)], [-2.2 + (i + 1) * 0.72, 0.4 * (i + 1)]); p.piece(poly([...pts, [13, 4.0], [13, 0]]), { tone: 0.42, dir: 90, puff: 0.1, edge: 0.07 }); for (let i = 0; i < 10; i++) p.piece(rect(-2.32 + i * 0.72, 0.4 * (i + 1) - 0.12, 0.88, 0.14), { tone: 1, dir: 0, edge: 0.04 }); p.piece(rect(4.9, 3.86, 8.4, 0.18), { tone: 1, dir: 0, edge: 0.05 }); p.piece(rect(6.2, 0.2, 5.6, 3.2), { tone: 0.24, dir: 90, edge: 0.05 });
+    }, { id: 'hstairs' }));
+    f.push(put(-2.3, [-3.4, -0.2, 16.6, 6], p => { // the banister, nearer to us than the people
+      for (let i = 0; i <= 20; i++) { const x = -2.4 + i * 0.37; p.piece(rect(x - 0.05, U(x) - 0.1, 0.1, 1.24), { tone: 0.8, dir: 90, edge: 0.03 }); } for (let i = 0; i < 16; i++) p.piece(rect(5.3 + i * 0.48, 3.9, 0.1, 1.24), { tone: 0.8, dir: 90, edge: 0.03 }); p.piece(poly([[-2.6, 1.02], [5.0, 5.12], [5.0, 5.34], [-2.6, 1.24]]), { tone: 1, dir: 28, puff: 0.05, edge: 0.05 }); p.piece(rect(5.0, 5.1, 8, 0.22), { tone: 1, dir: 0, puff: 0.05, edge: 0.05 }); p.piece(rect(-2.86, 0, 0.34, 1.6), { tone: 0.95, dir: 90, puff: 0.08, edge: 0.05 }); p.piece(oval(-2.69, 1.74, 0.24), { tone: 1, puff: 0.12, edge: 0.05 });
+    }, { id: 'hrail' }));
+    f.push(put(-3.2, [-1.6, 5.4, 3.2, 7], p => { p.line(open([[0, 12.2], [0, 8.5]]), 0.05, 0.9, 90); for (const y of [6.3, 8.36]) p.piece(rect(-0.42, y, 0.84, 0.18), { tone: 0.3, dir: 0, edge: 0.05 }); p.line(open([[0, 6.3], [0, 5.9]]), 0.05, 0.9, 90); for (const x of [-0.08, 0, 0.08]) p.line(open([[x * 0.5, 5.95], [x * 1.6, 5.5]]), 0.04, 0.95, 90); }, { id: 'hcord' }));
+    f.push(put(-3.18, [-1.4, 6.3, 2.8, 2.3], p => { p.piece(blob([[-0.4, 6.44], [-0.98, 6.9], [-1.1, 7.42], [-0.98, 7.94], [-0.4, 8.38], [0.4, 8.38], [0.98, 7.94], [1.1, 7.42], [0.98, 6.9], [0.4, 6.44]]), { tone: 1, dir: 0, edge: 0.05 }); for (const k of [0.34, 0.72]) for (const s of [-1, 1]) p.line(open([[s * 0.4 * k, 6.46], [s * 1.08 * k, 7.42], [s * 0.4 * k, 8.36]]), 0.05); p.piece(blob([[-0.5, 7.1], [-0.2, 7.5], [-0.5, 7.86], [0.1, 7.7], [0.5, 7.92], [0.3, 7.44], [0.5, 7.02], [0, 7.2]]), { tone: 0.1, dir: 0, edge: 0.03 }); }, { id: 'hlamp', self: 0.8, spot: '#ff9d6b', spotK: 0.75 })); // the Chinese lantern
+    f.push(frontFloor('hfloor', 47, 0.5));
+    return f;
+  }
+  FRONT.stairs = ['hdark', 'hwall', 'hdoor', 'hstairs', 'hrail', 'hcord', 'hlamp'];
+  const lampPost = (id, x) => [put(-3.3, [x - 1.8, 0, 3.6, 9.2], p => { const q = l => l.map(([a, b, k]) => [x + a, b, k]); p.piece(blob(q([[-0.52, 0, 1], [-0.42, 0.45], [-0.17, 0.8], [-0.13, 5.4, 1], [0.13, 5.4, 1], [0.17, 0.8], [0.42, 0.45], [0.52, 0, 1]])), { tone: 0.8, dir: 90, puff: 0.12, edge: 0.06 }); for (const y of [1.4, 4.9]) p.piece(rect(x - 0.28, y, 0.56, 0.2), { tone: 1, dir: 0, puff: 0.06, edge: 0.05 }); p.line(open(q([[-0.75, 4.6], [0.75, 4.6]])), 0.12, 0.95, 0); p.piece(poly(q([[-0.52, 5.4], [0.52, 5.4], [0.8, 6.7], [-0.8, 6.7]])), { tone: 0.95, dir: 90, edge: 0.07 }); for (const s of [-1, 1]) p.line(open(q([[s * 0.17, 5.4], [s * 0.27, 6.7]])), 0.06); p.piece(poly(q([[-1.0, 6.7], [1.0, 6.7], [0.3, 7.24], [0, 7.64], [-0.3, 7.24]])), { tone: 0.75, dir: 0, puff: 0.1, edge: 0.06 }); }, { id, self: 0.1 }), { ...flames([[x, 5.55, 2.2]], -3.26), id: id + 'L' }];
+  const scraps = (id, z, sd, n) => put(z, [-1.6, -1.6, 3.2, 3.2], p => { const r = seeded(sd); for (let i = 0; i < n; i++) { const x = (r() - 0.5) * 2.6, y = (r() - 0.5) * 2.6, a = r() * 3, c = Math.cos(a), t = Math.sin(a), w = 0.12 + r() * 0.12; p.piece(poly([[-w, -w * 0.8], [w, -w], [w * 0.8, w], [-w * 0.7, w * 0.7]].map(([u, v]) => [x + u * c - v * t, y + u * t + v * c])), { tone: 1, dir: a * 57, edge: 0.04 }); } }, { id, self: 0.6 });
+  /* a long street that slides past two people walking: lamp-posts 17 and 37 units along it, Ivan's gate 59 units along it */
+  function longStreet() {
+    const f = [{ ...skyFlat('night', { seed: 45, stars: 30 }), z: -3.97, id: 'vsky' }], glow = [[], [], []];
+    f.push(put(-3.9, [-13.6, 0, 40, 7.4], p => { const r = seeded(3); for (const [x, w, h, rows] of [[-13, 5, 4.0, 2], [-7.6, 4.6, 5.0, 2], [-2.4, 3.8, 3.4, 1], [2.0, 4.8, 4.6, 2], [7.4, 5, 3.8, 1], [13, 4.6, 4.8, 2], [18, 5.2, 3.6, 1], [24, 2.4, 4.4, 2]]) house(p, x, w, h, { cols: 3, rows, roof: 1.3, tone: 0.24, stone: w < 5, r }); }, { id: 'vfar' }));
+    const row = (id, i, x0, x1, seed, draw) => f.push(put(-3.74, [x0, 0, x1 - x0, 10], p => { const r = seeded(seed); draw(p, r); p.piece(rect(x0, 0, x1 - x0, 0.24), { tone: 0.5, dir: 0, puff: 0.08, edge: 0.05 }); }, { id }));
+    row('vA', 0, -13.6, 13, 16, (p, r) => { glow[0].push(...house(p, -9.6, 7.0, 5.6, { cols: 3, rows: 2, stone: true, tone: 0.44, roof: 1.6, lit: [3, 4, 5], r })); fence(p, -2.4, 4.8, 2.3, { tone: 0.36, r }); tree(p, 1.6, 7.0, { lean: 0.5, tone: 0.34, r }); glow[0].push(...house(p, 5.0, 6.2, 3.4, { cols: 3, rows: 1, tone: 0.34, roof: 1.5, lit: [1], r })); });
+    row('vB', 1, 13, 40, 18, (p, r) => { fence(p, 13, 18.6, 2.2, { tone: 0.34, r }); glow[1].push(...house(p, 18.8, 6.4, 4.8, { cols: 3, rows: 2, stone: true, tone: 0.42, roof: 1.4, lit: [2], r })); fence(p, 25.2, 31.0, 2.5, { tone: 0.36, r }); tree(p, 27.4, 8.0, { lean: -0.6, tone: 0.32, r }); glow[1].push(...house(p, 31.2, 4.4, 3.2, { cols: 2, rows: 1, tone: 0.34, roof: 1.4, lit: [], r })); });
+    row('vC', 2, 40, 68, 22, (p, r) => { fence(p, 40, 47.6, 2.3, { tone: 0.34, r }); glow[2].push(...house(p, 47.8, 7.2, 5.8, { cols: 4, rows: 2, stone: true, tone: 0.46, roof: 1.6, lit: [6], r })); // the fine house, the gate, and the lodge behind it
+      boards(p, 55.4, 0, 3.0, 4.2, { n: 7, vertical: true, dir: 90, tone: 0.4, r }); for (const x of [55.0, 58.4]) { p.piece(rect(x, 0, 0.5, 5.0), { tone: 0.75, dir: 90, puff: 0.12, edge: 0.06 }); p.piece(rect(x - 0.14, 4.9, 0.78, 0.3), { tone: 1, dir: 0, edge: 0.05 }); } p.piece(rect(56.8, 0, 0.1, 4.2), { tone: 0.04 }); fence(p, 58.9, 61.4, 2.5, { tone: 0.36, r }); glow[2].push(...house(p, 61.4, 5.4, 3.4, { cols: 3, rows: 1, tone: 0.36, roof: 1.4, lit: [], r })); });
+    glow.forEach((g, i) => f.push(...glowFlat(g, -3.73).map(q => ({ ...q, id: 'vglow' + 'ABC'[i] }))));
+    f.push(...lampPost('vpostA', 17), ...lampPost('vpostB', 37));
+    f.push(put(-3.4, [58.4, 2.4, 1.6, 3.0], p => { p.line(open([[58.9, 4.9], [59.5, 4.9], [59.5, 4.6]]), 0.09, 0.95, 0); p.line(open([[59.5, 4.6], [59.5, 3.2]]), 0.05, 0.95, 90); p.piece(oval(59.5, 3.1, 0.13), { tone: 1, puff: 0.06, edge: 0.04 }); p.piece(blob([[59.3, 4.62], [59.18, 4.2, 1], [59.82, 4.2, 1], [59.7, 4.62]]), { tone: 1, dir: 90, puff: 0.08, edge: 0.05 }); }, { id: 'vbell' }));
+    f.push(scraps('vbitsA', -2.7, 5, 8), scraps('vbitsB', -2.6, 8, 8), scraps('vbitsC', -2.5, 12, 7), earth('vfloor', 69, 0.34, -3.7));
+    return f;
+  }
+  FRONT.longStreet = ['vsky', 'vfar', 'vA', 'vB', 'vC', 'vglowA', 'vglowB', 'vglowC', 'vpostA', 'vpostAL', 'vpostB', 'vpostBL', 'vbell'];
+  function lampstreet() {
+    const f = [...nightRoom().map((q, i) => (i === 6 ? { ...q, id: 'kbeam' } : q)), ...stairsFront(), ...longStreet()];
+    f.push(pinned(4.4, 6.0, 3.4, 2.4, 'kbow', (p, x, y, w, h) => { // "that I bowed down to the ground for that money!"
+      p.piece(rect(x, y, w, h), { tone: 0.86, dir: 0, edge: 0.04 }); p.piece(rect(x, y, w, 0.34), { tone: 0.42, dir: 0, edge: 0.03 }); p.piece(blob([[x + 0.3, y + 0.3, 1], [x + 0.24, y + 0.8], [x + 0.6, y + 1.06], [x + 1.1, y + 0.9], [x + 1.5, y + 0.62], [x + 1.62, y + 0.34], [x + 1.3, y + 0.28, 1]]), { tone: 0.08, dir: 30, puff: 0.12, edge: 0.05 }); p.piece(oval(x + 1.62, y + 0.44, 0.2, 0.17), { tone: 1, dir: 0, edge: 0.04 }); p.piece(blob([[x + 1.46, y + 0.5], [x + 1.56, y + 0.68], [x + 1.8, y + 0.62], [x + 1.7, y + 0.5]]), { tone: 0.1, edge: 0.03 });
+      for (const a of [2.42, 2.72]) p.piece(rect(x + a, y + 0.3, 0.2, 0.86), { tone: 0.05, dir: 90, edge: 0.04 }); p.piece(blob([[x + 2.3, y + 1.1, 1], [x + 2.34, y + 1.8], [x + 2.6, y + 1.94], [x + 2.96, y + 1.84], [x + 3.02, y + 1.1, 1]]), { tone: 0.24, dir: 84, puff: 0.14, edge: 0.05 }); p.piece(oval(x + 2.62, y + 2.12, 0.18, 0.2), { tone: 1, dir: 0, edge: 0.04 }); p.piece(rect(x + 2.44, y + 2.22, 0.4, 0.12), { tone: 0.05, edge: 0.03 });
+    }, -3.9));
+    return { flats: f, floor: FL.wood(51, 0.7) };
+  }
+
+  Object.assign(KT.SETS, { homecoming, funeral, hospital, secondvisit, letterroom, twovisits, demonroom, prisonvisit, lampstreet });
 })();
