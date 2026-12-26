@@ -70,7 +70,7 @@
         const m = cue.moves && cue.moves[u.id] ? track(cue.moves[u.id], time) : {}, go = still ? 0 : t;
         let x = m.x || 0, y = m.y || 0, r = m.r || 0;
         if (u.near && view.phone) x -= Math.sign(u.home.x) * u.near; // closer to the middle on a narrow screen
-        if (u.drift) x += ((go * u.drift.v) % u.drift.every + u.drift.every) % u.drift.every - u.drift.every;
+        if (u.drift) { const e = u.drift.every, d = ((go * u.drift.v) % e + e) % e - e; if (u.drift.fall) { y -= d + e; x += (d + e) * (u.drift.slant || 0); } else x += d; } // fall: rain, a plate taller than what is seen of it by one repeat
         if (u.jog) { const p = go * u.jog.rate + (u.jog.phase || 0); y += Math.abs(Math.sin(p)) * u.jog.up * run; r += Math.sin(p * 2) * (u.jog.tip || 0) * run; }
         const w = m.w ?? 1, hx = u.hinge ?? u.home.x;
         u.mesh.position.set(hx + (u.home.x - hx) * w + x, u.home.y + y, u.home.z); u.mesh.rotation.z = r; if (u.hinge !== undefined) u.mesh.scale.x = u.k * w;
@@ -84,8 +84,9 @@
     const snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ size: 0.36, color: new THREE.Color().setRGB(0.95, 0.94, 0.9), map: (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.beginPath(); g.arc(16, 16, 14, 0, 7); g.fill(); return new THREE.CanvasTexture(c); })(), alphaTest: 0.5 }));
     snow.frustumCulled = false; snow.visible = false; scene.add(snow);
     function stepSnow(cue, dt, t) {
-      snow.visible = !!cue.snow && setIn > 0.5; if (!snow.visible || still) return;
-      const w = cue.snow === true ? 0.25 : cue.snow;
+      const s = cue.snow, some = !!s && typeof s === 'object'; // { from, to, w }: it snows only then
+      snow.visible = !!s && setIn > 0.5 && (!some || (state.time >= s.from && state.time < s.to)); if (!snow.visible || still) return;
+      const w = s === true ? 0.25 : some ? s.w : s;
       for (let i = 0; i < SNOW; i++) { let y = snowPos[i * 3 + 1] - snowV[i] * dt, x = snowPos[i * 3] - w * dt * (1 + snowV[i]) + Math.sin(t * 0.8 + i) * dt * 0.25; if (y < 0) { y += 14; } if (x < -15) x += 30; snowPos[i * 3] = x; snowPos[i * 3 + 1] = y; }
       snowGeo.attributes.position.needsUpdate = true;
     }
@@ -271,10 +272,17 @@
 
     /* ---------- camera ---------- */
     const look = { yaw: 0, pitch: 0, tx: 0, ty: 0, hx: 0, hy: 0, zoom: 1, tz: 1 };
+    /* cam: one move { from, to: [x, y, zoom], over: [a, b] }, or a path [[second, x, y, zoom], ...] for a long scene that has to look here and there */
+    function sight(c, time) {
+      if (!c.path) { const k = ease((time - c.over[0]) / (c.over[1] - c.over[0])); return c.from.map((q, i) => lerp(q, c.to[i], k)); }
+      const p = c.path; let i = 1; while (i < p.length && time > p[i][0]) i++;
+      if (i >= p.length || time <= p[0][0]) return (i >= p.length ? p[p.length - 1] : p[0]).slice(1);
+      const k = ease((time - p[i - 1][0]) / (p[i][0] - p[i - 1][0])); return p[i].slice(1).map((q, j) => lerp(p[i - 1][j + 1], q, k));
+    }
     function frameCamera(cue, time) {
-      const c = cue.cam, k = still ? 1 : ease((time - c.over[0]) / (c.over[1] - c.over[0]));
-      const z = lerp(c.from[2], c.to[2], k) * look.zoom, d = view.h / 2 / Math.tan(Math.PI / 12) / z;
-      const cx = view.phone ? (cue.phonePan ? track(cue.phonePan.map(q => [q[0], { x: q[1] }]), still ? 1e9 : time).x : cue.phoneX || 0) : lerp(c.from[0], c.to[0], k), base = view.phone && view.h > 9.8 ? -1.0 + view.h / 2 / z : lerp(c.from[1], c.to[1], k) + (view.h - 9.7) / 2 / z; // extra height goes above, the floor stays where it is
+      const [ax, ay, az] = sight(cue.cam, still ? 1e9 : time);
+      const z = az * look.zoom, d = view.h / 2 / Math.tan(Math.PI / 12) / z;
+      const cx = view.phone ? (cue.phonePan ? track(cue.phonePan.map(q => [q[0], { x: q[1] }]), still ? 1e9 : time).x : cue.phoneX || 0) : ax, base = view.phone && view.h > 9.8 ? -1.0 + view.h / 2 / z : ay + (view.h - 9.7) / 2 / z; // extra height goes above, the floor stays where it is
       look.yaw += (look.tx + look.hx - look.yaw) * 0.08; look.pitch += (look.ty + look.hy - look.pitch) * 0.08; look.zoom += (look.tz - look.zoom) * 0.1;
       const T = [cx, base, -3.2], r = d + 3.2;
       camera.position.set(T[0] + Math.sin(look.yaw) * r, T[1] + Math.sin(look.pitch) * r, T[2] + Math.cos(look.yaw) * Math.cos(look.pitch) * r);
