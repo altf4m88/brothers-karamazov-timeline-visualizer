@@ -393,6 +393,11 @@ const EVENTS = [
     text: 'Ivan knows that he is ill. He keeps a wet towel on his head and tells his guest that he does not exist. The guest is charming. He complains of rheumatism, and dreams of becoming a merchant’s fat wife and lighting candles in church. But he knows where it hurts. You will go to court tomorrow, he says, and you do not even know why, because you do not believe in virtue.',
     why: 'This devil is the part of Ivan that he is ashamed of: clever, vain and second-rate. If the visitor is real, there is a God as well. If he is not, Ivan is losing his mind. He cannot afford either on the night before he has to tell the truth.',
     quote: 'You are my hallucination. You are the incarnation of myself, but only of one side of me.', cite: 'Ivan to the devil (XI.9)' },
+  { id: 'n10b', era: 'nov', when: 'Midnight', title: 'Alyosha puts Ivan to bed', ref: 'XI.10', place: 'Ivan’s lodgings', chars: ['iv', 'al'], timing: 'stated',
+    line: 'Alyosha brings the news that Smerdyakov has hanged himself. Ivan already knows: the visitor told him. But the towel is dry, and nobody has been there. He raves and paces until he collapses. Alyosha puts him to bed and stays the night.',
+    text: 'Ivan cannot let go of his visitor. “I should be awfully glad to think that it was he and not I,” he says. He is ashamed that he may be going to court only to be praised for it. Alyosha wets the towel, sits down beside him and watches over him for two hours. Then he lies down on a sofa in his clothes.',
+    why: 'Smerdyakov is dead, so nobody is left who could confirm what Ivan has to say. Alyosha believes that he will go to court all the same. He sees Ivan’s illness as the struggle of a proud man with his conscience.',
+    quote: 'God will conquer!', cite: 'Alyosha’s thought as he falls asleep (XI.10)' },
   // ---- The trial
   { id: 't1', era: 'trial', when: '10 a.m.', title: 'The trial opens', ref: 'XII.1–2', place: 'The district court', chars: ['dm', 'al', 'gr', 'ka'], timing: 'stated',
     line: 'The case is talked about all over Russia, and the court is packed. Dmitri strides in, dressed like a dandy, and pleads not guilty to the murder. The prosecutor is sure of his man. A famous lawyer has come from Petersburg to defend him.',
