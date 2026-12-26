@@ -97,4 +97,5 @@
     /* with the ikon round his neck: "Let me put it on your neck myself" (VIII.3) */
     dmitriIkon: () => dm({ glove: true, props: { ikon: { ...PROPS.neckIkon, on: 'torso', at: [22, 104], z: 1.6, scale: 1.05, spot: '#f1d58a' } } }),
   });
+  KT.overcoat = overcoat;
 })();

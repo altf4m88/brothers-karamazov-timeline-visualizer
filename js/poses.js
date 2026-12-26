@@ -82,6 +82,15 @@
   const drive = (keys, R, ids = ['coachBack', 'coach', 'horse']) => Object.fromEntries([...ids.map(k => [k, keys.map(([t, x]) => [t, { x }])]), ...['wheelA', 'wheelB'].map((k, i) => [k, keys.map(([t, x]) => [t, { x, r: -x / R[i] }])])]);
   /* several flats that move as one: a front room hauled up, a cloth let down */
   const lift = (ids, ...keys) => Object.fromEntries(ids.map(k => [k, keys]));
+  /* Rooms that follow one another like the cars of a paternoster: the old one goes up, the new one comes out of the floor right behind it.
+     Each: [ids, floor id, second it comes (0: there from the start), second it goes (0: stays), { doors: { id: [[second, width], ...] }, drop: true when it comes from above, again: second at which it is let down once more }]. */
+  const RISE = 12.6, TRIP = 1.4;
+  const rooms = (...list) => { const o = {}; for (const [ids, floor, came, went, { doors = {}, again, drop } = {}] of list) {
+    const y = [...(came ? drop ? [[0, 30], [came - 0.01, 30], [came, RISE], [came + TRIP, 0]] : [[0, -30], [came - 0.01, -30], [came, -RISE], [came + TRIP, 0]] : [[0, 0]]), ...(went ? [[went, 0], [went + TRIP, RISE], [went + TRIP + 0.01, 30]] : []), ...(again ? [[again - 0.01, 30], [again, RISE], [again + TRIP, 0]] : [])];
+    for (const id of ids) if (!doors[id]) o[id] = y.map(([t, v]) => [t, { y: v }]);
+    for (const id in doors) { const w = doors[id], at = t => { let v = w[0][1]; for (const [T, W] of w) if (T <= t) v = W; return v; }; o[id] = [...y.map(([t, v]) => [t, { y: v, w: at(t) }]), ...w.filter(([T]) => !y.some(([t]) => t === T)).map(([T, W]) => { let v = y[0][1]; for (const [t, Y] of y) if (t <= T) v = Y; return [T, { y: v, w: W }]; })].sort((a, b) => a[0] - b[0]); }
+    if (floor) o[floor] = [...(came ? [[0, { y: -0.4 }], [came + (drop ? TRIP - 0.41 : 0), { y: -0.4 }], [came + (drop ? TRIP - 0.4 : 0.01), {}]] : [[0, {}]]), ...(went ? [[went, {}], [went + 0.01, { y: -0.4 }]] : []), ...(again ? [[again + TRIP - 0.41, { y: -0.4 }], [again + TRIP - 0.4, {}]] : [])];
+  } return o; };
   const GOLD = [1, 0.72, 0.34], DAY = [1, 0.97, 0.9], COLD = [0.74, 0.83, 1], DAWN = [1, 0.8, 0.74], DUSK = [1, 0.62, 0.36], SNOWY = [0.93, 0.96, 1];
   const L = {
     lamp: (at, k = 1.6, reach = 3.4, o = {}) => ({ at, k, reach, color: GOLD, flicker: 0.07, ...o }),
@@ -89,5 +98,5 @@
     side: (k = 1.1, color = DAY, at = [-8, 7, 1], reach = 9, o = {}) => ({ at, k, reach, color, ...o }),
     night: [0.78, 0.85, 1, 0.09], dim: [1, 0.92, 0.82, 0.12], room: [1, 0.95, 0.88, 0.18], day: [1, 0.98, 0.94, 0.26], grey: [0.92, 0.95, 1, 0.26],
   };
-  Object.assign(KT, { POSE, P, A, M, beat, walk, deep, drive, lift, L, HUES: { GOLD, DAY, COLD, DAWN, DUSK, SNOWY } });
+  Object.assign(KT, { POSE, P, A, M, beat, walk, deep, drive, lift, rooms, RISE, TRIP, L, HUES: { GOLD, DAY, COLD, DAWN, DUSK, SNOWY } });
 })();

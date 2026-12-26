@@ -247,10 +247,10 @@
     return f;
   }
   /* Grushenka's drawing-room: "the big, hard, clumsy sofa, with a mahogany back"; "two white down pillows"; "furniture in the fashion of 1820" (VII.3) */
-  function parlourFront() {
+  function parlourFront({ wet = false } = {}) { // wet: one sees the weather through the window
     const f = [];
     f.push(put(-3.6, FULL, p => {
-      paper(p, -13, 0, 26, 12.4, { tone: 0.42, motif: 'flower', dado: 1.7, r: seeded(2) }); window_(p, -0.5, 3.2, 2.2, 3.7, { night: true, panes: [2, 3] }); p.piece(rect(-1.5, 7.5, 4.2, 0.2), { tone: 1, dir: 0, puff: 0.08, edge: 0.05 });
+      paper(p, -13, 0, 26, 12.4, { tone: 0.42, motif: 'flower', dado: 1.7, r: seeded(2) }); window_(p, -0.5, 3.2, 2.2, 3.7, { night: true, panes: [2, 3], shut: !wet }); if (wet) { p.piece(rect(0.55, 3.2, 0.1, 3.7), { tone: 0.6, dir: 90, edge: 0.03 }); for (const y of [4.4, 5.64]) p.piece(rect(-0.5, y, 2.2, 0.09), { tone: 0.6, dir: 0, edge: 0.03 }); } p.piece(rect(-1.5, 7.5, 4.2, 0.2), { tone: 1, dir: 0, puff: 0.08, edge: 0.05 });
       mirror(p, 3.35, 3.7, 1.6, 2.4); picture(p, -5.0, 5.0, 1.6, 1.9, 1); icon(p, -7.9, 5.6, 1.1, 1.45);
       p.piece(rect(5.95, 0, 2.9, 5.7), { tone: 0.85, dir: 90, puff: 0.12, edge: 0.06 }); p.hole(rect(6.25, 0, 2.3, 5.4));
     }, { id: 'pwall' }), put(-3.98, [5.6, 0, 4.4, 6.4], p => p.piece(rect(5.6, 0, 4.4, 6.4), { tone: 0.05, dir: 90 }), { id: 'pdark' }));
