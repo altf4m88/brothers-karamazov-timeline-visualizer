@@ -54,16 +54,17 @@
   /* One actor directed by places on the stage (its own x). Keys, in order:
        [second, place, ...poses]                     there at that second
        ['walk' | 'run', second, place, ...poses]     steps from the last place, arriving then; 'walk+' and 'run+' keep the arms of the pose on the way
+       ['borne', second, place, ...poses]            carried there, in that pose, in step with the people who walk
      He turns the way he goes. `turn` (1 right, -1 left), `z` (depth, added to the actor's own) and `h` (the height of the ground: a step, a bridge, a slope) hold until the next change. */
-  const STEPS = { walk: [0.42, 'walkA', 'walkB'], run: [0.22, 'stride', 'strideB'] }, ARMS = ['torso', 'head', 'armF', 'foreF', 'handF', 'armB', 'foreB', 'handB'];
+  const STEPS = { walk: [0.42, 'walkA', 'walkB'], run: [0.22, 'stride', 'strideB'], borne: [0.42] }, ARMS = ['torso', 'head', 'armF', 'foreF', 'handF', 'armB', 'foreB', 'handB'];
   function M(who, z, o, ...keys) {
     const size = o.size ?? 1.2, play = []; let t = 0, x = 0, turn = 1, dz = 0, dh = 0;
     const put = (T, X, { h, ...p }, flow) => { play.push([T, { ...p, y: (p.y || 0) + dh / size * 100, x: X / size * 100, turn, z: dz }, flow]); t = T; x = X; };
     for (const k of keys) {
-      if (typeof k[0] === 'number') { const p = P(...k.slice(2)); if (play.length && (p.turn ?? turn) !== turn && k[0] - t > 0.45) put(k[0] - 0.3, k[1], p); turn = p.turn ?? turn; dz = p.z ?? dz; dh = p.h ?? dh; put(k[0], k[1], p); continue; } // he turns quickly, at the end
+      if (typeof k[0] === 'number') { const p = P(...k.slice(2)); const first = play.length && (p.turn ?? turn) !== turn && k[0] - t > 0.45; dz = p.z ?? dz; if (first) put(k[0] - 0.3, k[1], p); turn = p.turn ?? turn; dh = p.h ?? dh; put(k[0], k[1], p); continue; } // he turns quickly, at the end
       const [how, T, X, ...ps] = k, p = P(...ps), [beat, a, b] = STEPS[how.replace('+', '')], n = Math.max(2, Math.round((T - t) / beat)), t0 = t, x0 = x, z0 = dz, z1 = p.z ?? dz, h0 = dh, h1 = p.h ?? dh, keep = how.endsWith('+') ? Object.fromEntries(ARMS.filter(j => j in p).map(j => [j, p[j]])) : {};
       turn = p.turn ?? (X < x0 ? -1 : X > x0 ? 1 : turn);
-      for (let i = 1; i <= n; i++) { dz = z0 + (z1 - z0) * i / n; dh = h0 + (h1 - h0) * i / n; put(t0 + (T - t0) * i / n, x0 + (X - x0) * i / n, i < n ? P(i % 2 ? a : b, keep, { y: i % 2 ? 4 : 0 }) : p, 1); }
+      for (let i = 1; i <= n; i++) { dz = z0 + (z1 - z0) * i / n; dh = h0 + (h1 - h0) * i / n; put(t0 + (T - t0) * i / n, x0 + (X - x0) * i / n, i < n && a ? P(i % 2 ? a : b, keep, { y: i % 2 ? 4 : 0 }) : p, 1); }
     }
     /* the bandaged finger is on his left hand: the far one when he faces right, the near one when he faces left */
     if (BITTEN.includes(who)) {
@@ -86,8 +87,9 @@
      Each: [ids, floor id, second it comes (0: there from the start), second it goes (0: stays), { doors: { id: [[second, width], ...] }, drop: true when it comes from above, again: second at which it is let down once more }]. */
   const RISE = 12.6, TRIP = 1.4;
   const rooms = (...list) => { const o = {}; for (const [ids, floor, came, went, { doors = {}, again, drop } = {}] of list) {
-    const y = [...(came ? drop ? [[0, 30], [came - 0.01, 30], [came, RISE], [came + TRIP, 0]] : [[0, -30], [came - 0.01, -30], [came, -RISE], [came + TRIP, 0]] : [[0, 0]]), ...(went ? [[went, 0], [went + TRIP, RISE], [went + TRIP + 0.01, 30]] : []), ...(again ? [[again - 0.01, 30], [again, RISE], [again + TRIP, 0]] : [])];
-    for (const id of ids) if (!doors[id]) o[id] = y.map(([t, v]) => [t, { y: v }]);
+    const from = low => [...(came ? drop ? [[0, 30], [came - 0.01, 30], [came, RISE], [came + TRIP, 0]] : [[0, -30], [came - 0.01, -30], [came, low], [came + TRIP, 0]] : [[0, 0]]), ...(went ? [[went, 0], [went + TRIP, RISE], [went + TRIP + 0.01, 30]] : []), ...(again ? [[again - 0.01, 30], [again, RISE], [again + TRIP, 0]] : [])];
+    const y = from(-RISE), tall = from(-18); // a sky is taller than the stage: it starts further down, or its upper third would be there at once
+    for (const id of ids) if (!doors[id]) o[id] = (/sky$/.test(id) ? tall : y).map(([t, v]) => [t, { y: v }]);
     for (const id in doors) { const w = doors[id], at = t => { let v = w[0][1]; for (const [T, W] of w) if (T <= t) v = W; return v; }; o[id] = [...y.map(([t, v]) => [t, { y: v, w: at(t) }]), ...w.filter(([T]) => !y.some(([t]) => t === T)).map(([T, W]) => { let v = y[0][1]; for (const [t, Y] of y) if (t <= T) v = Y; return [T, { y: v, w: W }]; })].sort((a, b) => a[0] - b[0]); }
     if (floor) o[floor] = [...(came ? [[0, { y: -6 }], [came + (drop ? TRIP - 0.41 : 0), { y: -6 }], [came + (drop ? TRIP - 0.4 : 0.01), {}]] : [[0, {}]]), ...(went ? [[went, {}], [went + 0.01, { y: -6 }]] : []), ...(again ? [[again + TRIP - 0.41, { y: -6 }], [again + TRIP - 0.4, {}]] : [])];
   } return o; };

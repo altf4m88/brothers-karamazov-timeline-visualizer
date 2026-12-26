@@ -299,7 +299,7 @@
       for (let i = 0; i < 130; i++) { const x = -13 + r() * 26, y = -0.4 + r() * 6.6, s = 0.45 + r() * 0.75; p.piece(blob([[x - s, y + r() * 0.2, 1], [x - s * 0.4, y + s * 0.55, 1], [x + s * 0.5, y + s * 0.5, 1], [x + s, y, 1], [x + s * 0.3, y - s * 0.45, 1], [x - s * 0.6, y - s * 0.4, 1]]), { tone: 0.24 + r() * 0.24, dir: r() * 180, puff: 0.16, edge: 0.06 }); }
       p.hole(blob([[-9.0, -0.8, 1], [-9.2, 1.4], [-8.2, 3.0], [-6.0, 3.6], [-3.0, 3.95], [0, 3.8], [3.4, 3.98], [6.4, 3.6], [8.4, 2.9], [9.2, 1.2], [9.0, -0.8, 1]])); }));
     f.push(put(-4.7, [-7, 0, 14, 1.2], p => { for (let i = 0; i < 62; i++) { const x = -6.2 + i * 0.2, y = 0.42 + Math.abs(Math.sin((x + 6.2) * 0.78)) * -0.3; p.line(oval(x, y + 0.06, i % 2 ? 0.13 : 0.06, i % 2 ? 0.07 : 0.05), 0.04, 1); } }, { id: 'mchain', self: 0.2 })); // "Oh, yes, we shall be in chains"
-    f.push(put(-3.74, [-12, -0.2, 24, 1.4], p => { const r = seeded(31); for (let i = 0; i < 60; i++) { const s = i % 2 ? 1 : -1, x = s * (5.2 + r() * 6), y = r() * 0.1, w = 0.3 + r() * 0.4; p.piece(blob([[x - w, y, 1], [x - w * 0.5, y + w * 0.8, 1], [x + w * 0.6, y + w * 0.7, 1], [x + w, y, 1]]), { tone: 0.3 + r() * 0.4, dir: r() * 180, puff: 0.12, edge: 0.06 }); } }));
+    f.push(put(-3.74, [-12, -0.2, 24, 1.4], p => { const r = seeded(31); for (let i = 0; i < 60; i++) { const s = i % 2 ? 1 : -1, x = s * (5.2 + r() * 6), y = r() * 0.1, w = 0.3 + r() * 0.4; p.piece(blob([[x - w, y, 1], [x - w * 0.5, y + w * 0.8, 1], [x + w * 0.6, y + w * 0.7, 1], [x + w, y, 1]]), { tone: 0.3 + r() * 0.4, dir: r() * 180, puff: 0.12, edge: 0.06 }); } }, { id: 'mstones' })); // away while the prison stands in front: one would see them through its door
     return f;
   }
   function prisonvisit() {

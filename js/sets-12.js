@@ -44,7 +44,7 @@
   /* ---------- June 1878: "not 35 versts but 60 ... not 60 but 120, and not by the post road ... one team of three horses, and that one has to stop and be fed" (his letter of 29 June) ---------- */
   const GO = ['otGa', 'otGb', 'otGc'], STAND = ['otSa', 'otSb', 'otSc'], CART = ['otCb', 'otCf'], DEEP = 1.3; // the same cart as in the troika scenes, further back, so that a wall can come down in front of it
   function optina() {
-    const f = [{ ...skyFlat('day', { seed: 101 }), id: 'otsky' }], r = seeded(27);
+    const f = [{ ...skyFlat('day', { seed: 101 }), id: 'otsky' }, { ...skyFlat('night', { seed: 103, stars: 60 }), z: -11.9, id: 'otnight' }], r = seeded(27);
     f.push(put(-10.6, [-15, 0, 46, 5.4], p => { p.piece(blob([[-15, 0, 1], [-15, 3.2, 1], [-7, 3.8], [2, 3.1], [11, 3.9], [21, 3.2], [31, 3.7, 1], [31, 0, 1]]), { tone: 0.6, dir: 80, puff: 0.3, edge: 0.05 }); for (let i = 0; i < 150; i++) { const x = -14.6 + r() * 45, y = 0.4 + r() * 2.4; p.line(open([[x, y], [x + 0.8 + r() * 1.4, y + 0.06]]), 0.05, r() > 0.5 ? 0.95 : 0.15, 0); } }, { id: 'otfar' }));
     f.push(put(-9.8, [-10, 0, 26, 9.4], p => { // the monastery behind its white wall
       p.piece(rect(-6.4, 1.9, 18.6, 2.1), { tone: 1, dir: 0, puff: 0.1, edge: 0.07 }); for (let i = 0; i < 14; i++) p.piece(rect(-5.9 + i * 1.3, 2.3, 0.6, 0.9), { tone: 0.72, dir: 90, edge: 0.04 });

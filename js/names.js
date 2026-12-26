@@ -16,7 +16,8 @@
       return { who, el, w: 0, h: 0 };
     });
   }
-  const cross = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  /* What it costs a label to lie across a face or another label: much more than any move; and where it cannot be helped, the less of it the better. */
+  const cross = (a, b) => { const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y); return w > 0 && h > 0 ? 400 + 200 * w * h / (a.w * a.h) : 0; };
   /* A label hangs over its own head and gives way, sideways or upwards, to other faces and other labels. */
   function place(heads) {
     const W = box.clientWidth, faces = heads.filter(h => h.on).map(h => ({ who: h.who, x: h.cx - h.r * 0.8, y: h.cy - h.r, w: h.r * 1.6, h: h.r * 2 })), done = [];
@@ -24,10 +25,10 @@
       const h = heads.find(q => q.who === t.who); t.on = !!h?.on; if (!t.on) continue;
       if (!t.w) { t.w = t.el.offsetWidth; t.h = t.el.offsetHeight; }
       const top = Math.min(h.y, h.cy - h.r * 0.9) - 5, block = [...faces.filter(f => f.who !== t.who), ...done], most = Math.max(0, t.w / 2 - 10); let best = null;
-      for (let up = 0; up <= 150; up += 6) for (const dx of [0, -0.5, 0.5, -1, 1]) {
-        const x = Math.max(4, Math.min(W - t.w - 4, h.cx - t.w / 2 + dx * most)), y = Math.max(4, top - t.h - up), q = { x, y, w: t.w, h: t.h, up: top - t.h - y };
+      for (let up = 0; up <= 150; up += 6) for (const dx of [0, -0.5, 0.5, -1, 1, -1.6, 1.6]) { // the last two: six pixels further, for two heads close together at the top edge
+        const x = Math.max(4, Math.min(W - t.w - 4, h.cx - t.w / 2 + (Math.abs(dx) > 1 ? Math.sign(dx) * (most + 6) : dx * most))), y = Math.max(4, top - t.h - up), q = { x, y, w: t.w, h: t.h, up: top - t.h - y };
         const mine = Math.abs(x + t.w / 2 - h.cx), stray = heads.some(f => f.on && f.who !== t.who && Math.abs(x + t.w / 2 - f.cx) < mine + 12 && f.cy > y && f.cy - f.r - y - t.h < 46); // it would seem to belong to the neighbour
-        const cost = up + Math.abs(dx) * 14 + (stray ? 60 : 0) + (t.best && Math.abs(t.best.up - up) < 7 && t.best.dx === dx ? -9 : 0) + block.reduce((n, b) => n + (cross(q, b) ? 400 : 0), 0);
+        const cost = up + Math.abs(dx) * 14 + (stray ? 60 : 0) + (t.best && Math.abs(t.best.up - up) < 7 && t.best.dx === dx ? -9 : 0) + block.reduce((n, b) => n + cross(q, b), 0);
         if (!best || cost < best.cost) best = { ...q, cost, dx, up };
       }
       t.best = best; done.push({ x: best.x - 3, y: best.y - 2, w: t.w + 6, h: t.h + 4 });
