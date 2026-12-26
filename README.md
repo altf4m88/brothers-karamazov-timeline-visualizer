@@ -29,7 +29,7 @@ Three.js and the typeface load from a CDN, so it needs a connection.
 | `js/engrave.js` | The engraving renderer |
 | `js/puppets.js`, `js/people*.js`, `js/poses.js` | The puppets, the cast and the poses |
 | `js/sets*.js` | The scenery (`sets-5.js`: the introductions) |
-| `js/cues*.js` | What happens in each scene, what is from the book and what is invented (`cues-5.js`: the introductions, `cues-6.js`: the trial, `cues-7.js`: the Epilogue) |
+| `js/cues*.js` | What happens in each scene, what is from the book and what is invented (`cues-5.js`: the introductions, `cues-6.js`: the trial, `cues-7.js`: the Epilogue, `cues-8.js`: the author's own years) |
 | `js/stage.js` | Set changes, light, strings and camera |
 | `js/sound.js`, `js/ui.js` | The sounds; the captions, chart, search, bookmark and tour |
 | `js/names.js` | The names over the puppets and the People room |

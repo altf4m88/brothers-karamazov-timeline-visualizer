@@ -325,58 +325,6 @@
         ...[[-4.4, -5.0, 1], [-2.7, -3.4, 1], [4.6, -3.3, -1], [6.2, -5.1, -1]].map(([x, z, face], i) => A((i % 2 ? 'sinnerB#' : 'sinner#') + (i + 2), x, z, { size: 1.05, face, on: [9.4, 99], quiet: [0, 11] }, ...throb(9.4 + i * 0.13, 28.3, 0.9, ['rejoice', { y: -270 + i * 12, armF: 150 }], ['rejoice', { y: -244 + i * 12, armF: 128, head: 18 }]))),
       ],
     },
-
-    /* ==================== The author's years ==================== */
-    f1: {
-      set: 'cot', length: 5.0, cam: cam(0.6, 4.3, 1, 1.6, 3.9, 1.16, 0.8, 4.6), phoneX: 3.0,
-      amb: [...COLD, 0.15], lights: [L.side(1.0, SNOWY, [-2, 8, -3], 11), L.lamp([-4.3, 3.4, -2.8], 1.2, 4.2), L.fill(1.2, COLD, [1, 7, 4], 11)],
-      moves: { thread: [[0, { y: 17 }], [2.2, { y: 17 }], [4.6, { y: 0 }]] },
-      book: ['Outside the novel. Dostoevsky’s son Alyosha died in May 1878, not yet three years old, after an epileptic seizure.', 'The hero of the novel he began that summer has the boy’s name.'],
-      ours: 'The room, the toy, and the green string.',
-      cast: [
-        A('dostoevsky', 2.6, -4.4, { size: 1.22 }, [0, 'kneel', { torso: -14, head: -16, armF: 50, foreF: 40, armB: 44, foreB: 40 }], [2.4, 'kneel', { torso: -26, head: -22, armF: 60, foreF: 30, armB: 54, foreB: 30 }], [5.0, 'kneel', { torso: -28, head: -24, armF: 60, foreF: 30, armB: 54, foreB: 30 }]),
-      ],
-    },
-    f2: {
-      set: 'optina', length: 5.6, cam: cam(0, 4.3, 1, 0.4, 4.2, 1.08, 0.6, 5), phonePan: [[0, -4.8], [5.0, -1.4]],
-      amb: L.day, lights: [L.side(1.2, DAY, [8, 11, 2], 14), L.fill(0.7, DAY, [-6, 7, 6], 12)],
-      moves: Object.fromEntries(['nag', 'cartA', 'cartB'].map(k => [k, [[0, { x: -3.2 }], [5.6, { x: 0.6 }]]])),
-      book: ['Outside the novel. In June 1878, a month after the boy’s death, Dostoevsky travelled to the monastery of Optina Pustyn with the young philosopher Vladimir Solovyov.', 'There he met the elder Amvrosy, one of the models for Zosima.'],
-      ours: 'The cart and the pines. The monastery does stand across a river, at the edge of a pine forest.',
-      cast: [
-        { ...A('dostoevskyHat', -5.1, -5.0, { y: 1.5, size: 1.02 }, [0, 'sit', { y: -96, x: -314, head: -14, armF: 40, foreF: 60 }], [2.8, 'sit', { y: -96, x: -128, head: -12, armF: 40, foreF: 60 }], [5.6, 'sit', { y: -96, x: 59, head: 6, armF: 40, foreF: 60 }]), jog: { rate: 5, up: 0.05, phase: 1 } },
-        { ...A('solovyov', -3.7, -4.9, { y: 1.5, size: 1.06 }, [0, 'sit', { y: -96, x: -302, torso: 4 }], [2.0, 'sit', 'talk2', { y: -96, x: -174 }], [3.6, 'sit', { y: -96, x: -72, torso: 2, armF: 80, foreF: 20 }], [5.6, 'sit', { y: -96, x: 57, torso: -2, armF: 90, foreF: 10 }]), jog: { rate: 5, up: 0.05, phase: 1 } },
-      ],
-    },
-    f3: {
-      set: 'press', length: 6.0, cam: cam(0, 4.5, 1, 0.3, 4.3, 1.08, 0.8, 5), phonePan: [[0, -1.6], [3.0, -0.8], [5.0, 2.6]],
-      amb: L.room, lights: [L.side(1.2, DAY, [-7, 9, 1], 13), L.lamp([0, 5.6, -2.8], 1.2, 6, { flicker: 0.02 }), L.fill(0.6, DAY, [6, 7, 5], 12)],
-      moves: { platen: throb(0, 5.6, 0.7, [{ y: 0 }], [{ y: -0.42 }]), bar: throb(0, 5.6, 0.7, [{ x: 0, r: 0 }], [{ x: -0.5, y: -0.16, r: 0.03 }]) },
-      book: ['Outside the novel. It ran in The Russian Messenger, Mikhail Katkov’s Moscow monthly, from January 1879 to November 1880.', 'The first instalments were in print before the last ones were written.'],
-      ours: 'A hand press, for the look of it: a big monthly of 1879 was printed on larger machines.',
-      cast: [
-        A('printer', -4.9, -4.0, { size: 1.2 }, ...throb(0, 5.6, 0.7, ['offer', { armF: 84, foreF: 10, armB: 78, foreB: 14, torso: -10 }], ['offer', { armF: 74, foreF: 40, armB: 70, foreB: 40, torso: 12, x: -10 }])),
-        A('printerSheet', 3.7, -4.3, { size: 1.16, face: -1 }, [0, 'offer', { armF: 80, foreF: 30 }], [2.0, 'lookDown', { armF: 70, foreF: 60 }], [3.4, 'lookDown', { armF: 74, foreF: 60 }], [4.4, 'raise', { armF: 126, foreF: 10 }], [6.0, 'raise', { armF: 130, foreF: 10 }]),
-        A('printerBoy', 6.3, -4.4, { size: 1.12 }, [0, 'stand', { x: -300 }], [3.4, 'stand', { x: -140, y: -3000 }], [3.41, 'stand', { x: -140, y: -3000 }], [6.0, 'stand', { y: -3000 }]),
-      ],
-    },
-    f4: {
-      set: 'prologue', length: 5.4, cam: cam(0, 4.4, 1, 0.5, 4.2, 1.1, 0.8, 5), phonePan: [[0, -1.8], [2.0, -1.2], [4.0, 0.7]],
-      amb: [...GOLD, 0.14], lights: [L.lamp([-1.6, 4.0, -2.2], 1.7, 6.0), L.lamp([3.2, 5.6, -2.6], 1.3, 5.2, { flicker: 0.02 }), L.fill(0.5, GOLD, [-5, 3, 3], 9)],
-      book: ['Fyodor’s “gloomy and tragic death, which happened thirteen years ago”. (I.1)', 'He never gives his name, but he is one of the neighbours: Fyodor was “well known in our district in his own day”. (I.1)'],
-      ours: 'His face, the candle and the toy town. The tally on the wall counts the thirteen years.',
-      cast: [
-        A('narrator', -3.0, -3.8, { size: 1.26 }, [0, 'stand', { armB: 34, foreB: 30, handB: -62, turn: -1 }], [0.6, 'stand', { armB: 34, foreB: 30, handB: -62, turn: -1 }], [0.85, 'stand', { armB: 34, foreB: 30, handB: -62, turn: 1 }], [1.6, 'talk', { armB: 34, foreB: 30, handB: -62 }], [2.4, 'offer', { armB: 34, foreB: 30, handB: -62, armF: 86 }], [3.8, 'point', { armB: 34, foreB: 30, handB: -62 }], [4.6, 'raise', { armB: 34, foreB: 30, handB: -62, armF: 70, foreF: 110, head: -4 }], [5.4, 'raise', { armB: 34, foreB: 30, handB: -62, armF: 70, foreF: 116, head: -6 }]),
-      ],
-    },
-    f5: {
-      set: 'lastdesk', length: 5.4, cam: cam(0, 4.6, 1, 0, 4.3, 1.14, 0.6, 5.2), phoneX: 0,
-      amb: [...COLD, 0.15], lights: [L.side(1.0, SNOWY, [0, 8, -5], 10), L.lamp([2.6, 4.0, -2.8], 1.4, 5.0, { fade: [[0.8, 1], [2.6, 0]] }), L.fill(0.8, COLD, [-3, 8, 4], 12)],
-      moves: Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7].map(i => [`str${i}`, [[0, { y: -1.2 }], [1.6 + i * 0.14, { y: -1.2 }], [2.0 + i * 0.14, { y: 0.35 }], [2.4 + i * 0.14, { y: -0.1 }], [2.8 + i * 0.14, { y: 0 }]]])),
-      book: ['Outside the novel. Dostoevsky died in St Petersburg on 9 February 1881 (28 January in the old calendar), less than three months after the last instalment.', 'He had said that this was only the first of two novels about Alyosha.'],
-      ours: 'The empty room and the slack strings.',
-      cast: [],
-    },
   });
   /* Running order: the novel's own time. A story told inside a scene plays just before that scene; Zosima tells his before he dies,
      Ivan's poem comes before its answer. The onion is the exception: it is what Grushenka says once Alyosha has called her sister. */

@@ -484,6 +484,4 @@
     },
   });
 
-  /* This file is loaded last: every scene that has a cue, in the order things happen. */
-  KT.PLATES = KT.ORDER.filter(e => KT.CUES[e.id]).map(e => e.id);
 })();

@@ -71,7 +71,8 @@
       for (let i = 1; i < keys.length; i++) if (time < keys[i][0]) { const d = keys[i][0] - keys[i - 1][0], k = d < JUMP ? 0 : ease((time - keys[i - 1][0]) / d), a = keys[i - 1][1], b = keys[i][1], o = {}; for (const n of ['x', 'y', 'r']) o[n] = lerp(a[n] || 0, b[n] || 0, k); o.w = lerp(a.w ?? 1, b.w ?? 1, k); return o; }
       return keys[keys.length - 1][1];
     };
-    const going = (cue, time) => (cue.stop ? 1 - Math.min(1, Math.max(0, (time - cue.stop[0]) / (cue.stop[1] - cue.stop[0]))) : 1); // stop: [from, to]: the horses are pulled up, nothing jogs any more
+    const upTo = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+    const going = (cue, time) => !cue.stop ? 1 : Array.isArray(cue.stop[0]) ? cue.stop.reduce((k, [a, b = 1e6]) => k * (1 - upTo(time, a, a + 0.5) * (1 - upTo(time, b, b + 0.5))), 1) : 1 - upTo(time, ...cue.stop); // stop: [from, to]: the horses are pulled up, nothing jogs any more; [[from, till], ...]: they stand still in between
     function moveFlats(cue, time, t) {
       const run = going(cue, time);
       for (const n of cur.nodes) {
@@ -117,7 +118,7 @@
     const HOUSE = 10.3, walls = [-1, 1].map(d => { const m = new THREE.Mesh(new THREE.PlaneGeometry(30, 60), new THREE.MeshBasicMaterial({ color: BLOCK })); m.position.z = 0.6; m.visible = false; frame.add(m); return { m, d }; });
 
     /* The front edge of the stage: whatever lies below the floor stays out of sight. */
-    const lip = new THREE.Mesh(new THREE.PlaneGeometry(80, 30), new THREE.MeshBasicMaterial({ color: BLOCK })); lip.position.set(0, -15.03, 0.27); scene.add(lip); // a cue with pit: true leaves it open
+    const lip = new THREE.Mesh(new THREE.PlaneGeometry(80, 30), new THREE.MeshBasicMaterial({ color: BLOCK })); lip.position.set(0, -14.965, 0.27); scene.add(lip); // as high as the front edge of the floors, so that nothing shows in between; a cue with pit: true leaves it open
 
     /* ---------- the front curtain ---------- */
     const veil = (() => { const p = KT.THEATRE.curtain(), m = new THREE.Mesh(new THREE.PlaneGeometry(p.w, p.h), KT.plateMaterial(THREE, lights, p, { freq: 13, self: 0.3, bump: 7, curve: 3, spot: '#a3262c', spotK: 0.62 })); m.position.z = 0.3; m.visible = false; frame.add(m); return { m, k: 0, to: 0 }; })(); // k: 0 up, 1 down
