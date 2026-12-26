@@ -1,4 +1,4 @@
-/* The two months, November, the trial, the epilogue. See cues.js for what a cue holds, poses.js for the shorthand. */
+/* The two months, November and the epilogue; the trial is in cues-6.js. See cues.js for what a cue holds, poses.js for the shorthand. */
 (() => {
   const KT = (window.KT ||= {});
   const { P, A, M, beat, walk, lift, rooms, also, RISE, L, HUES: { GOLD, DAY, COLD, DAWN, DUSK, SNOWY } } = KT;
@@ -526,97 +526,6 @@
       ],
     },
 
-    /* ==================== The trial ==================== */
-    t1: {
-      set: 'court', with: { view: 'wide' }, length: 6.4, cam: cam(-0.6, 4.7, 0.96, 0.6, 4.2, 1.1, 0.8, 5), phonePan: [[0, -4.0], [3.2, 2.2], [4.6, 4.2]],
-      amb: [...DAY, 0.26], lights: [L.side(1.3, DAY, [6, 12, 3], 15), L.fill(0.6, DAY, [-6, 8, 5], 12), L.lamp([0, 4.2, -2.0], 1.3, 4.2, { color: DAY, flicker: 0 })],
-      book: ['“He looked an awful dandy in a brand-new frock-coat.” “He walked in with his yard-long strides, looking stiffly straight in front of him”. (XII.1)', 'On the table lay “Fyodor Pavlovitch’s white silk dressing-gown, stained with blood; the fatal brass pestle”. (XII.1)', 'The President was “a short, stout, thick-set man of fifty … and a red ribbon”; Fetyukovitch “a tall, spare man, with long thin legs”. (XII.1)'],
-      ours: 'The three witnesses waiting together in front. In the book they are called one by one.',
-      cast: [
-        A('president', 0.2, -7.6, { y: 1.5, size: 1.0 }, [0, 'stand', { armF: 40, foreF: 60 }], [4.6, 'stand', { armF: 70, foreF: 30, torso: -6 }], [6.4, 'stand', { armF: 72, foreF: 30, torso: -7 }]),
-        A('judge', 2.6, -7.6, { y: 1.5, size: 0.94, face: -1 }, [0, 'folded'], [6, 'folded', { head: -8 }]),
-        A('judgeB', -3.6, -7.6, { y: 1.5, size: 0.94 }, [0, 'folded'], [6, 'folded', { head: 6 }]),
-        A('fetyukovich', 3.9, -4.7, { size: 1.12, face: -1 }, [0, 'stand', { armF: 20, foreF: 80 }], [3.6, 'bowed', { torso: -14, armF: 30, foreF: 40 }], [6.4, 'stand', { torso: -5, armF: 26, foreF: 96, head: -4 }]),
-        A('prosecutor', -2.95, -4.7, { size: 1.12 }, [0, 'folded'], [4.0, 'point', { armF: 74, foreF: 20 }], [6.4, 'folded', { torso: 4 }]),
-        A('dmitriCourt', 5.7, -3.2, { size: 1.24 }, ...walk(0, 3.0, -840, 0, { head: 4, torso: 4 }, 0.5), [3.4, 'stand', { torso: 5, head: 6 }], [3.7, 'stand', { turn: -1, torso: 5 }], [4.8, 'raise', { turn: -1, armF: 128, torso: 5, head: 8 }], [6.4, 'raise', { turn: -1, armF: 124, foreF: 20, torso: 5, head: 8 }]),
-        A('katerinaBlack', -3.7, -2.5, { size: 1.12 }, [0, 'sit', SEAT], [3.0, 'sit', SEAT, { head: 6 }], [6.4, 'sit', SEAT, { head: -10 }]),
-        A('grushenkaBlack', -5.2, -2.6, { size: 1.12 }, [0, 'sit', SEAT, { head: 6 }], [2.4, 'sit', SEAT, { head: 10, torso: -8 }], [6.4, 'sit', SEAT, { armF: 40, foreF: 116 }]),
-        A('alyoshaCoat', -6.7, -2.7, { size: 1.12 }, [0, 'sit', SEAT], [6.4, 'sit', SEAT, { head: 4, torso: -5 }]),
-      ],
-    },
-    t2: {
-      set: 'court', with: { view: 'nuts' }, length: 6.6, cam: cam(-0.4, 4.9, 0.98, 0.6, 4.7, 1.12, 0.8, 5), phonePan: [[0, -3.4], [1.4, -3.4], [3.0, 1.0], [5.0, 4.6]],
-      amb: [1, 0.94, 0.84, 0.15], lights: [L.lamp([-3.6, 5.0, -2.2], 1.7, 4.2, { color: DAY, flicker: 0 }), L.lamp([1.4, 6.6, -6.6], 1.8, 5.2, { color: [1, 0.9, 0.7], flicker: 0, fade: [[0.6, 0.2], [2.0, 1]] }), L.lamp([5.6, 4.6, -1.8], 1.4, 3.6, { color: DAY, flicker: 0 }), L.fill(0.4, DAY, [0, 8, 6], 12)],
-      book: ['“No one had ever bought the boy a pound of nuts before. And I lifted my finger and said to him, ‘Boy, Gott der Vater.’” (XII.3)', 'He remembers “the poor child in the yard, without boots on his feet”. (XII.3)', '“‘And I am weeping now, German, I am weeping now, too, you saintly man,’ Mitya cried suddenly.” (XII.3)', 'Katerina: “All in black, she advanced modestly, almost timidly.” (XII.4)'],
-      ours: 'The memory hung up in the courtroom like a picture.',
-      cast: [
-        A('boyMitya', 0.9, -7.5, { y: 3.42, size: 0.98, face: -1 }, ...walk(0.6, 2.2, -330, 0, {}, 0.26), [2.6, 'offer', { armF: 80, foreF: 40, head: 10 }], ...throb(3.0, 6.6, 0.4, ['stand', { armF: 70, foreF: 70, armB: 60, foreB: 80, head: 12, y: 0 }], ['stand', { armF: 84, foreF: 60, armB: 74, foreB: 70, head: 18, y: 14 }])),
-        A('herzenstube', -3.9, -3.9, { size: 1.16 }, [0, 'stand', { armF: 30, foreF: 60 }], [1.2, 'talk', { head: 8 }], [2.4, 'beckon', { armF: 74, foreF: 84, handF: 0, head: 10 }], [4.4, 'heart', { head: 6 }], [6.6, 'heart', { head: -4, torso: -5 }]),
-        A('dmitriCourt', 5.8, -3.3, { size: 1.22, face: -1 }, [0, 'folded', { torso: 5 }], [2.4, 'stand', { torso: -6, head: 8 }], [3.6, 'plead', { torso: -14, head: 12 }], [4.6, 'hideFace'], [6.6, 'hideFace', { torso: -12 }]),
-        A('grushenkaBlack', -6.5, -2.6, { size: 1.12 }, [0, 'sit', SEAT], [3, 'sit', SEAT, { armF: 60, foreF: 120 }], [6.6, 'sit', SEAT, { armF: 62, foreF: 124, head: -8 }]),
-        A('katerinaBlack', 1.4, -2.7, { size: 1.14, face: -1 }, [0, 'sit', SEAT, { x: -20 }], [4.4, 'sit', SEAT, { x: -20, head: -10 }], [5.4, 'stand', { x: -10, armF: 24, foreF: 90, head: -12 }], [6.6, 'bowed', { x: 6, torso: -18, head: -18 }]),
-        A('alyoshaCoat', -1.0, -2.6, { size: 1.12 }, [0, 'sit', SEAT], [3, 'sit', SEAT, { head: 14, torso: 5 }], [6.6, 'sit', SEAT, { head: 6 }]),
-      ],
-    },
-    t3: {
-      set: 'court', with: { view: 'stand' }, length: 8.8, cam: cam(-0.6, 4.5, 1, 1.2, 4.0, 1.14, 0.8, 4.6), phonePan: [[0, -1.6], [2.4, -1.4], [3.8, 1.8], [6.4, 1.8], [8.6, 4.0]],
-      amb: [1, 0.9, 0.76, 0.2], lights: [L.side(1.5, [1, 0.84, 0.6], [3, 12, -2], 15), L.lamp([0.6, 4.6, -1.6], 1.3, 4.2, { color: [1, 0.92, 0.8], flicker: 0 }), L.fill(0.6, DAY, [-6, 8, 6], 12)],
-      moves: { notes: [[0, HIDE], [2.29, HIDE], [2.3, { y: 0.8 }], [2.7, { y: 0 }]] },
-      book: ['“Ivan suddenly pulled out a roll of notes. ‘Here’s the money ... the notes that lay in that envelope’ (he nodded towards the table on which lay the material evidence)”. (XII.5)', '“Suddenly seizing him by the shoulders, he flung him violently to the floor.” (XII.5)', '“But the police were on the spot and he was seized.” (XII.5)'],
-      ours: 'The low sun, and the court seen from the side.',
-      cast: [
-        A('ivanNotes', 1.5, -2.9, { size: 1.28, face: -1, when: { held: [0.9, 2.3] } }, ...walk(0, 0.8, -100, 0, { head: -12 }), [1.3, 'stand', { armF: 40, foreF: 90 }], [1.9, 'offer', { torso: -8, x: 30 }], [2.4, 'struck', { x: 44, armF: 70, foreF: -10 }], [3.0, 'talk2', { x: 20, head: 14 }], [3.5, 'talk2', { x: 6, torso: 6, head: 16 }], [3.7, 'recoil', { x: 0, turn: -1 }], [4.0, 'plead', { x: -30, turn: -1, armF: 84, foreF: 10, armB: 84, foreB: 10 }], [4.4, 'strike', { x: -20, turn: -1, armB: 120, torso: 14 }], [4.75, 'struck', { x: -50, turn: -1, armF: 60, armB: 70, foreB: 6, torso: -34 }], [5.3, 'talk2', { x: -20, turn: -1, head: 20, torso: 10 }],
-          [5.8, 'recoil', { x: 10, turn: -1, z: -0.3, head: 20, torso: 10 }], [6.2, 'rejoice', { x: 20, turn: -1, z: -0.5, head: 26, torso: 18, armF: 150, armB: 130 }], ...walk(6.5, 8.8, 10, -540, { turn: -1, z: -0.6, torso: 26, head: 30, armF: 146, foreF: 24, armB: 118, foreB: 40 }, 0.28)),
-        A('usher', 4.6, -2.7, { size: 1.18, face: -1 }, [0, 'stand', { x: -420 }], [2.6, 'stand', { x: -420 }], [3.0, 'walkA', { x: -240 }], [3.3, 'walkB', { x: -90 }], [3.6, 'offer', { x: 40, armF: 86, foreF: 6 }], [4.4, 'recoil', { x: 50, torso: 4 }], [4.75, 'recoil', { x: 10, y: -30, lean: -40 }], [5.05, 'recoil', { x: -40, y: -168, lean: -86, armF: 120, armB: 90, thF: 60, shF: -30, thB: 30 }], [8.8, 'recoil', { x: -40, y: -168, lean: -86, armF: 70, foreF: 90, armB: 90, thF: 40, shF: -60, thB: 10 }]),
-        A('policeman', 9.4, -3.15, { size: 1.24, face: -1 }, [0, 'stand'], [4.9, 'stand'], ...walk(4.9, 6.0, 0, 480, { armF: 70, foreF: 30, armB: 60, foreB: 30, torso: -12 }, 0.26), [6.2, 'offer', { x: 520, armF: 88, foreF: 4, armB: 76, foreB: 10, torso: -8 }], ...walk(6.5, 8.8, 520, -20, { armF: 86, foreF: 8, armB: 70, foreB: 16, torso: 14 }, 0.28)),
-        A('policemanB', 9.9, -3.9, { size: 1.24, face: -1 }, [0, 'stand'], [4.8, 'stand'], ...walk(4.8, 6.0, 0, 800, { torso: -12 }, 0.26), [6.1, 'stand', { x: 806, turn: 1 }], [6.3, 'offer', { x: 800, turn: -1, armF: 88, foreF: 4, armB: 74, foreB: 10, torso: -14 }], ...walk(6.5, 8.8, 800, 250, { turn: -1, armF: 88, foreF: 6, armB: 74, foreB: 10, torso: -18 }, 0.28)),
-        A('president', -7.0, -5.3, { y: 2.2, size: 0.98 }, [0, 'folded'], [2.0, 'recoil', { torso: 4 }], [3.2, 'talk', { torso: -8 }], [5.2, 'raise', { torso: -6 }], [8.8, 'raise', { torso: -4, armF: 130 }]),
-        A('dmitriCourt', 5.6, -6.1, { size: 1.12, face: -1 }, [0, 'folded'], [2.4, 'recoil', { torso: -8 }], [5.4, 'plead'], [8.8, 'plead', { torso: -14 }]),
-        A('katerinaBlack', -3.7, -2.6, { size: 1.16 }, [0, 'sit', SEAT], [2.6, 'sit', SEAT, { torso: -8 }], [4.8, 'stand', { armF: 70, foreF: 126, armB: 60, foreB: 126 }], [8.8, 'plead', { torso: -16, x: 26 }]),
-        A('alyoshaCoat', -5.6, -2.7, { size: 1.16 }, [0, 'sit', SEAT], [3.4, 'sit', SEAT, { torso: -8 }], [4.4, 'stand'], [8.8, 'stand', { x: 40, armF: 80, foreF: 20, torso: -12 }]),
-      ],
-    },
-    t4: {
-      set: 'court', with: { view: 'letter' }, length: 6.6, cam: cam(-1.4, 4.7, 0.98, 0.4, 4.3, 1.14, 0.8, 4.6), phonePan: [[0, -4.4], [1.0, -4.4], [2.2, -1.8], [4.0, -1.0], [5.4, 3.0]],
-      amb: [1, 0.86, 0.74, 0.14], lights: [L.lamp([-1.8, 6.0, -1.8], 2.3, 4.6, { color: [1, 0.92, 0.8], flicker: 0 }), L.lamp([0, 7.4, -5.2], 1.4, 5.0, { color: [1, 0.84, 0.6], flicker: 0 }), L.lamp([5.6, 4.6, -1.8], 1.2, 3.6, { color: DAY, flicker: 0 }), L.fill(0.35, COLD, [-6, 8, 6], 12)],
-      book: ['“Here is a document, a letter ... take it, read it quickly, quickly! It’s a letter from that monster ... that man there, there!” (XII.5)', 'Its “mathematical conclusiveness was recognized, and had it not been for that letter, Mitya might have escaped his doom”. (XII.5)'],
-      ours: 'The eagle, and a judges’ bench as high as she must have felt it.',
-      cast: [
-        A('katerinaBlackLetter', -2.3, -2.9, { size: 1.34 }, [0, 'hideFace'], [1.0, 'recoil', { torso: 10 }], [1.7, 'raise', { armF: 142, foreF: 8, torso: 6, head: 16 }], ...throb(2.1, 2.9, 0.16, ['raise', { armF: 142, foreF: 8, torso: 6, head: 16 }], ['raise', { armF: 152, foreF: 4, torso: 8, head: 20 }]), [3.5, 'raise', { armF: 146, foreF: 6, armB: 88, foreB: 2, torso: -4, head: 4 }], [4.6, 'raise', { armF: 146, foreF: 6, armB: 90, foreB: 2, torso: -9, head: 6 }], [6.6, 'raise', { armF: 144, foreF: 8, armB: 88, foreB: 4, torso: -8, head: 4 }]),
-        A('dmitriCourt', 5.6, -3.4, { size: 1.24, face: -1 }, [0, 'stand'], [1.8, 'recoil'], [3.4, 'recoil', { torso: 14, head: 10 }], [4.6, 'stand', { torso: -10, head: -20 }], [6.6, 'limp', { torso: -14, head: -28 }]),
-        A('president', 0.4, -6.5, { y: 2.6, size: 1.08, face: -1 }, [0, 'stand'], [2.0, 'listen', { torso: -10, head: -14, armF: 70, foreF: 40 }], [6.6, 'listen', { torso: -12, head: -18, armF: 78, foreF: 20 }]),
-        A('judge', 3.4, -6.5, { y: 2.3, size: 1.06, face: -1 }, [0, 'folded'], [3, 'folded', { head: -12, torso: -8 }], [6.6, 'folded', { head: -12, torso: -8 }]),
-        A('judgeB', -4.0, -6.5, { y: 2.3, size: 1.06 }, [0, 'folded'], [3, 'folded', { head: -12, torso: -8 }], [6.6, 'folded', { head: -12, torso: -8 }]),
-        A('ivan', -4.6, -3.0, { size: 1.24 }, [0, 'limp', { lean: 24, head: 20, armF: -30, armB: -40, thF: 20, shF: -10 }], [2.4, 'limp', { x: -150, lean: 30, head: 26, armF: -36, armB: -50, thF: 24, shF: -10 }], [3.8, 'limp', { x: -420, lean: 32, head: 26, armF: -36, armB: -50 }], [6.6, 'limp', { x: -420, lean: 32 }]),
-        A('usher', -5.7, -3.2, { size: 1.18 }, [0, 'offer', { armB: 60 }], [2.4, 'offer', { x: -160, armB: 60, torso: 8 }], [3.8, 'offer', { x: -440, armB: 60, torso: 8 }], [6.6, 'offer', { x: -440 }]),
-      ],
-    },
-    t5: {
-      set: 'court', with: { view: 'troika' }, length: 6.8, cam: cam(0, 4.9, 0.94, 0, 4.5, 1.02, 0.8, 5), phonePan: [[0, -3.6], [2.0, -3.6], [4.4, 3.6]],
-      amb: [...DUSK, 0.24], lights: [L.lamp([-4.0, 4.8, -2.0], 1.8, 4.2, { fade: [[2.6, 1], [3.8, 0.45]] }), L.lamp([4.4, 4.8, -2.0], 1.8, 4.2, { fade: [[2.6, 0.45], [3.8, 1]] }), L.fill(0.5, DUSK, [0, 8, 6], 12), L.side(0.8, DUSK, [9, 8, -6], 14)],
-      book: ['“Our fatal troika dashes on in her headlong flight perhaps to destruction”. (XII.9)', 'The prosecutor: “particularly pale, almost green”. (XII.1)', 'Of Fetyukovitch, “there was something strikingly birdlike”. (XII.1)'],
-      ours: 'The troika behind them. It is a figure of speech, borrowed from Gogol, and it has no one in the seat.',
-      cast: [
-        A('prosecutor', -4.9, -3.6, { size: 1.24 }, [0, 'talk'], [1.0, 'point', { armF: 96, torso: -6 }], [1.9, 'raise', { torso: 6 }], [2.8, 'point', { armF: 80, torso: -8 }], [3.6, 'folded', { head: -6 }], [6.8, 'folded', { head: 4 }]),
-        A('fetyukovich', 5.3, -3.6, { size: 1.18, face: -1 }, [0, 'folded', { torso: 4 }], [2.8, 'folded', { torso: 4 }], [3.8, 'bowed', { torso: -26, armF: 80, foreF: 10, armB: 60, foreB: 20, head: 14 }], [4.8, 'talk2', { torso: 4, armF: 80, armB: 60 }], [5.8, 'bowed', { torso: -24, armF: 96, foreF: 4, armB: 90, foreB: 10, head: 14 }], [6.8, 'bowed', { torso: -20, armF: 90, foreF: 8, armB: 90, foreB: 10, head: 12 }]),
-        A('dmitriCourt', -0.1, -2.7, { size: 1.18 }, [0, 'sit', SEAT, { torso: -8, head: -10 }], [2.4, 'sit', SEAT, { torso: -18, head: -20, armF: 60, foreF: 110 }], [4.6, 'sit', SEAT, { torso: -4, head: 6 }], [6.8, 'sit', SEAT, { torso: -8, head: 0 }]),
-      ],
-    },
-    t6: {
-      set: 'court', with: { view: 'verdict' }, length: 7.2, cam: cam(-1.2, 4.9, 0.98, 1.2, 4.6, 1.06, 1.6, 5.2), phonePan: [[0, -3.8], [2.0, -3.8], [3.4, 4.2], [5.4, 4.2]],
-      amb: [1, 0.84, 0.64, 0.13], lights: [L.lamp([-4.8, 6.6, -1.8], 2.1, 5.4), L.lamp([4.8, 6.2, -1.8], 2.1, 5.2), L.lamp([4.9, 7.2, -7.2], 1.5, 3.4, { fade: [[4.6, 0.2], [5.2, 1]] }), L.fill(0.4, GOLD, [0, 8, 6], 12)],
-      book: ['“The foreman of the jury, the youngest of the clerks, pronounced, in a clear, loud voice, amidst the deathlike stillness of the court: ‘Yes, guilty!’” (XII.14)', '“I swear by God and the dreadful Day of Judgment I am not guilty of my father’s blood! Katya, I forgive you!” (XII.14)', '“From the farthest corner at the back of the gallery came a piercing shriek—it was Grushenka.” (XII.14)'],
-      ours: 'The clock. The book only says it was almost one.',
-      cast: [
-        A('foreman', -3.2, -3.7, { size: 1.18 }, [0, 'stand', { armF: 50, foreF: 80 }], [1.2, 'stand', { armF: 58, foreF: 84, torso: 4, head: 4 }], [2.0, 'stand', { armF: 60, foreF: 80, torso: 5, head: 14 }], [7.2, 'stand', { armF: 40, foreF: 60, head: -10 }]),
-        A('president', 0.6, -7.6, { y: 1.0, size: 1.02 }, [0, 'folded'], [7, 'folded', { head: -14 }]),
-        A('judge', 2.0, -7.6, { y: 1.0, size: 0.98, face: -1 }, [0, 'folded'], [7, 'folded', { head: -10 }]),
-        A('dmitriCourt', 5.2, -3.3, { size: 1.26, face: -1 }, [0, 'stand', { torso: 5 }], [2.0, 'stand', { torso: 5, head: 4 }], [2.5, 'recoil'], [3.4, 'rejoice', { armF: 96, foreF: 6, armB: 88, foreB: 8, torso: -6, head: 16 }], [4.6, 'rejoice', { armF: 98, foreF: 6, armB: 92, foreB: 8, torso: -8, head: 18 }], [5.4, 'hideFace', { torso: -20 }], ...throb(5.8, 7.2, 0.34, ['hideFace', { torso: -26, head: -26 }], ['hideFace', { torso: -20, head: -20 }])),
-        A('grushenkaBlack', 6.5, -8.12, { y: 4.55, size: 0.86, face: -1 }, [0, 'stand', { y: -20 }], [4.5, 'stand', { y: -20 }], [5.0, 'rejoice', { head: 24, torso: 10 }], [5.6, 'hideFace', { armF: 90, armB: 100 }], [6.2, 'rejoice', { head: 26, torso: 12 }], [7.2, 'rejoice', { head: 22, torso: 10 }]),
-        A('katerinaBlack', -1.0, -2.7, { size: 1.14 }, [0, 'sit', SEAT], [3.6, 'sit', SEAT, { head: 8 }], [4.8, 'sit', SEAT, { head: -30, torso: -18, armF: 60, foreF: 124 }], [7.2, 'sit', SEAT, { head: -32, torso: -20, armF: 60, foreF: 124 }]),
-        A('alyoshaCoat', 1.4, -2.6, { size: 1.14 }, [0, 'sit', SEAT], [2.4, 'sit', SEAT, { torso: -4, head: 6 }], [5.4, 'sit', SEAT, { torso: -12, head: 10 }], [7.2, 'sit', SEAT, { torso: -20, head: 8, armF: 74, foreF: 20 }]),
-      ],
-    },
 
     /* ==================== Epilogue ==================== */
     e1: {
@@ -666,5 +575,4 @@
       ],
     },
   });
-  KT.PLATES = KT.EVENTS.filter(e => KT.CUES[e.id]).map(e => e.id);
 })();

@@ -401,5 +401,4 @@
       ],
     },
   });
-  KT.PLATES = KT.EVENTS.filter(e => KT.CUES[e.id]).map(e => e.id);
 })();

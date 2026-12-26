@@ -37,6 +37,12 @@
   const furCollar = p => { p.piece(blob([[-26, 128], [-6, 142], [18, 136], [26, 112], [18, 96], [0, 104], [-20, 104]]), { tone: 0.75, dir: 50, puff: 12, edge: 2.4 }); for (let i = 0; i < 16; i++) { const x = -20 + (i * 11 % 40), y = 134 - (i * 7 % 28); p.line(open([[x, y], [x + 4, y - 8]]), 1.6, i % 2 ? 0 : 1, 60); } };
   const checked = r => { for (const k of ['thF', 'shF', 'thB', 'shB']) over(r, k, p => { if (/^th/.test(k)) { p.piece(blob([[-18, 14], [0, 20], [18, 14], [17, -40], [12, -108], [-12, -108], [-17, -40]]), { tone: 1, dir: 82, puff: 14, edge: 2 }); checks(p); } else { p.piece(blob([[-12, 8], [0, 14], [12, 8], [12, -40], [11, -76, 1], [-12, -78, 1], [-13, -40]]), { tone: 1, dir: 82, puff: 10, edge: 2 }); for (const x of [-7, 1, 8]) p.line(open([[x, 8], [x, -76]]), 2, 0); for (let y = 0; y > -76; y -= 13) p.line(open([[-13, y], [12, y]]), 2, 0); } }); return r; };
   const dmitri = (o = {}) => coatRig('dm', DM, 'dmitri', { armW: 18, tails: { pocket: true }, ...o });
+  const EVENING = { shirt: false, lapel: false, extra: p => {
+      p.piece(blob([[0, 136, 1], [20, 128], [31, 100], [33, 62], [28, 34, 1], [14, 36, 1], [8, 66], [3, 100]]), { tone: 1, dir: 6, puff: 7, edge: 2 }); p.line(open([[21, 116], [24, 80], [22, 42]]), 1.3); for (const y of [98, 78, 58]) p.cut(oval(21, y, 2), { tone: 0 });
+      p.piece(poly([[-4, 137], [8, 128], [12, 98], [18, 40], [4, 58], [-7, 104]]), { tone: 0.55, dir: 60, edge: 2 }); p.piece(poly([[27, 122], [35, 106], [38, 74], [31, 42], [32, 90]]), { tone: 0.55, dir: 110, edge: 2 });
+      p.piece(poly([[19, 122], [4, 131], [5, 113]]), { tone: 1, dir: 0, edge: 2 }); p.piece(poly([[19, 122], [33, 129], [32, 112]]), { tone: 1, dir: 0, edge: 2 }); p.piece(oval(19, 121, 3.6), { tone: 1, edge: 1.6 });
+    } };
+  const cutaway = r => { r.parts.tails = { ...r.parts.tails, box: [-86, -128, 176, 156], draw(p) { p.piece(blob([[-35, 14], [0, 20], [33, 13, 1], [31, 2, 1], [6, -4], [-8, -26], [-14, -102, 1], [-46, -106, 1], [-46, -40]]), { tone: 0.2, dir: 86, puff: 20, edge: 2.4, folds: g => { g.lineWidth = 6; for (const [x0, x1, c] of [[-27, -38, '#fff'], [-17, -26, '#000'], [-9, -18, '#fff']]) { g.strokeStyle = c; g.stroke(open([[x0, 10], [x1, -102]])); } } }); p.line(open([[-30, -8], [-32, -60], [-31, -104]]), 2); } }; return r; };
 
   /* Perezvon, who is really Zhutchka: "a shaggy, grayish, smoky-looking dog" (X.3). His joints borrow the people's names. */
   const tuft = (p, x, y, i, s = 1) => p.piece(blob([[x - 6 * s, y + 5 * s], [x + 6 * s, y + 3 * s], [x - (4 + i % 3 * 2) * s, y - 15 * s, 1]]), { tone: 0.35 + (i % 5) * 0.14, dir: 70 + (i % 5) * 9, edge: 1.3 });
@@ -96,7 +102,7 @@
     judge: () => gentleman(head({ hair: 'fringe', beard: 'full', beardTone: 0.8, nose: 14, old: 1 }), { tone: 0.3 }),
     judgeB: () => gentleman(head({ hair: 'parted', hairTone: 0.8, beard: 'whiskers', beardTone: 0.8, nose: 10, after: specs }), { tone: 0.3 }),
     /* "a tall, spare man, with long thin legs", eyes "set remarkably close together", "something strikingly birdlike" (XII.1) */
-    fetyukovich: () => gentleman(head({ hair: 'parted', hairTone: 0.35, nose: 21, hook: 0.35, chin: -2, gaunt: 1, eye: 0.7, lip: -1, smile: 0.5, browW: 2.2 }), { tone: 0.28, leg: 1.28, armW: 13 }),
+    fetyukovich: () => cutaway(gentleman(head({ hair: 'parted', hairTone: 0.35, nose: 21, hook: 0.35, chin: -2, gaunt: 1, eye: 0.7, lip: -1, smile: 0.5, browW: 2.2 }), { tone: 0.2, leg: 1.28, armW: 13, torso: EVENING })), // "He was in evening dress and white tie."
     /* "a gray and bald old man of seventy, of middle height and sturdy build" (XII.3) */
     herzenstube: () => gentleman(head({ hair: 'fringe', hairTone: 0.95, beard: 'whiskers', beardTone: 0.95, nose: 12, fat: 6, old: 1, smile: 0.8, eye: 1.1, after: specs }), { tone: 0.5, belly: 16, leg: 0.92, props: heldB('stick', { scale: 0.8, z: -4.2 }) }),
     /* "the poor child in the yard, without boots on his feet" (XII.3) */

@@ -264,6 +264,7 @@
       const s = buildSet(cue);
       if (cur && cur !== s) { if (old) placeSet(old, 0, true); old = cur; setOut = 1; } else if (cur === s) old = null;
       cur = s; state.id = id; state.time = state.run = 0; state.playing = true; setIn = lower = 0;
+      for (const { userData: u } of s.nodes) if (u.mesh) { u.mesh.position.copy(u.home); u.mesh.rotation.z = 0; if (u.hinge !== undefined) u.mesh.scale.x = u.k; } // nothing stays where another scene in the same set has moved it
       cast(cue);
       if (instant) { if (old) { placeSet(old, 0, true); old = null; } setIn = lower = 1; state.time = state.run = at ?? cue.length; STR.forEach(q => { q.amt = actors.some(a => a.id === q.id) ? 1 : 0; }); }
       placeSet(s, setIn);
@@ -282,7 +283,7 @@
     function frameCamera(cue, time) {
       const [ax, ay, az] = sight(cue.cam, still ? 1e9 : time);
       const z = az * look.zoom, d = view.h / 2 / Math.tan(Math.PI / 12) / z;
-      const cx = view.phone ? (cue.phonePan ? track(cue.phonePan.map(q => [q[0], { x: q[1] }]), still ? 1e9 : time).x : cue.phoneX || 0) : ax, base = view.phone && view.h > 9.8 ? -1.0 + view.h / 2 / z : ay + (view.h - 9.7) / 2 / z; // extra height goes above, the floor stays where it is
+      const cx = view.phone ? (cue.phonePan ? track(cue.phonePan.map(q => [q[0], { x: q[1] }]), still ? 1e9 : time).x : cue.phoneX || 0) : ax, up = view.phone && cue.phoneUp ? track(cue.phoneUp.map(q => [q[0], { y: q[1] }]), still ? 1e9 : time).y : 0, base = (view.phone && view.h > 9.8 ? -1.0 + view.h / 2 / z : ay + (view.h - 9.7) / 2 / z) + up; // extra height goes above, the floor stays where it is; phoneUp: [[second, y], ...] looks up on a phone
       look.yaw += (look.tx + look.hx - look.yaw) * 0.08; look.pitch += (look.ty + look.hy - look.pitch) * 0.08; look.zoom += (look.tz - look.zoom) * 0.1;
       const T = [cx, base, -3.2], r = d + 3.2;
       camera.position.set(T[0] + Math.sin(look.yaw) * r, T[1] + Math.sin(look.pitch) * r, T[2] + Math.cos(look.yaw) * Math.cos(look.pitch) * r);

@@ -91,4 +91,5 @@
     /* ---------- Katerina at night ---------- */
     katerinaNight: () => give(CAST.katerina(), { letter: F('tavernLetter', { at: [4, -26], rot: 178, scale: 1.1 }) }),
   });
+  KT.shadowOf = shadow;
 })();

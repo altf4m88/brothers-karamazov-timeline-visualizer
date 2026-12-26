@@ -382,5 +382,4 @@
      Ivan's poem comes before its answer. The onion is the exception: it is what Grushenka says once Alyosha has called her sister. */
   const inner = (id, after) => KT.EVENTS.filter(e => e.told === id && (e.id === 'x5') === after);
   KT.ORDER = KT.EVENTS.filter(e => e.layer !== 'emb').flatMap(e => [...inner(e.id, false), e, ...inner(e.id, true)]);
-  KT.PLATES = KT.ORDER.filter(e => KT.CUES[e.id]).map(e => e.id);
 })();
