@@ -5,7 +5,7 @@
   const { coatRig, armPart, forePart } = KT.RIG;
   const open = (pts, k) => blob(pts, true, k);
   const prop = (box, draw) => ({ box, draw });
-  const ORANGE = '#d95926', RED = '#c62f2f', PINK = '#ff8fa8', GREEN = '#3f9e6b', dm = (o = {}) => coatRig('dm', ORANGE, 'dmitri', { armW: 18, tails: { pocket: true }, ...o });
+  const ORANGE = '#d95926', RED = '#c62f2f', PINK = '#ff8fa8', dm = (o = {}) => coatRig('dm', ORANGE, 'dmitri', { armW: 18, tails: { pocket: true }, ...o });
   const give = (r, ...more) => { Object.assign(r.parts, ...more); return r; };
 
   Object.assign(PROPS, {

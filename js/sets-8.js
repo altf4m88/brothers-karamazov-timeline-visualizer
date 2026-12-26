@@ -167,6 +167,6 @@
   FRONT.passage = ['pssky', 'psyard', 'pscoach', 'pswall', 'psdark', 'psdoor', 'psbench', 'pstub'];
   function sentence() { const s = captainroom(); s.flats.push(...passageFront()); return s; }
 
-  Object.assign(KT.SETS, { market, november, captainroom, sentence });
+  Object.assign(KT.SETS, { november, captainroom, sentence });
   Object.assign(KT.KIT, { clock, gun, kolyaFront, fenceFront, passageFront, MARKET, YARD, SCHOOL });
 })();

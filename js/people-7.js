@@ -1,6 +1,5 @@
 /* People added for Book X and the books after it, when each was checked step by step against the text. */
 (() => {
-  const KT = (window.KT ||= {});
   const { blob, poly, oval, rect, CAST, PROPS, makeHead: head, womanRig, peasant, gentleman, held, heldB, childRig: child, kidHead: kid, over } = KT;
   const open = (pts, k) => blob(pts, true, k);
   const prop = (box, draw) => ({ box, draw });

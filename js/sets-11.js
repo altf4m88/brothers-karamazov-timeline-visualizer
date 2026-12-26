@@ -111,7 +111,7 @@
   }
 
   /* ---------- Ep.1: "in the very room in which she had once received Grushenka. In the next room Ivan Fyodorovitch lay unconscious in a high fever." The curtain is drawn aside; behind it is the door. ---------- */
-  const DX = -2.3, DW = 3.4, DH = 6.7, SNOWLAND = [DX - 0.5, 0, DW + 1.0, DH + 0.3];
+  const DX = -2.3, DW = 3.4, DH = 6.7;
   /* small black figures for the plan that Ivan left her */
   const man = (p, x, y, s, { m = 1, cap = true, step = 1, gun = false, sack = false, skirt = false, arm = null, tone = 0.02 } = {}) => {
     const q = l => l.map(([u, v, c]) => [x + u * s * m, y + v * s, c]);
@@ -181,7 +181,7 @@
   /* ---------- Ep.3: "There’s Ilusha’s stone, under which they wanted to bury him." The lane slides past until they stand before it. ---------- */
   function laststone() {
     const [sky, hill, hurdle, rock] = KT.SETS.stone({ kites: false, snow: true }).flats, f = [{ ...sky, id: 'lssky' }];
-    f.push(put(-10.4, [-15, 0, 44, 6.4], p => { const r = seeded(8); p.piece(blob([[-15, 0, 1], [-15, 1.9, 1], [-6, 2.5], [4, 2.0], [14, 2.5], [29, 2.0, 1], [29, 0, 1]]), { tone: 0.95, dir: 4, puff: 0.5, edge: 0.05 }); for (const [x, w, h] of [[-13.6, 4, 2.0], [-8.8, 3.4, 2.5], [-4.6, 4, 1.9], [0.4, 3.4, 2.3], [5.2, 4, 1.8]]) { p.g.save(); p.g.translate(0, 1.7); snowHouse(p, x, w, h, { tone: 0.3, roof: 1.0, r }); p.g.restore(); } p.piece(rect(11.4, 3.2, 1.0, 2.4), { tone: 0.4, dir: 90, edge: 0.05 }); dome(p, 13.4, 3.4, 1.3, 1.4, 0.6); p.piece(poly([[11.1, 5.5], [12.7, 5.5], [11.9, 6.3]]), { tone: 1, dir: 30, edge: 0.05 }); }, { id: 'lstown', self: 0.12 }));
+    f.push(put(-10.4, [-15, 0, 44, 6.4], p => { const r = seeded(8); p.piece(blob([[-15, 0, 1], [-15, 1.9, 1], [-6, 2.5], [4, 2.0], [14, 2.5], [29, 2.0, 1], [29, 0, 1]]), { tone: 0.95, dir: 4, puff: 0.5, edge: 0.05 }); for (const [x, w, h] of [[-13.6, 4, 2.0], [-8.8, 3.4, 2.5], [-4.6, 4, 1.9], [0.4, 3.4, 2.3], [5.2, 4, 1.8]]) { p.g.save(); p.g.translate(0, 1.7); snowHouse(p, x, w, h, { tone: 0.3, roof: 1.0, r }); p.g.restore(); } p.piece(rect(11.4, 2.1, 1.0, 3.5), { tone: 0.4, dir: 90, edge: 0.05 }); p.piece(rect(12.4, 2.1, 2.1, 1.4), { tone: 0.55, dir: 0, edge: 0.05 }); dome(p, 13.4, 3.4, 1.3, 1.4, 0.6); p.piece(poly([[11.1, 5.5], [12.7, 5.5], [11.9, 6.3]]), { tone: 1, dir: 30, edge: 0.05 }); }, { id: 'lstown', self: 0.12 }));
     f.push({ ...hurdle, id: 'lshurdle' }, { ...hurdle, id: 'lshurdleB', shift: -26 }, put(-5.96, [-39.4, 1.8, 52.8, 1.6], p => { for (let x = -39.2; x < 13; x += 1.05) drift(p, x - 0.1, 2.5 + (Math.sin(x * 3.7) + 1) * 0.22, 0.42, 0.18); p.piece(rect(-39.4, 2.28, 52.6, 0.14), { tone: 1, dir: 0, edge: 0.03 }); }, { id: 'lscaps' }));
     f.push({ ...rock, id: 'lsrock' }, { ...hill, id: 'lshill', z: -9.2 });
     f.push(...sparrows('lsA', -3.9, 1, 0.8), ...sparrows('lsB', -3.88, -1, 0.74), ...sparrows('lsC', -3.86, 1, 0.7));

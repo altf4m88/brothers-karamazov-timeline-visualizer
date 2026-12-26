@@ -29,9 +29,9 @@
       node.userData = { from: f.from, z, id: f.id, drift: f.drift, jog: f.jog, near: f.near, mesh: m, home: m.position.clone(), plate: p, k: f.scale || 1, hinge: f.hinge === undefined ? undefined : f.hinge * (f.scale || 1) + (f.shift || 0) };
       return node;
     }
-    /* A wall or a sky that reaches the end of the stage goes on, mirrored, beyond it: on a wide screen with the view turned aside one would otherwise see past it. Not where a neighbour stands already. */
+    /* What reaches the end of the stage goes on, mirrored, beyond it: on a wide screen or with the view turned aside one would otherwise see past it. Not where a neighbour stands already. */
     function goOn(nodes) {
-      const wide = nodes.filter(n => { const { plate: p, z, hinge, drift, mesh } = n.userData; return hinge === undefined && !drift && !mesh.rotation.x && z <= -3.5 && p.w >= 12 && p.y0 <= 0.01 && p.h >= 5; });
+      const wide = nodes.filter(n => { const { plate: p, z, hinge, drift, mesh } = n.userData; return hinge === undefined && !drift && !mesh.rotation.x && z <= -3.5 && p.w >= 12 && p.y0 <= 0.01 && (p.h >= 5 || p.w >= 25); }); // walls and skies, and whatever is low but as wide as the stage: hills, fences, grass
       for (const n of wide) {
         const { plate: p, z, mesh } = n.userData, ends = [[-1, -p.x0], [1, p.x0 + p.w]];
         n.userData.sides = ends.filter(([d, end]) => end >= 12.9 && end <= 24 && !wide.some(q => q !== n && Math.abs(q.userData.z - z) < 0.3 && (d < 0 ? -q.userData.plate.x0 : q.userData.plate.x0 + q.userData.plate.w) > end + 1)).map(([d]) => { const c = new THREE.Mesh(mesh.geometry, mesh.material); c.scale.x = -1; c.position.x = d * p.w; mesh.add(c); return c; });
@@ -284,6 +284,8 @@
       placeSet(s, setIn);
     }
     function replay() { state.time = state.run = 0; }
+    /* A short scene holds as many steps as a long one. It is played slower, so that one can read the caption and still see each step. */
+    const pace = cue => cue.pace ?? (cue.before ? 0.75 : Math.min(1, 0.56 + Math.max(0, cue.length - 8) * 0.0125)); // 9 s take 16, 14 take 22, 25 take 32; from 43 on as written
 
     /* ---------- camera ---------- */
     const look = { yaw: 0, pitch: 0, tx: 0, ty: 0, hx: 0, hy: 0, zoom: 1, tz: 1 };
@@ -354,7 +356,7 @@
         if (setIn < 1 && (!old || setOut < 0.45)) { setIn = Math.min(1, setIn + dt / 1.5); placeSet(cur, setIn); }
         if (setIn > 0.72 && lower < 1) lower = Math.min(1, lower + dt / 1.05);
         stepVeil(dt);
-        if (lower >= 1 && veil.k < 0.6 && !veil.to) { state.run += dt; if (state.time < cue.length) state.time += dt; }
+        if (lower >= 1 && veil.k < 0.6 && !veil.to) { const d = dt * pace(cue); state.run += d; if (state.time < cue.length) state.time += d; }
         const up = 0.12 + 0.88 * ease(setIn * 1.5 - 0.5);
         frameCamera(cue, state.time); moveFlats(cue, state.time, clock); act(state.time, clock); light(cue, state.time, clock, up); stepSnow(cue, dt, clock);
         scene.updateMatrixWorld(); stepStrings(clock); stepThreads(cue, state.time, clock);

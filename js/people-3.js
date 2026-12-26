@@ -3,7 +3,7 @@
   const KT = (window.KT ||= {});
   const { blob, poly, oval, rect, CAST, PROPS, makeHead: head, womanRig, peasant, gentleman, monkRig: monk, held, heldB, childRig: child, kidHead: kid, over, checks } = KT;
   const { coatRig } = KT.RIG;
-  const open = (pts, k) => blob(pts, true, k), W = '#fff', K = '#000';
+  const open = (pts, k) => blob(pts, true, k);
   const prop = (box, draw) => ({ box, draw });
   const DM = '#d95926', IV = '#3987e5', SM = '#46ad46';
 
@@ -64,34 +64,18 @@
   Object.assign(CAST, {
     /* Kolya: "fair, pale skin, freckled", "small, lively gray eyes", a nose "small and unmistakably turned up" (X.4) */
     kolya: () => over(child(null, null, kid({ hair: 'short', hairTone: 0.7, hat: 'cap', hatTone: 0.35, nose: 8, ny: 37, eye: 1.2, smile: 0.7, chin: 0, after: p => { for (const [x, y] of [[22, 38], [27, 34], [24, 29], [31, 37], [18, 33]]) p.cut(oval(x, y, 1.4), { tone: 0 }); } }), { tone: 0.42, leg: 0.88, len: 74, extra: furCollar }), 'torso', p => { p.piece(blob([[-26, 112], [-16, 116], [34, 14], [26, 4]]), { tone: 1, dir: 70, edge: 2 }); p.piece(poly([[-46, 40], [-14, 44], [-12, 0], [-44, -4]]), { tone: 0.85, dir: 0, puff: 6, edge: 2.4 }); }),
-    kolyaCannon: () => { const r = CAST.kolya(); Object.assign(r.parts, held('cannon', { at: [6, -26], z: 4, spot: '#d9a441' })); return r; },
     perezvon,
     ilyushaBed: () => { const r = child('il', '#bdb5a7', kid({ hair: 'short', hairTone: 0.35, gaunt: 1, eye: 1.9, tone: 1 }), { tone: 1, leg: 0.7, len: 90, headScale: 1.24 }); return r; },
     snegiryovBare: () => { const r = CAST.snegiryov(); delete r.parts.held; return r; },
-    snegiryovBoot: () => { const r = CAST.snegiryov(); Object.assign(r.parts, held('boot', { at: [4, -26], z: 4, rot: 170 })); return r; },
-    snegiryovBread: () => { const r = CAST.snegiryov(); Object.assign(r.parts, held('bread', { at: [4, -26], z: 4 })); return r; },
-    /* "muffled in his fur coat and with his cap on his head" (X.7) */
     doctorMoscow: () => gentleman(head({ hair: 'short', hairTone: 0.15, hat: 'fur', hatTone: 0.4, beard: 'whiskers', beardTone: 0.12, nose: 14, chin: 3, frown: 1, browY: 66 }), { tone: 0.62, belly: 20, leg: 1.04, torso: { shirt: false, lapel: false, extra: p => { furCollar(p); for (const y of [80, 56, 32, 8]) p.piece(oval(20, y, 3.4), { tone: 1, edge: 1.6 }); } }, tails: { len: 128 } }),
     /* "a dressing-gown and a cotton nightcap" (XI.1) */
     maximovCap: () => gentleman(head({ hair: 'fringe', old: 1, nose: 13, eye: 1.35, smile: 1, chin: -5, browY: 66, after: nightcap }), { tone: 0.95, leg: 0.82, torso: { shirt: false, extra: p => { quilting(p); gownCord(p); } }, tails: { len: 120 } }),
     fenyaCandle: () => { const r = CAST.fenya(); Object.assign(r.parts, held('candle', { at: [2, -24], z: 4, spot: '#ffd98a', rot: 180 })); return r; },
-    grushenkaCards: () => { const r = CAST.grushenka(); Object.assign(r.parts, held('cards', { at: [2, -26], z: 4, rot: 180 })); return r; },
-    katerinaLetter: () => { const r = CAST.katerina(); Object.assign(r.parts, held('letter', { at: [4, -28], z: 4, rot: 170 })); return r; },
-    /* "All in black, she advanced modestly, almost timidly." (XII.4) */
     katerinaBlack: () => womanRig('ka', '#9085e9', head({ female: 1, hair: 'bun', hairTone: 0.3, nose: 10, chin: 3, eye: 1.6, browW: 3.8, browTone: 0.02, browY: 63 }), { tone: 0.16, sash: 0.95, dressSpot: 1, leg: 1.08, w: 1.02 }),
-    katerinaBlackLetter: () => { const r = CAST.katerinaBlack(); Object.assign(r.parts, held('letter', { at: [4, -28], z: 4, rot: 170, scale: 1.25 })); return r; },
-    /* Smerdyakov at Marya Kondratyevna's: "a parti-colored, wadded dressing-gown", spectacles (XI.7) */
-    /* at the trial: "dressed entirely in black, with her magnificent black shawl on her shoulders" (XII.4) */
     grushenkaBlack: () => womanRig('gr', '#d55181', head({ female: 1, hair: 'abundant', lip: 3, chin: 1, browW: 3.6, eye: 1.3 }), { tone: 0.16, shawl: { tone: 0.42, pattern: true }, w: 0.95 }),
     policeman: () => gentleman(head({ hair: 'none', hat: 'cap', hatTone: 0.25, beard: 'droop', beardTone: 0.12, nose: 12, frown: 1, chin: 4 }), { tone: 0.34, belly: 6, torso: { shirt: false, lapel: false, extra: policeCoat } }),
     policemanB: () => gentleman(head({ hair: 'none', hat: 'cap', hatTone: 0.25, beard: 'whiskers', beardTone: 0.7, nose: 9, frown: 1 }), { tone: 0.34, leg: 1.06, torso: { shirt: false, lapel: false, extra: policeCoat } }),
     smerdyakovGown: () => { const r = coatRig('sm', SM, head({ hair: 'pomade', old: 1, gaunt: 1, nose: 9, chin: -4, eye: 0.8, lid: 1.2, browW: 2, smile: 0.5, after: specs }), { tone: 0.8, armW: 17, torso: { shirt: false, lapel: false, extra: p => { quilting(p); gownCord(p); } }, tails: { len: 120, extra: p => { for (let i = 0; i < 6; i++) for (let j = 0; j < 7; j++) p.cut(blob([[-34 + i * 14, -6 - j * 16, 1], [-30 + i * 14, -11 - j * 16], [-34 + i * 14, -16 - j * 16, 1], [-38 + i * 14, -11 - j * 16]]), { tone: j % 2 ? 0.02 : 0.95 }); } } }); r.parts.head.box = KT.BIGHEAD; return r; },
-    smerdyakovHanky: () => { const r = CAST.smerdyakovGown(); Object.assign(r.parts, held('hanky', { at: [2, -20], z: 4, spot: '#6f93d6' })); return r; },
-    ivanLetter: () => coatRig('iv', IV, 'ivan', { armW: 16, low: 12, lowB: -4, props: held('letter', { at: [4, -28], z: 4, rot: 170 }) }),
-    fenyaBread: () => { const r = CAST.fenya(); Object.assign(r.parts, held('bread', { at: [2, -26], z: 4, rot: 170, scale: 1.2 })); return r; },
-    smerdyakovNotes: () => { const r = CAST.smerdyakovGown(); Object.assign(r.parts, held('notes', { at: [4, -30], z: 4, rot: 90, scale: 1.2, spot: '#f2c8d4' })); return r; },
-    ivanNotes: () => coatRig('iv', IV, 'ivan', { armW: 16, low: 12, lowB: -4, props: held('notes', { at: [4, -30], z: 4, rot: 90, scale: 1.25, spot: '#f2c8d4' }) }),
-    ivanTowel: () => coatRig('iv', IV, 'ivan', { armW: 16, low: 12, lowB: -4, props: { towel, ...held('glass', { at: [6, -24], z: 4, scale: 1.3 }) } }),
     ivanSick: () => coatRig('iv', IV, 'ivan', { armW: 16, low: 12, lowB: -4, tone: 0.95, torso: { lapel: false }, props: { towel } }),
     /* "a brownish reefer jacket", "check trousers", "a small pointed beard" (XI.9) */
     devil: () => checked(gentleman(head({ hair: 'long', hairTone: 0.22, beard: 'goatee', beardTone: 0.3, nose: 13, hook: 0.3, smile: 1, browY: 67, browW: 3.4, eye: 1.05, gaunt: 1, after: greying }), { tone: 0.5, spot: '#b58a5a', leg: 1.02, torso: { extra: scarf }, tails: { len: 34 }, props: held('lorgnette', { at: [2, -22], z: 4, rot: 180 }) })),
@@ -108,7 +92,6 @@
     /* "the poor child in the yard, without boots on his feet" (XII.3) */
     boyMitya: () => { const r = child(null, null, kid({ hair: 'short', hairTone: 0.14, nose: 6, eye: 1.8, browW: 4, smile: 1 }), { tone: 1, leg: 0.62, len: 34, props: held('nuts', { at: [2, -22], z: 4, rot: 180, scale: 1.3 }) });
       for (const k of ['shF', 'shB']) r.parts[k] = { ...r.parts[k], box: [-22, -110, 62, 124], draw(p) { p.piece(blob([[-12, 8], [-13, -30], [-8, -78], [-9, -98], [2, -106], [30, -106], [34, -100], [14, -90], [9, -70], [13, -30], [13, 8]]), { tone: 1, dir: 4, puff: 9, edge: 2 }); for (const x of [20, 25, 30]) p.line(open([[x, -105], [x - 1, -99]]), 1.4); } }; return r; },
-    foreman: () => gentleman(head({ hair: 'parted', hairTone: 0.6, nose: 8, eye: 1.2, browY: 66 }), { tone: 0.5, leg: 0.96, props: held('paper', { at: [2, -26], z: 4, rot: 170 }) }),
     usher: () => gentleman(head({ hair: 'short', hairTone: 0.5, beard: 'whiskers', beardTone: 0.5, nose: 12, frown: 1 }), { tone: 0.4, leg: 1.04, torso: { lapel: false, extra: p => { for (const y of [112, 92, 72, 52, 32, 12]) p.piece(oval(18, y, 3.4), { tone: 1, puff: 2, edge: 1.4 }); } } }),
     priest: () => monk(head({ hair: 'long', hairTone: 0.6, beard: 'full', beardTone: 0.6, nose: 11, fat: 5 }), { tone: 0.95, extra: p => { p.piece(rect(8, 36, 8, 38), { tone: 0.02, dir: 90, edge: 2 }); p.piece(rect(0, 54, 24, 8), { tone: 0.02, dir: 0, edge: 2 }); } }),
     miner: () => peasant(head({ hair: 'short', hairTone: 0.4, beard: 'full', beardTone: 0.45, nose: 13, gaunt: 1 }), { tone: 0.7, len: 60, props: held('pick', { at: [2, -16], z: 3 }) }),

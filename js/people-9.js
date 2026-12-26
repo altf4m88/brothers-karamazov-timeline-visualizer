@@ -1,6 +1,5 @@
 /* People added for Book XII (the trial), for the Epilogue and for the author’s own years, when they were checked step by step against the sources. */
 (() => {
-  const KT = (window.KT ||= {});
   const { blob, poly, oval, rect, CAST, PROPS, makeHead: head, gentleman, womanRig, monkRig: monk, dmitriRig, shadowOf: shadow, childRig: child, kidHead: kid, over, patch, satchel } = KT;
   const open = (pts, k) => blob(pts, true, k);
   const prop = (box, draw) => ({ box, draw });
@@ -139,7 +138,6 @@
     dostoevskyIll: () => give(writer({ tone: 0.97, tails: { len: 96 }, torso: { shirt: false, lapel: false, extra: p => { p.line(open([[12, 128], [15, 70]]), 2.2); for (const y of [112, 94, 76]) p.piece(oval(9, y, 2.4), { tone: 0.2, edge: 1 }); } } }), { gospel: F('gospel', { at: [2, -24], scale: 0.9 }), hanky: F('hanky', white({ at: [2, -18] })), stain: STAIN() }),
     /* his wife: she was thirty-one when the boy died */
     annaD: () => give(anna(), { pencil: F('pencil', white({ at: [3, -20] })), steno: B('steno', white({ at: [6, -14], z: -4.4 })), hanky: F('hanky', white({ at: [2, -18] })), hankyB: B('hanky', white({ at: [2, -18], z: 4.4 })), packet: F('envelope', white({ at: [4, -26], rot: 180, scale: 1.25 })), volume: F('gospel', { at: [2, -24], scale: 0.92 }), gospel: F('gospel', { at: [2, -24], scale: 0.9 }), candle: B('candle', { at: [2, -20], rot: 0, z: 4.2 }), airbag: F('airbag', { at: [2, -18], z: 4.2 }) }),
-    annaOut: () => give(anna({ shawl: { pattern: false, tone: 0.14 } }, { hat: 'bonnet', hatTone: 0.3 }), { hanky: F('hanky', white({ at: [2, -18] })) }),
     annaMourns: () => give(anna({ tone: 0.12, buttons: false }), { shirt: F('smallShirt', white({ at: [2, -12], scale: 1.05 })), hanky: B('hanky', white({ at: [2, -18], z: 4.4 })) }),
     /* "old Prokhorovna", who was staying with them */
     prokhorovna: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'kerchief', hatTone: 0.88, hair: 'none', fat: 6, nose: 11, chin: 3, smile: 0.9 }), { tone: 0.62, w: 1.1, leg: 0.86, apron: 1, buttons: false, flounce: false, shawl: { tone: 0.4 } }),

@@ -67,7 +67,6 @@
     for (const [x, y, r] of [[-34, 96, 0.6], [6, 104, 1.4], [-52, 44, 2.2], [22, 92, 0.2]]) p.piece(blob([[x, y], [x + 10 * Math.cos(r) - 4, y + 10 * Math.sin(r) + 4], [x + 20 * Math.cos(r), y + 20 * Math.sin(r), 1], [x + 10 * Math.cos(r) + 4, y + 10 * Math.sin(r) - 4]]), { tone: 1, dir: 40, edge: 1.6 });
   };
   const braid = p => { for (let i = 0; i < 8; i++) p.piece(oval(-34 - Math.sin(i * 0.5) * 6, 22 - i * 13, 9, 9), { tone: 0.35 + (i % 2) * 0.25, dir: i % 2 ? 50 : 130, puff: 6, edge: 2 }); p.piece(blob([[-44, -80], [-30, -80], [-28, -94, 1], [-46, -94, 1]]), { tone: 1, edge: 1.8 }); };
-  const bruise = p => { p.cut(blob([[14, 34], [24, 38], [31, 30], [24, 22], [15, 26]]), { tone: 0.15, dir: 60 }); p.line(open([[44, 26], [42, 14], [40, 2]]), 2.6); };
   const morion = p => { p.piece(blob([[-42, 74], [-34, 104], [-4, 120], [28, 106], [40, 78], [0, 84]]), { tone: 0.95, dir: 60, puff: 16, edge: 2.4 }); p.piece(blob([[-30, 108], [-2, 138], [26, 110], [-2, 120]]), { tone: 0.8, dir: 90, edge: 2.2 }); p.piece(blob([[-62, 92, 1], [-36, 72], [0, 68], [36, 72], [64, 90, 1], [36, 82], [0, 80], [-36, 82]]), { tone: 1, dir: 0, puff: 4, edge: 2.2 }); };
   const ruff = p => { for (let i = 0; i < 9; i++) p.piece(oval(-24 + i * 6.4, 124 - Math.abs(i - 4) * 1.4, 6, 10), { tone: 1, dir: 90, puff: 4, edge: 2 }); };
   const earring = p => { p.line(oval(-8, 24, 7), 2.6, 1, 0); };
@@ -84,7 +83,6 @@
   /* "unwashed and in dirty linen" (I.3) */
   const dirty = q => { for (const [x, y, a, b] of [[-12, 84, 11, 8], [14, 58, 9, 12], [-6, 30, 13, 8], [18, 96, 6, 5], [4, 6, 12, 7]]) q.cut(oval(x, y, a, b), { tone: 0.35, dir: 60 + x }); for (const [x, y] of [[-20, 60], [10, 78]]) q.line(open([[x, y], [x + 9, y - 3], [x + 5, y - 12]]), 2); };
   const apron = q => { q.piece(blob([[-26, 96, 1], [24, 96, 1], [34, 20], [32, -14, 1], [-30, -14, 1], [-32, 20]]), { tone: 1, dir: 88, puff: 8, edge: 2.2 }); for (const [x, y] of [[-8, 50], [12, 30], [4, 72]]) q.cut(blob([[x - 7, y], [x, y + 6], [x + 8, y + 1], [x, y - 5]]), { tone: 0 }); };
-  const highBrow = p => { p.line(open([[24, 76], [34, 74]]), 1.6); p.line(open([[22, 71], [35, 69]]), 1.4); };
 
   Object.assign(CAST, {
     /* ---------- before the novel ---------- */
@@ -97,10 +95,7 @@
     dmitriTot: () => child('dm', DM, kid({ hair: 'short', hairTone: 0.12, eye: 1.8, browW: 4.4, smile: -0.6 }), { tone: 1, leg: 0.5, len: 26, headScale: 1.36 }),
     /* "barefooted, wearing nothing but a hempen smock. Her coarse, almost black hair curled like lamb's wool" (III.2) */
     lizaveta: () => womanRig(null, null, head({ female: 1, hair: 'none', fat: 9, nose: 5, eye: 1.6, browY: 66, after: wool }), { tone: 1, w: 0.72, leg: 0.72, headScale: 1.12, buttons: false, flounce: false, sash: 1 }),
-    grigoryBabe: () => { const r = CAST.grigory(); Object.assign(r.parts, babe({ spot: SM }), heldB('lantern', { spot: '#ffc766', z: -3.6 })); return r; },
-    babySm: () => babyRig('sm', SM), babyIv: () => babyRig('iv', IV), babyAl: () => babyRig('al', '#199e70'),
-    /* "a meek and gentle creature"; "those innocent eyes" (I.3) */
-    sofia: () => womanRig(null, null, head({ female: 1, hair: 'bun', hairTone: 0.65, nose: 6, eye: 1.8, browW: 2, browY: 65, smile: -0.4 }), { tone: 1, w: 0.8, leg: 0.88, buttons: false }),
+    babySm: () => babyRig('sm', SM), babyIv: () => babyRig('iv', IV), sofia: () => womanRig(null, null, head({ female: 1, hair: 'bun', hairTone: 0.65, nose: 6, eye: 1.8, browW: 2, browY: 65, smile: -0.4 }), { tone: 1, w: 0.8, leg: 0.88, buttons: false }),
     sofiaLoose: () => womanRig(null, null, head({ female: 1, hair: 'long', hairTone: 0.65, nose: 6, eye: 1.8, browW: 2, browY: 67, smile: -1 }), { tone: 0.95, w: 0.82, leg: 0.88, buttons: false, flounce: false }),
     generalWidow: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'bonnet', hair: 'none', nose: 16, hook: 0.9, chin: 6, frown: 1, fat: 4, browW: 4 }), { tone: 0.3, w: 1.12, leg: 1.02, shawl: { tone: 0.75 } }),
     ivanBoy: () => child('iv', IV, kid({ hair: 'parted', hairTone: 0.35, frown: 1, smile: -0.6 }), { tone: 0.85, leg: 0.64, len: 44, extra: dirty, props: rugPart }),
@@ -163,8 +158,6 @@
     ivanBag: () => { const r = coatRig('iv', IV, 'ivan', { armW: 16, low: 12, lowB: -4 }); Object.assign(r.parts, heldB('bag', { z: -4.9 })); return r; },
     gypsy: () => womanRig(null, null, head({ female: 1, hair: 'abundant', hairTone: 0.06, nose: 10, eye: 1.6, browW: 4, browTone: 0, smile: 1.4, after: earring }), { tone: 0.75, w: 1.1, leg: 0.98, shawl: {}, props: held('tambourine', { at: [2, -30], z: 4 }) }),
     gypsyMan: () => { const r = peasant(head({ hair: 'long', hairTone: 0.05, beard: 'full', beardTone: 0.06, nose: 12, browTone: 0, smile: 1 }), { tone: 0.4 }); r.parts.guitar = CAST.smerdyakovGuitar().parts.guitar; return r; },
-    smerdyakovBow: () => CAST.smerdyakovNapkin(),
-
     seminarist: () => gentleman(head({ hair: 'long', hairTone: 0.3, beard: 'wisp', nose: 13, gaunt: 1, smile: 0.6 }), { tone: 0.4, leg: 1.04 }),
     nurse: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'kerchief', hatTone: 0.95, hair: 'none', nose: 9, eye: 1.7, browY: 68 }), { tone: 0.55, w: 0.95, apron: true, buttons: false }),
 
@@ -210,12 +203,8 @@
     sinnerB: () => gentleman(head({ hair: 'fringe', hairTone: 0.4, beard: 'full', beardTone: 0.2, fat: 8, nose: 11, eye: 1.8, browY: 68 }), { tone: 0.9, belly: 14, torso: { lapel: false, shirt: false }, tails: { len: 30 } }),
 
     /* ---------- outside the novel: no id, and so no string ---------- */
-    dostoevsky: () => gentleman(head({ hair: 'parted', hairTone: 0.45, beard: 'long', beardTone: 0.55, nose: 11, gaunt: 1, old: 1, browY: 65, lid: 1, after: highBrow }), { tone: 0.32, leg: 0.98 }),
-    dostoevskyHat: () => gentleman(head({ hair: 'parted', hairTone: 0.45, beard: 'long', beardTone: 0.55, nose: 11, gaunt: 1, old: 1, browY: 65, lid: 1, hat: 'top' }), { tone: 0.32, leg: 0.98 }),
     solovyov: () => gentleman(head({ hair: 'long', hairTone: 0.1, beard: 'full', beardTone: 0.1, nose: 11, gaunt: 1, browTone: 0, browW: 5, eye: 1.4 }), { tone: 0.55, leg: 1.12 }),
     printer: () => peasant(head({ hair: 'short', hairTone: 0.4, beard: 'droop', nose: 13, hat: 'cap', hatTone: 0.95 }), { tone: 0.6, len: 50, torso: { extra: apron } }),
-    printerSheet: () => { const r = peasant(head({ hair: 'fringe', hairTone: 0.7, beard: 'full', beardTone: 0.6, nose: 12, old: 1 }), { tone: 0.45, len: 50, torso: { extra: apron } }); Object.assign(r.parts, held('sheet', { at: [4, -28], z: 4, rot: 180, scale: 1.2 })); return r; },
-    printerBoy: () => child(null, null, kid({ hair: 'short', hairTone: 0.3, hat: 'cap', nose: 6, smile: 1 }), { tone: 0.6, len: 40, extra: apron, props: held('sheet', { at: [2, -24], z: 4, rot: 180 }) }),
     narrator: () => { const r = gentleman(head({ hair: 'short', hairTone: 0.85, beard: 'whiskers', beardTone: 0.9, nose: 13, old: 1, smile: 1.2, fat: 5 }), { tone: 0.45, belly: 12, leg: 0.95 }); Object.assign(r.parts, heldB('candle', { at: [2, -22], z: -3.4 })); return r; },
   });
 })();

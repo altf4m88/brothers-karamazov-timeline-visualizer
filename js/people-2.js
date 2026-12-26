@@ -88,10 +88,7 @@
     crazed: () => womanRig(null, null, head({ female: 1, hair: 'long', hairTone: 0.55, nose: 9, gaunt: 1, eye: 1.6, browY: 67, after: mouth }), { tone: 0.8, w: 0.82, flounce: false, buttons: false }),
     zosimaStole: () => { const r = CAST.zosima(); Object.assign(r.parts, held('stoleEnd', { at: [0, -18], z: 4 })); r.parts.stole = { box: [-30, -30, 70, 170], on: 'torso', at: [0, 0], z: 1.8, draw(p) { p.piece(blob([[-12, 128, 1], [2, 132, 1], [20, 84], [24, 0, 1], [6, -4, 1], [4, 80]]), { tone: 1, dir: 88, puff: 6, edge: 2.2 }); for (const y of [20, 56, 90]) { p.cut(rect(11 - (y > 80 ? 4 : 0), y - 9, 4, 18), { tone: 0 }); p.cut(rect(6 - (y > 80 ? 4 : 0), y, 14, 4), { tone: 0 }); } } }; return r; },
     /* the same people with something in their hands */
-    fyodorBandage: () => coatRig('fy', '#e66767', 'fyodor', { belly: 24, armW: 18, headX: 10, leg: 0.88, tone: 0.8, head: { bandage: true }, props: { bandage: { ...CAST.fyodorGown().parts.bandage, spot: '#c23a3f' }, ...held('glassRound', { at: [2, -22], z: 4 }) } }),
     fyodorGlass: () => coatRig('fy', '#e66767', 'fyodor', { belly: 24, armW: 18, headX: 10, leg: 0.88, props: held('glass', { at: [6, -24], z: 4 }) }),
-    dmitriGlass: () => coatRig('dm', '#d95926', 'dmitri', { armW: 18, tails: { pocket: true }, props: held('glass', { at: [4, -26], z: 4 }) }),
-    ivanTicket: () => coatRig('iv', '#3987e5', 'ivan', { armW: 16, low: 12, lowB: -4, props: held('ticket', { at: [4, -28], z: 4, rot: 180, spot: '#ffd98a' }) }),
     smerdyakovNapkin: () => { const r = CAST.smerdyakov(); Object.assign(r.parts, heldB('towel', { at: [4, 0], z: -4.2, scale: 0.8 })); return r; },
     smerdyakovGuitar: () => { const r = CAST.smerdyakov(); r.parts.guitar = { box: [-70, -50, 220, 110], on: 'torso', at: [4, 34], z: 2, rot: 14, draw(p) {
       p.piece(poly([[32, -6], [128, -4], [128, 6], [32, 8]]), { tone: 0.5, dir: 0, edge: 2 }); p.piece(poly([[126, -8], [144, -6], [144, 9], [126, 10]]), { tone: 0.8, dir: 90, edge: 2 });

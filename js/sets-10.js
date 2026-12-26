@@ -66,6 +66,8 @@
   ];
   /* "a row of arm-chairs had been placed there" for "the most distinguished and important of the men visitors" */
   const grandees = () => put(-8.15, [-4.8, 2.4, 10.8, 4.2], p => { for (const [x, k] of [[-3.5, 'grey'], [-0.72, 'bald'], [1.98, 'grey'], [4.7, 'bald']]) { p.piece(blob([[x - 0.72, 2.6, 1], [x - 0.76, 4.5], [x - 0.4, 5.0], [x + 0.4, 5.0], [x + 0.76, 4.5], [x + 0.72, 2.6, 1]]), { tone: 0.55, dir: 90, puff: 0.2, edge: 0.06 }); bust(p, x, 3.66, 0.8, x < MID ? 1 : -1, k, 0.24); p.piece(star(x + (x < MID ? 0.22 : -0.22), 3.42, 0.17), { tone: 1, dir: 45, edge: 0.03 }); } }, { id: 'cgrand' });
+  /* the judges' own chairs, empty until they come in */
+  const thrones = () => put(-7.86, [-3.4, 2.2, 8.0, 3.8], p => { for (const x of [-2.2, 0.6, 3.4]) { p.piece(blob([[x - 0.7, 2.4, 1], [x - 0.74, 4.7], [x - 0.6, 5.06, 1], [x, 5.36], [x + 0.6, 5.06, 1], [x + 0.74, 4.7], [x + 0.7, 2.4, 1]]), { tone: 0.8, dir: 90, puff: 0.16, edge: 0.07 }); p.piece(blob([[x - 0.48, 2.4, 1], [x - 0.52, 4.6], [x, 4.94], [x + 0.52, 4.6], [x + 0.48, 2.4, 1]]), { tone: 0.3, dir: 45, puff: 0.14, edge: 0.05 }); p.piece(star(x, 5.44, 0.2), { tone: 1, dir: 0, edge: 0.04 }); } }, { id: 'cthrones', spot: '#9c3237', spotK: 0.2 });
   /* the platform, the long table with its red cloth, the mirror of justice, the bell */
   const bench = hour => [
     put(-7.0, [-5.6, 0, 12.6, 5.6], p => {
@@ -198,7 +200,7 @@
     const f = [];
     if (carriages) f.push(...landscape());
     for (const k of pics) f.push(...PICS[k]());
-    f.push(...backWall(hour), ...drapes(), ...wallClock(time), ...gallery(hour, { gap }), ...lawyers(), grandees(), ...bench(hour), bell(), ...jury({ foreman }), ...proofs(), ...dock(), desk(-3.55, -5.5, 1, 'cdeskP'), desk(-2.45, 4.7, -1, 'cdeskD'), chairs(seats), ...publicRows());
+    f.push(...backWall(hour), ...drapes(), ...wallClock(time), ...gallery(hour, { gap }), ...lawyers(), grandees(), thrones(), ...bench(hour), bell(), ...jury({ foreman }), ...proofs(), ...dock(), desk(-3.55, -5.5, 1, 'cdeskP'), desk(-2.45, 4.7, -1, 'cdeskD'), chairs(seats), ...publicRows());
     if (hour === 'lamps' || hour === 'night') f.push(...lusters());
     if (binding) f.push(threads()); if (devil) f.push(tail());
     if (pics.includes('bill')) f.push(put(-4.06, [-0.2, 2.3, 1.6, 1.3], p => { p.piece(poly([[0.1, 2.62], [1.02, 2.56], [1.08, 3.24], [0.16, 3.3]]), { tone: 1, dir: 0, edge: 0.05 }); for (let i = 0; i < 4; i++) p.line(open([[0.24, 3.14 - i * 0.13], [0.9, 3.1 - i * 0.13]]), 0.03); }, { id: 'cletter', self: 0.3 })); // Katerina's letter, put with the other proofs

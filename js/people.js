@@ -210,14 +210,11 @@
     for (let i = 0; i < 6; i++) for (let j = 0; j < 9; j++) { const x = -46 + i * 20 + (j % 2) * 10, y = 112 - j * 27; if (x > -50 - j * 2 && x < 34 + j * 5) p.cut(blob([[x, y + 6, 1], [x + 5, y], [x, y - 6, 1], [x - 5, y]]), { tone: 0.05 }); }
   }, on: 'torso', at: [0, 0], z: 3.3 };
   Object.assign(CAST, {
-    dmitriFence: () => { const r = dm({ grip: true, props: { pestle: { ...PROPS.pestle, on: 'handF', at: [2, -18], z: 3.1, rot: 78, spot: '#e2b04c' }, ...heldB('towel', { scale: 0.8 }) } }); return r; },
     dmitriBlood: () => bloody(dm({ props: held('notes', { at: [4, -34], z: 4, rot: 90, scale: 1.3 }) })),
     dmitriNotes: () => dm({ props: held('notes', { at: [4, -30], z: 4, rot: 90 }) }),
     dmitriBare: () => dm({}),
     dmitriQuilt: () => { const r = dm({ tone: 0.95, plain: true, torso: { lapel: false }, props: { quilt } }); for (const k of ['shF', 'shB']) r.parts[k] = { ...r.parts[k], box: [-22, -110, 62, 124], draw: bareLeg }; r.parts.quilt.spot = '#d95926'; return r; },
-    dmitriRag: () => dm({ tone: 0.7, props: held('rag', { at: [2, -20], z: 4 }) }),
     driver: () => peasant(head({ hair: 'none', hat: 'cap', beard: 'full', beardTone: 0.45, nose: 13 }), { tone: 0.6, props: held('lantern', { spot: '#ffc766', z: 4 }) }),
-    trifonCards: () => peasant(head({ hair: 'parted', hairTone: 0.4, beard: 'full', beardTone: 0.4, fat: 8, nose: 12 }), { tone: 0.62, belly: 14, props: held('pack', { at: [2, -26], z: 4 }) }),
     khokhlakovaIkon: () => { const r = CAST.khokhlakova(); r.parts.held = { ...PROPS.neckIkon, on: 'handF', at: [2, -18], z: 4 }; return r; },
     peasantA: () => peasant(head({ hair: 'short', hairTone: 0.6, beard: 'full', beardTone: 0.65, nose: 13, brow: 1 }), { tone: 0.5 }),
     peasantB: () => peasant(head({ hair: 'long', hairTone: 0.35, beard: 'long', beardTone: 0.4, nose: 15, old: 1 }), { tone: 0.66, leg: 1.05 }),
