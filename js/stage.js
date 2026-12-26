@@ -84,8 +84,8 @@
     const snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ size: 0.36, color: new THREE.Color().setRGB(0.95, 0.94, 0.9), map: (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.beginPath(); g.arc(16, 16, 14, 0, 7); g.fill(); return new THREE.CanvasTexture(c); })(), alphaTest: 0.5 }));
     snow.frustumCulled = false; snow.visible = false; scene.add(snow);
     function stepSnow(cue, dt, t) {
-      const s = cue.snow, some = !!s && typeof s === 'object'; // { from, to, w }: it snows only then
-      snow.visible = !!s && setIn > 0.5 && (!some || (state.time >= s.from && state.time < s.to)); if (!snow.visible || still) return;
+      const s = cue.snow, some = !!s && typeof s === 'object'; // { from, to, w } or { spans: [[from, to], …], w }: it snows only then
+      snow.visible = !!s && setIn > 0.5 && (!some || (s.spans || [[s.from, s.to]]).some(([a, b]) => state.time >= a && state.time < b)); if (!snow.visible || still) return;
       const w = s === true ? 0.25 : some ? s.w : s;
       for (let i = 0; i < SNOW; i++) { let y = snowPos[i * 3 + 1] - snowV[i] * dt, x = snowPos[i * 3] - w * dt * (1 + snowV[i]) + Math.sin(t * 0.8 + i) * dt * 0.25; if (y < 0) { y += 14; } if (x < -15) x += 30; snowPos[i * 3] = x; snowPos[i * 3 + 1] = y; }
       snowGeo.attributes.position.needsUpdate = true;
@@ -116,7 +116,7 @@
     }
     const drawCurtain = (down, instant = still) => { veil.to = down ? 1 : 0; if (instant) veil.k = veil.to; };
 
-    /* ---------- strings: one per character, running the length of the novel ---------- */
+    /* ---------- strings: one per character, running the length of the novel. Someone hidden behind a wall (quiet) has none ---------- */
     const strings = new THREE.Group(); scene.add(strings);
     const ribbon = (color, n, w) => {
       const g = new THREE.BufferGeometry(), pos = new Float32Array(n * 6), idx = [];
@@ -140,7 +140,7 @@
     function stepStrings(t) {
       const top = view.top - 0.55;
       for (const s of STR) {
-        const y = top - s.i * 0.07, z = -0.45, a = actors.find(q => q.id === s.id && q.on), cut = s.end && order.indexOf(s.end) < order.indexOf(KT.CUES[state.id].before || state.id); // an introduction stands before a scene
+        const y = top - s.i * 0.07, z = -0.45, a = actors.find(q => q.id === s.id && q.on && !hushed(q.cue.quiet, state.time)), cut = s.end && order.indexOf(s.end) < order.indexOf(KT.CUES[state.id].before || state.id); // an introduction stands before a scene
         s.amt += ((a ? 1 : 0) - s.amt) * 0.12;
         const pts = [], n = 40, sway = still ? 0 : Math.sin(t * 0.7 + s.i) * 0.02;
         const pegX = a ? anchor(a.puppet, 'head')[0] * 0.96 : s.peg; if (a) s.peg = pegX;

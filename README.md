@@ -1,6 +1,6 @@
 # brothers-karamazov-timeline-visualizer
 
-The timeline of Dostoevsky's *The Brothers Karamazov* as a paper theatre in the look of a wood engraving. Jointed puppets on coloured strings play 93 scenes in the order they happen: 83 from the novel's own story, five told inside it, and five from the author's life. It assumes that you have not read the novel.
+The timeline of Dostoevsky's *The Brothers Karamazov* as a paper theatre in the look of a wood engraving. Jointed puppets on coloured strings play 94 scenes in the order they happen: 84 from the novel's own story, five told inside it, and five from the author's life. It assumes that you have not read the novel.
 
 - **Introductions**: the main characters are introduced just before their first scene, without giving anything away. A fifteenth stop shows how things stand on the day the novel opens. They can be skipped.
 - **Names over the puppets**: who is on stage and what they are to each other. They can be switched off.
