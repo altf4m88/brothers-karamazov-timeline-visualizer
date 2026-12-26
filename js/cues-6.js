@@ -328,6 +328,6 @@
     },
   });
 
-  /* This file is loaded last: every scene that has a cue, in the order things happen. */
-  KT.PLATES = KT.ORDER.filter(e => KT.CUES[e.id]).map(e => e.id);
+  /* The public sits below the front edge of the stage. */
+  for (const id of ['t1', 't1b', 't2', 't2b', 't3', 't4', 't5', 't6']) KT.CUES[id].pit = true;
 })();

@@ -1,7 +1,7 @@
-/* People added for Book XII, the trial, when it was checked step by step against the text. */
+/* People added for Book XII, the trial, and for the Epilogue, when they were checked step by step against the text. */
 (() => {
   const KT = (window.KT ||= {});
-  const { blob, poly, oval, rect, CAST, PROPS, makeHead: head, gentleman, monkRig: monk, dmitriRig, shadowOf: shadow } = KT;
+  const { blob, poly, oval, rect, CAST, PROPS, makeHead: head, gentleman, womanRig, monkRig: monk, dmitriRig, shadowOf: shadow, childRig: child, kidHead: kid, over, patch, satchel } = KT;
   const open = (pts, k) => blob(pts, true, k);
   const prop = (box, draw) => ({ box, draw });
   const give = (r, ...more) => { Object.assign(r.parts, ...more); return r; };
@@ -56,5 +56,52 @@
     /* Herzenstube twenty-three years ago: "I was forty-five then, and had only just come here." */
     herzYoung: () => gentleman(head({ hair: 'parted', hairTone: 0.2, beard: 'whiskers', beardTone: 0.18, nose: 12, fat: 6, smile: 0.8, eye: 1.1 }), { tone: 0.5, belly: 12, leg: 0.92, props: { nuts: F('nuts', { rot: 180, scale: 1.2 }) } }),
     mityaChild: () => { const r = give(CAST.boyMitya(), { breeches }); return r; },
+  });
+
+  /* ================================================================ The Epilogue ================================================================ */
+  Object.assign(PROPS, {
+    /* the captain's "soft, old, wide-brimmed hat" (Ep.3) */
+    softHat: prop([-52, -34, 104, 62], p => {
+      p.piece(blob([[-26, -10, 1], [-30, 8], [-20, 22], [-4, 15], [12, 23], [28, 9], [25, -10, 1]]), { tone: 0.62, dir: 86, puff: 15, edge: 2.2, folds: g => { g.strokeStyle = '#000'; g.lineWidth = 4; g.stroke(open([[-12, 18], [-8, 4], [-14, -8]])); g.stroke(open([[14, 18], [10, 5], [15, -8]])); } });
+      p.piece(blob([[-48, -6], [-20, -15], [6, -13], [30, -17], [49, -9], [44, -20], [16, -27], [-14, -26], [-42, -18]]), { tone: 0.72, dir: 2, puff: 6, edge: 2.2 }); p.line(open([[-26, -8], [0, -14], [25, -9]]), 4.5, 0.12, 0);
+    }),
+    /* one white flower */
+    bloom: prop([-18, -44, 36, 56], p => { p.line(open([[0, 8], [2, -12], [0, -28]]), 2.4, 0.7, 90); p.piece(blob([[1, -10], [10, -8], [15, -14], [8, -16]]), { tone: 0.5, dir: 20, edge: 1.4 }); for (let k = 0; k < 5; k++) p.piece(oval(Math.cos(k * 1.257 + 0.3) * 6.4, -31 + Math.sin(k * 1.257 + 0.3) * 6.4, 5.4), { tone: 1, dir: k * 60, puff: 2.4, edge: 1.5 }); p.cut(oval(0, -31, 2.4), { tone: 0 }); }),
+    spade: prop([-22, -150, 44, 190], p => { p.piece(blob([[-3, 34], [3, 34], [4, -98], [-4, -98]]), { tone: 0.85, dir: 90, puff: 3, edge: 1.8 }); p.piece(rect(-9, 30, 18, 6), { tone: 0.9, dir: 0, edge: 1.8 }); p.piece(blob([[-15, -96, 1], [15, -96, 1], [14, -128], [0, -146], [-14, -128]]), { tone: 0.75, dir: 90, puff: 5, edge: 2.2 }); }),
+  });
+  const hatB = (o = {}) => B('softHat', { at: [2, -24], rot: 180, scale: 1.05, ...o }), white = o => ({ self: 0.3, ...o });
+  /* the boys out of doors, each with his bag: "they all had their school-bags or satchels on their shoulders" (Ep.3) */
+  const out = (r, bag = true) => { delete r.parts.held; delete r.parts.heldB; return bag ? over(r, 'torso', satchel) : r; };
+  const faced = (r, h) => { r.parts.head = child(null, null, kid(h), {}).parts.head; return r; }, capB = { ...PROPS.cap, on: 'handB', at: [4, -24], z: -3 }; // the same boy without the grin he had when they were throwing stones
+  const muffler = p => { p.piece(blob([[-22, 126], [-4, 138], [20, 132], [26, 116], [10, 106], [-18, 108]]), { tone: 1, dir: 8, puff: 8, edge: 2.2 }); p.piece(blob([[8, 112, 1], [22, 110, 1], [24, 62, 1], [10, 60, 1]]), { tone: 1, dir: 88, puff: 5, edge: 2 }); for (const y of [72, 82]) p.line(open([[10, y], [23, y + 1]]), 3, 0.1, 0); };
+
+  Object.assign(CAST, {
+    /* the captain at the coffin, with "a bunch in his trembling hands" */
+    snegiryovGrief: () => give(CAST.snegiryovBare(), { flowers: F('flowers', white({ at: [3, -20], scale: 1.15 })), bloom: F('bloom', white({ at: [3, -22] })) }),
+    /* "in his short old summer overcoat, with his head bare and his soft, old, wide-brimmed hat in his hand" */
+    snegiryovSummer: () => {
+      const r = CAST.snegiryovBare(), light = gentleman(head({}), { tone: 0.95, torso: { extra: p => { patch(-14, 40, 10)(p); patch(20, 84, 8)(p); } }, tails: { len: 92, extra: patch(20, -44, 12) } });
+      for (const k of ['torso', 'tails', 'armF', 'foreF', 'armB', 'foreB']) r.parts[k] = light.parts[k];
+      return give(r, { hat: hatB(), hatArm: { ...PROPS.softHat, on: 'torso', at: [16, 34], z: 3.6, rot: 82, scale: 1.05 }, flowers: F('flowers', white({ at: [3, -20], scale: 1.15 })), flowersB: B('flowers', white({ at: [3, -20], z: 4.6, scale: 1.15 })), bloom: F('bloom', white({ at: [3, -22] })), bread: F('bread', { at: [3, -20], z: 4 }), candle: F('candle', { at: [2, -20], rot: 0 }), boot: F('boot', { at: [4, -26], rot: 170, spot: '#b06a3c', self: 0.12 }) });
+    },
+    captainWifeLast: () => { const r = CAST.captainWife(); delete r.parts.gun; return give(r, { flowers: F('flowers', white({ at: [3, -20], scale: 1.1 })) }); },
+    /* "What an idea, bury him by an unholy stone, as though he had hanged himself!" */
+    landlady: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'kerchief', hatTone: 0.4, hair: 'none', nose: 12, fat: 5, chin: 3, frown: 1, browTone: 0.75 }), { tone: 0.62, apron: 1, w: 1.08, leg: 0.88, buttons: false, flounce: false, shawl: { tone: 0.3 } }),
+    /* "About twelve" boys, with Kolya at their head */
+    kartashovOut: () => give(out(child(null, null, kid({ hair: 'long', hairTone: 0.75, nose: 4, eye: 1.8, browY: 67 }), { tone: 0.7, leg: 0.8 })), { blush: { ...prop([-20, 8, 60, 50], p => { p.piece(blob([[-10, 28], [-2, 40], [12, 39], [25, 32], [28, 22], [18, 15], [2, 18]]), { tone: 0.92, dir: 30, edge: 0 }); }), on: 'head', at: [0, 0], z: 0.9, spot: '#e0574c', spotK: 0.75, self: 0.1 } }), // "blushed up to his ears like a peony"
+    boyCapOut: () => faced(out(CAST.boyCap(), false), { hair: 'short', hat: 'cap', nose: 7 }), boyRedOut: () => out(CAST.boyRed()), boyBootsOut: () => faced(out(CAST.boyBoots()), { hair: 'parted', hairTone: 0.3, nose: 5, hat: 'cap', hatTone: 0.8 }), boyFatOut: () => faced(out(CAST.boyFat()), { hair: 'short', hairTone: 0.6, fat: 10, nose: 4 }), boyCurlyOut: () => faced(out(CAST.boyCurly()), { hair: 'fringe', hairTone: 0.35, nose: 6 }),
+    /* in the church and at the grave nobody keeps his cap on */
+    boyCapBare: () => give(faced(out(CAST.boyCap(), false), { hair: 'short', nose: 7 }), { cap: capB }), boyBootsBare: () => give(faced(out(CAST.boyBoots()), { hair: 'parted', hairTone: 0.3, nose: 5 }), { cap: capB }), boyFurBare: () => out(child(null, null, kid({ hair: 'short', hairTone: 0.3, nose: 5 }), { tone: 0.5, leg: 0.78, len: 74 })),
+    boyTall: () => out(child(null, null, kid({ hair: 'parted', hairTone: 0.15, nose: 9, gaunt: 1, browY: 66 }), { tone: 0.36, leg: 1.0, len: 70 })),
+    boySmall: () => out(child(null, null, kid({ hair: 'fringe', hairTone: 0.9, nose: 3, eye: 1.8, browY: 67 }), { tone: 0.92, leg: 0.6, len: 58, headScale: 1.3 })),
+    boyFur: () => out(child(null, null, kid({ hair: 'short', hairTone: 0.3, hat: 'fur', hatTone: 0.3, nose: 5 }), { tone: 0.5, leg: 0.78, len: 74 })),
+    boyScarf: () => over(out(child(null, null, kid({ hair: 'short', hairTone: 0.12, nose: 6, eye: 1.5 }), { tone: 0.66, leg: 0.86, len: 56 })), 'torso', muffler),
+    /* Smurov "picked it up and carried it after him", and threw "a piece of red brick" at the sparrows */
+    boySmurovHat: () => give(CAST.boySmurovOut(), { hat: hatB({ scale: 0.95 }), brick: F('stone', { at: [2, -8], spot: '#b5523b', scale: 1.1 }) }),
+    gravemanA: () => give(CAST.peasantA(), { spade: F('spade', { at: [2, -12] }) }), gravemanB: () => give(CAST.peasantB(), { spade: F('spade', { at: [2, -12] }) }),
+    /* what Alyosha sees at the stone: "Ilusha, weeping and hugging his father" */
+    ilyushaShade: () => shadow(CAST.ilyusha()), snegiryovShade: () => shadow(CAST.snegiryovBare()),
+    /* Katerina with what Ivan left her: "a sealed envelope" and "nearly ten thousand" (Ep.1) */
+    katerinaPlan: () => give(CAST.katerina(), { envelope: F('envelope', white({ at: [4, -26], scale: 0.9 })), notes: F('notes', { at: [4, -28], rot: 90, scale: 1.2, spot: PINK }), hanky: F('hanky', white({ at: [2, -18] })) }),
   });
 })();

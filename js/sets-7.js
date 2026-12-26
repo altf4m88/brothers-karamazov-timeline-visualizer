@@ -155,12 +155,17 @@
   /* "At the bottom of the steps ... two carts stood in readiness." (IX.9): the inn by day, brought forward */
   function innYard() {
     const f = KT.KIT.innFront({ lit: false, ids: 'D' }).map(q => ({ ...q, z: q.z + 2.4 }));
+    f.push(put(-3.68, [-21, 0, 11.6, 12.4], p => { // what is seen past the corner of the inn: a grey morning, two huts, a wattle fence
+      const r = seeded(83); p.piece(rect(-21, 0, 11.6, 12.4), { tone: [0, 1, 0.92, 0, 12, 0.6], dir: 0 }); for (const [x, y, w] of [[-18, 8.2, 5.6], [-13.4, 9.4, 3.4], [-15.4, 6.9, 3.0]]) p.piece(blob([[x - w / 2, y, 1], [x - w * 0.1, y + 0.2], [x + w / 2, y + 0.04, 1], [x, y - 0.14]]), { tone: 0.3, dir: 1, edge: 0.02 });
+      for (const [x, w, h] of [[-19.4, 3.2, 1.9], [-13.6, 2.8, 1.7]]) { logs(p, x, 1.0, w, h, { size: 0.34, tone: 0.3, r }); p.piece(poly([[x - 0.4, 1.0 + h], [x + w + 0.4, 1.0 + h], [x + w * 0.72, 2.5 + h], [x + w * 0.28, 2.5 + h]]), { tone: 0.44, dir: 76, puff: 0.1, edge: 0.05 }); p.piece(rect(x + w * 0.4, 1.7, 0.6, 0.7), { tone: 0.06, dir: 90, edge: 0.05 }); }
+      tree(p, -15.6, 6.4, { lean: 0.4, tone: 0.3, r, leaves: 1 }); fence(p, -21, -9.4, 1.7, { tone: 0.42, r }); p.piece(rect(-21, 0, 11.6, 0.2), { tone: 0.5, dir: 0, edge: 0.04 });
+    }, { id: 'innsideD' }));
     f.push(put(-3.2, [2.7, 0, 9.8, 4.6], p => { telegaBack(p, 6.4); telega(p, 6.4, { tone: 0.55 }); }, { id: 'ecartB' }));
     f.push(put(-1.95, [-3.0, 0.8, 5.0, 1.8], p => telegaBack(p, -2.4), { id: 'ecartA' }), put(-1.5, [-3.0, 0, 7.6, 2.4], p => telega(p, -2.4), { id: 'ecart' }), put(-1.7, [1.6, 0, 6.0, 4.4], p => horse(p, 4.3, 0.05, 1.06, { tone: 0.55, bow: true, r: seeded(4) }), { id: 'enag' }));
     f.push(earth('efloor', 57, 0.42));
     return f;
   }
-  FRONT.yard = ['innwallD', 'innlightD', 'innhallD', 'innstepsD', 'ecartB', 'ecartA', 'ecart', 'enag'];
+  FRONT.yard = ['innsideD', 'innwallD', 'innlightD', 'innhallD', 'innstepsD', 'ecartB', 'ecartA', 'ecart', 'enag'];
   function inquest() { const s = KT.SETS.blueRoom({ arrest: true, view: true }); s.flats.push(...marketFront(), ...dreamFront(), ...innYard()); return s; }
 
   /* IX.1-2: the lodge from inside and from outside, Madame Khokhlakova's drawing-room, the police captain's, and the road at sunrise */

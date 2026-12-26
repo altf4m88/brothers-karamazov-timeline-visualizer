@@ -89,7 +89,7 @@
     const y = [...(came ? drop ? [[0, 30], [came - 0.01, 30], [came, RISE], [came + TRIP, 0]] : [[0, -30], [came - 0.01, -30], [came, -RISE], [came + TRIP, 0]] : [[0, 0]]), ...(went ? [[went, 0], [went + TRIP, RISE], [went + TRIP + 0.01, 30]] : []), ...(again ? [[again - 0.01, 30], [again, RISE], [again + TRIP, 0]] : [])];
     for (const id of ids) if (!doors[id]) o[id] = y.map(([t, v]) => [t, { y: v }]);
     for (const id in doors) { const w = doors[id], at = t => { let v = w[0][1]; for (const [T, W] of w) if (T <= t) v = W; return v; }; o[id] = [...y.map(([t, v]) => [t, { y: v, w: at(t) }]), ...w.filter(([T]) => !y.some(([t]) => t === T)).map(([T, W]) => { let v = y[0][1]; for (const [t, Y] of y) if (t <= T) v = Y; return [T, { y: v, w: W }]; })].sort((a, b) => a[0] - b[0]); }
-    if (floor) o[floor] = [...(came ? [[0, { y: -0.4 }], [came + (drop ? TRIP - 0.41 : 0), { y: -0.4 }], [came + (drop ? TRIP - 0.4 : 0.01), {}]] : [[0, {}]]), ...(went ? [[went, {}], [went + 0.01, { y: -0.4 }]] : []), ...(again ? [[again + TRIP - 0.41, { y: -0.4 }], [again + TRIP - 0.4, {}]] : [])];
+    if (floor) o[floor] = [...(came ? [[0, { y: -6 }], [came + (drop ? TRIP - 0.41 : 0), { y: -6 }], [came + (drop ? TRIP - 0.4 : 0.01), {}]] : [[0, {}]]), ...(went ? [[went, {}], [went + 0.01, { y: -6 }]] : []), ...(again ? [[again + TRIP - 0.41, { y: -6 }], [again + TRIP - 0.4, {}]] : [])];
   } return o; };
   /* more keys for rooms that are already moved by rooms(): they rise a little, or sink, while they are in use */
   const also = (moves, ids, ...keys) => { for (const id of ids) moves[id] = [...(moves[id] || [[0, {}]]), ...keys.map(([t, v]) => [t, { ...v }])].sort((a, b) => a[0] - b[0]); return moves; };

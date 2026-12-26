@@ -526,53 +526,5 @@
       ],
     },
 
-
-    /* ==================== Epilogue ==================== */
-    e1: {
-      set: 'captainroom', with: { empty: true }, length: 6.0, cam: cam(0.6, 4.6, 0.98, 2.9, 2.7, 1.5, 0.9, 5.6), phonePan: [[0, 0.6], [4, 3.2]],
-      amb: [...COLD, 0.17], lights: [L.side(1.0, SNOWY, [-3, 9, 1], 12), L.lamp([5.4, 5.0, -4.8], 1.1, 3.4), L.lamp([3.4, 3.0, -1.6], 1.2, 3.0, { color: SNOWY, flicker: 0, fade: [[0.8, 0.2], [4, 1]] })],
-      book: ['“In the corner, by the little bed, Ilusha’s little boots, which the landlady had put tidily side by side”. (Epilogue, 3)', '“Ilusha, old man, dear old man, where are your little feet?” (Epilogue, 3)'],
-      ours: 'The emptiness. The book fills this room with flowers and boys; the stage waits until they have gone.',
-      cast: [],
-    },
-    e2: {
-      set: 'nextroom', length: 6.0, cam: cam(0, 4.4, 1, 0, 3.9, 1.14, 0.8, 5), phonePan: [[0, -2.8], [1.4, -2.8], [3.0, 0], [4.6, 2.8]],
-      amb: [...DAY, 0.22], lights: [L.side(1.3, DAY, [7, 9, 1], 12), L.lamp([-0.6, 3.8, -5.6], 1.6, 3.2, { color: [1, 0.9, 0.76], flicker: 0.02 }), L.fill(0.6, DAY, [-6, 8, 6], 12)],
-      book: ['“In the next room Ivan Fyodorovitch lay unconscious in a high fever.” (Epilogue, 1)', 'They talk “in the very room in which she had once received Grushenka”. (Epilogue, 1)', 'Of Mitya: “he is afraid you won’t approve of his escape on moral grounds”. (Epilogue, 1)'],
-      ours: 'The open curtain between the two rooms.',
-      cast: [
-        A('ivanSick', 0.95, -6.68, { y: 1.42, size: 1.04, still: true, when: { thF: [99, 100], thB: [99, 100] } }, ...throb(0, 5.8, 0.9, ['onBack', { head: -6, armF: 40, foreF: 70 }], ['onBack', { head: 14, armF: 58, foreF: 40, torso: 3 }])),
-        A('katerina', 3.5, -3.0, { size: 1.26, face: -1 }, [0, 'stand', { armF: 24, foreF: 96 }], [1.4, 'talk', { torso: 4 }], [2.6, 'point', { armF: 70, foreF: 20, head: 6 }], [3.8, 'stand', { armF: 60, foreF: 124, head: -14 }], [4.4, 'stand', { armF: 60, foreF: 124, head: -16 }], [6, 'hideFace', { torso: -4, head: -12 }]),
-        A('alyoshaCoat', -3.1, -3.0, { size: 1.24 }, [0, 'stand', { armF: 20, foreF: 80 }], [2.0, 'listen'], [4.2, 'talk', { torso: -5 }], [6, 'plead', { torso: -8 }]),
-      ],
-    },
-    e3: {
-      set: 'ward', with: { small: true }, length: 7.4, cam: cam(-0.8, 4.2, 1.04, 1.4, 3.9, 1.12, 2.6, 6), phonePan: [[0, -1.4], [4.0, -1.2], [5.6, 3.4]],
-      amb: [...COLD, 0.16], lights: [L.side(1.2, SNOWY, [-4, 10, 0], 12), L.lamp([-1.2, 4.6, -1.8], 1.6, 4.4, { color: [1, 0.92, 0.8], flicker: 0 }), L.lamp([5.8, 4.8, -4.4], 1.8, 3.6, { fade: [[4.2, 0.1], [5.0, 1]] }), L.fill(0.4, COLD, [6, 8, 6], 12)],
-      book: ['“With an irresistible impulse he held out both hands to Katya. Seeing it, she flew impetuously to him.” (Epilogue, 2)', 'He sits “in a hospital dressing-gown, rather feverish, with a towel, soaked in vinegar and water, on his head”. (Epilogue, 2)', '“‘Forgive me!’ Grushenka stared at her … ‘We are full of hatred, my girl, you and I!’” (Epilogue, 2)'],
-      ours: 'The light through the grating.',
-      cast: [
-        A('dmitriWard', -2.7, -4.0, { size: 1.2 }, [0, 'sit', { torso: -14, head: -14 }], [1.0, 'sit', { torso: 4, head: 8 }], [1.7, 'sit', { torso: -8, head: 10, armF: 84, foreF: 8, armB: 78, foreB: 10 }], [2.6, 'sit', { torso: -8, head: 10, armF: 78, foreF: 16, armB: 72, foreB: 18 }], [4.6, 'sit', { torso: -8, head: 8, armF: 74, foreF: 20, armB: 70, foreB: 20 }], [5.4, 'sit', { torso: 6, head: 12, armF: 60, foreF: 40 }], [7.4, 'sit', { torso: 4, head: 10, armF: 56, foreF: 50 }]),
-        A('katerinaBlack', -0.1, -3.7, { size: 1.2, face: -1 }, [0, 'stand', { x: -330 }], [0.6, 'stand', { x: -330, armF: 50, foreF: 100 }], ...walk(1.1, 2.1, -330, -10, { armF: 70, foreF: 20 }, 0.25), [2.6, 'stand', { x: 0, torso: -10, armF: 74, foreF: 8, armB: 68, foreB: 10 }], [4.6, 'stand', { x: 0, torso: -10, armF: 72, foreF: 12, armB: 66, foreB: 14 }], [5.0, 'stand', { x: -10 }], [5.25, 'stand', { x: -10, turn: -1 }], [5.9, 'plead', { x: -40, turn: -1, head: 0 }], [6.5, 'plead', { x: -46, turn: -1, torso: -20, head: -6 }], [7.4, 'plead', { x: -46, turn: -1, torso: -20, head: -10 }]),
-        A('grushenka', 6.0, -5.5, { size: 1.2, face: -1 }, [0, 'stand', { x: -300 }], [4.2, 'stand', { x: -300 }], [4.9, 'recoil', { x: 0 }], [5.8, 'folded', { x: 0, torso: 5 }], [6.6, 'folded', { x: 0, torso: 9, head: 10 }], [7.4, 'folded', { x: 0, torso: 9, head: 12 }]),
-        A('alyoshaCoat', 3.7, -5.7, { size: 1.12, face: -1 }, [0, 'stand', { armF: 30, foreF: 90 }], [2.4, 'stand', { armF: 30, foreF: 90, head: -14 }], [5.4, 'stand', { armF: 30, foreF: 100, head: -8 }], [7.4, 'stand', { armF: 34, foreF: 106, head: -16 }]),
-      ],
-    },
-    e4: {
-      set: 'stone', with: { snow: true, kites: false }, length: 7.0, cam: cam(0, 4.6, 0.98, 0, 4.1, 1.08, 0.8, 5.4), phonePan: [[0, -1.0], [3.2, -1.0], [6.2, 1.4]], snow: 0.12,
-      amb: [...SNOWY, 0.36], lights: [L.side(1.5, DAY, [-6, 12, 4], 15), L.fill(0.8, DAY, [6, 9, 6], 13), L.lamp([-0.4, 4.4, -1.6], 0.8, 4.4, { color: DAY, flicker: 0 })],
-      book: ['“If one has only one good memory left in one’s heart, even that may sometime be the means of saving us.” (Epilogue, 3)', '“‘Well, let us go! And now we go hand in hand.’ ‘And always so, all our lives hand in hand! Hurrah for Karamazov!’” (Epilogue, 3)'],
-      ours: 'About twelve boys came; the stage holds seven. It is the stone where the captain once trampled the money.',
-      cast: [
-        A('alyoshaOut', -0.4, -3.3, { size: 1.26 }, [0, 'stand', { armF: 20, foreF: 90 }], [1.2, 'talk', { torso: -3 }], [2.4, 'heart', { head: 8 }], [3.6, 'talk2', { armB: 60, foreB: 30, head: 6 }], [4.8, 'stand', { armF: 62, foreF: 6, armB: -58, foreB: -4, head: 8 }], [7, 'stand', { armF: 64, foreF: 6, armB: -60, foreB: -4, head: 12 }]),
-        A('kolya', 2.0, -2.8, { size: 1.16, face: -1 }, [0, 'stand', { head: 8 }], [3.4, 'heart', { head: 10 }], [4.4, 'offer', { head: 10 }], ...throb(5.0, 7, 0.3, ['offer', { armB: 160, foreB: 10, head: 16, y: 0 }], ['offer', { armB: 172, foreB: 4, head: 20, y: 12 }])),
-        A('boySmurov', -2.6, -2.8, { size: 1.06 }, [0, 'stand', { head: 10 }], [4.4, 'offer', { armF: 70 }], ...throb(5.1, 7, 0.32, ['offer', { armB: 150, head: 16, y: 0 }], ['offer', { armB: 168, head: 20, y: 12 }])),
-        A('boyFat', -4.2, -3.3, { size: 1.06 }, [0, 'stand', { head: 8 }], [3.0, 'hideFace', { torso: 0 }], [4.6, 'offer'], ...throb(5.2, 7, 0.3, ['rejoice', { y: 0 }], ['rejoice', { y: 14, armF: 160 }])),
-        A('boyCap#2', -5.9, -2.9, { size: 1.04 }, [0, 'stand', { head: 8 }], [4.6, 'offer'], ...throb(5.1, 7, 0.34, ['rejoice', { y: 0 }], ['rejoice', { y: 12, armF: 160 }])),
-        A('boyFat#2', 3.9, -3.2, { size: 1.0, face: -1 }, [0, 'stand', { head: 10 }], [4.6, 'offer'], ...throb(5.3, 7, 0.32, ['rejoice', { y: 0 }], ['rejoice', { y: 14, armF: 160 }])),
-        A('boyCap', 5.4, -2.7, { size: 1.08, face: -1 }, [0, 'stand', { head: 8 }], [2.6, 'stand', { armF: 60, foreF: 122 }], [4.6, 'offer'], ...throb(5.2, 7, 0.36, ['rejoice', { y: 0 }], ['rejoice', { y: 12, armF: 158 }])),
-        A('boyCurly', 6.8, -3.4, { size: 1.0, face: -1 }, [0, 'stand', { head: 8 }], [4.6, 'offer'], ...throb(5.4, 7, 0.3, ['rejoice', { y: 0 }], ['rejoice', { y: 14 }])),
-      ],
-    },
   });
 })();

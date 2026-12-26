@@ -196,6 +196,7 @@
     f.push(put(-7, FULL, p => {
       const r = seeded(15);
       for (let i = 0; i < 26; i++) for (let j = 0; j < 22; j++) { const x = -13 + j * 1.24 + (i % 2) * 0.62, y = i * 0.49; p.piece(rect(x, y, 1.2, 0.45), { tone: 0.24 + r() * 0.2, dir: (r() - 0.5) * 14, puff: 0.12, edge: 0.05 }); }
+      for (let i = 1; i < 26; i += 2) p.piece(rect(-13.62, i * 0.49, 1.2, 0.45), { tone: 0.26 + (i % 5) * 0.03, dir: 3, puff: 0.12, edge: 0.05 });
       p.piece(rect(-9.9, 6.2, 2.6, 4.6), { tone: 0.85, dir: 90, puff: 0.14, edge: 0.07 }); p.hole(rect(-9.6, 6.2, 2.0, 4.2));
     }, { from: 'left' }));
     f.push(put(-8.2, [-12.4, 5.6, 6.0, 6.0], p => p.piece(rect(-12.2, 5.8, 5.6, 5.4), { tone: 1, dir: 90 }), { self: 0.55, spot: '#ffd58a', spotK: 0.8, from: 'left' }));

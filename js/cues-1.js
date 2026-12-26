@@ -234,7 +234,7 @@
         M('shopman', -2.6, { size: 1.16, on: [45.4, 53.6], when: { held: [45, 47.6, 49.6, 52.0] } }, [45.4, -1.4, 'stand', { z: -1.95, turn: 1, armF: 60, foreF: 30, armB: 56, foreB: 34 }], [46.2, -1.4, 'stand', { armF: 60, foreF: 30, armB: 56, foreB: 34 }], ['walk+', 47.4, 1.0, { z: -0.6, armF: 60, foreF: 30, armB: 56, foreB: 34 }], [47.6, 1.2, { armF: 96, foreF: 20, armB: 92, foreB: 22, torso: -10 }], [47.9, 1.1, 'stand'], ['walk', 49.2, -1.4, { z: -1.95 }], [49.7, -1.4, 'stand', { turn: 1, armF: 60, foreF: 30, armB: 56, foreB: 34 }], ['walk+', 51.7, 1.0, { z: -0.6, armF: 60, foreF: 30, armB: 56, foreB: 34 }], [52.0, 1.2, { armF: 96, foreF: 20, armB: 92, foreB: 22, torso: -10 }], [52.3, 1.1, 'stand'], ['walk', 53.6, -1.4, { z: -1.95 }]),
       ],
     },
-    d3l: {
+    d3l: { pit: true, // the leaves by the roadside grow from below the edge of the stage
       set: 'troika', length: 58, stop: [37.2, 38.0], cam: cam(0, 4.1, 1, 0.1, 4.0, 1.05, 2, 7), phonePan: [[0, 3.6], [1.6, 3.4], [3.6, -3.6], [31.6, -3.6], [32.8, 0.4], [34.4, -3.2], [38.0, -3.2], [38.3, -2.0], [40.4, -4.6], [42.6, -3.2], [49.0, -2.6], [50.4, 1.2], [52.6, 0.6], [54.6, -4.8], [58, -5.6]],
       amb: [...COLD, 0.14], lights: [L.fill(1.35, COLD, [2, 13, 6], 15), L.lamp([-4.0, 5.6, -1.2], 1.6, 5.4, { color: DAY, flicker: 0, fade: [[37.4, 1], [38.1, 0]] }), L.fill(1.3, COLD, [4.6, 5.4, -0.6], 5.2), L.lamp([-4.6, 5.6, -0.4], 2.5, 10.5, { flicker: 0.03, fade: [[37.7, 0], [38.6, 1]] })],
       moves: {

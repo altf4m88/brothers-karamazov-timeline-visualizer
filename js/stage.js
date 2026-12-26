@@ -29,6 +29,14 @@
       node.userData = { from: f.from, z, id: f.id, drift: f.drift, jog: f.jog, near: f.near, mesh: m, home: m.position.clone(), plate: p, k: f.scale || 1, hinge: f.hinge === undefined ? undefined : f.hinge * (f.scale || 1) + (f.shift || 0) };
       return node;
     }
+    /* A wall or a sky that reaches the end of the stage goes on, mirrored, beyond it: on a wide screen with the view turned aside one would otherwise see past it. Not where a neighbour stands already. */
+    function goOn(nodes) {
+      const wide = nodes.filter(n => { const { plate: p, z, hinge, drift, mesh } = n.userData; return hinge === undefined && !drift && !mesh.rotation.x && z <= -3.5 && p.w >= 12 && p.y0 <= 0.01 && p.h >= 5; });
+      for (const n of wide) {
+        const { plate: p, z, mesh } = n.userData, ends = [[-1, -p.x0], [1, p.x0 + p.w]];
+        n.userData.sides = ends.filter(([d, end]) => end >= 12.9 && end <= 24 && !wide.some(q => q !== n && Math.abs(q.userData.z - z) < 0.3 && (d < 0 ? -q.userData.plate.x0 : q.userData.plate.x0 + q.userData.plate.w) > end + 1)).map(([d]) => { const c = new THREE.Mesh(mesh.geometry, mesh.material); c.scale.x = -1; c.position.x = d * p.w; mesh.add(c); return c; });
+      }
+    }
     const built = new Map(); // most recently used last
     function dropSet(s) {
       scene.remove(s.group);
@@ -38,7 +46,7 @@
       const name = cue.set + JSON.stringify(cue.with || 0);
       if (built.has(name)) { const s = built.get(name); built.delete(name); built.set(name, s); return s; }
       for (const [k, s] of built) { if (built.size < 5) break; if (s !== cur && s !== old) { built.delete(k); dropSet(s); } }
-      const def = KT.SETS[cue.set](cue.with || {}), group = new THREE.Group(), nodes = def.flats.map(flat);
+      const def = KT.SETS[cue.set](cue.with || {}), group = new THREE.Group(), nodes = def.flats.map(flat); goOn(nodes);
       nodes.sort((a, b) => a.userData.z - b.userData.z);
       group.add(...nodes);
       const fl = new THREE.Mesh(new THREE.PlaneGeometry(def.floor.w, def.floor.h), KT.plateMaterial(THREE, lights, def.floor, { freq: 9, bump: 3, curve: 1.5 }));
@@ -52,14 +60,15 @@
       const n = s.nodes.length;
       s.nodes.forEach((d, i) => {
         const o = OFF[d.userData.from], k = out ? ease(t * 1.7 - (n - i) / n * 0.7) : settle(t * 1.7 - i / n * 0.7);
-        d.position.set(o[0] * (1 - k), o[1] * (1 - k), 0);
+        d.position.set(o[0] * (1 - k), o[1] * (1 - k), 0); if (d.userData.sides) for (const c of d.userData.sides) c.visible = Math.abs(d.position.x) < 6; // not while it waits beside the stage
       });
       s.group.visible = t > 0.001;
     }
 
+    const JUMP = 0.045; // two keys closer together than this are a jump: nothing is ever drawn half-way between the two places
     const track = (keys, time) => { // [[seconds, {x, y, r, w}], ...]; w: width of a door that turns on its hinge, 1 shut, 0 edge-on
       if (time <= keys[0][0]) return keys[0][1];
-      for (let i = 1; i < keys.length; i++) if (time < keys[i][0]) { const k = ease((time - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0])), a = keys[i - 1][1], b = keys[i][1], o = {}; for (const n of ['x', 'y', 'r']) o[n] = lerp(a[n] || 0, b[n] || 0, k); o.w = lerp(a.w ?? 1, b.w ?? 1, k); return o; }
+      for (let i = 1; i < keys.length; i++) if (time < keys[i][0]) { const d = keys[i][0] - keys[i - 1][0], k = d < JUMP ? 0 : ease((time - keys[i - 1][0]) / d), a = keys[i - 1][1], b = keys[i][1], o = {}; for (const n of ['x', 'y', 'r']) o[n] = lerp(a[n] || 0, b[n] || 0, k); o.w = lerp(a.w ?? 1, b.w ?? 1, k); return o; }
       return keys[keys.length - 1][1];
     };
     const going = (cue, time) => (cue.stop ? 1 - Math.min(1, Math.max(0, (time - cue.stop[0]) / (cue.stop[1] - cue.stop[0]))) : 1); // stop: [from, to]: the horses are pulled up, nothing jogs any more
@@ -73,6 +82,7 @@
         if (u.drift) { const e = u.drift.every, d = ((go * u.drift.v) % e + e) % e - e; if (u.drift.fall) { y -= d + e; x += (d + e) * (u.drift.slant || 0); } else x += d; } // fall: rain, a plate taller than what is seen of it by one repeat
         if (u.jog) { const p = go * u.jog.rate + (u.jog.phase || 0); y += Math.abs(Math.sin(p)) * u.jog.up * run; r += Math.sin(p * 2) * (u.jog.tip || 0) * run; }
         const w = m.w ?? 1, hx = u.hinge ?? u.home.x;
+        if (u.sides) for (const c of u.sides) c.visible = Math.abs(x + n.position.x) < 6;
         u.mesh.position.set(hx + (u.home.x - hx) * w + x, u.home.y + y, u.home.z); u.mesh.rotation.z = r; if (u.hinge !== undefined) u.mesh.scale.x = u.k * w;
       }
     }
@@ -106,6 +116,9 @@
     /* On a very wide screen the drapes close in, so the scenery always reaches them; beyond is the dark wall of the house. */
     const HOUSE = 10.3, walls = [-1, 1].map(d => { const m = new THREE.Mesh(new THREE.PlaneGeometry(30, 60), new THREE.MeshBasicMaterial({ color: BLOCK })); m.position.z = 0.6; m.visible = false; frame.add(m); return { m, d }; });
 
+    /* The front edge of the stage: whatever lies below the floor stays out of sight. */
+    const lip = new THREE.Mesh(new THREE.PlaneGeometry(80, 30), new THREE.MeshBasicMaterial({ color: BLOCK })); lip.position.set(0, -15.03, 0.27); scene.add(lip); // a cue with pit: true leaves it open
+
     /* ---------- the front curtain ---------- */
     const veil = (() => { const p = KT.THEATRE.curtain(), m = new THREE.Mesh(new THREE.PlaneGeometry(p.w, p.h), KT.plateMaterial(THREE, lights, p, { freq: 13, self: 0.3, bump: 7, curve: 3, spot: '#a3262c', spotK: 0.62 })); m.position.z = 0.3; m.visible = false; frame.add(m); return { m, k: 0, to: 0 }; })(); // k: 0 up, 1 down
     function stepVeil(dt) {
@@ -133,7 +146,7 @@
       } };
     };
     const HUE = { iv: '#3987e5', dm: '#d95926', al: '#199e70', zo: '#c98500', gr: '#d55181', sm: '#2f9a2f', ka: '#9085e9', fy: '#e66767', il: '#bdb5a7' };
-    const STR = KT.CHARS.map((c, i) => ({ id: c.id, i, end: c.end, run: ribbon(HUE[c.id], 40, 0.014), head: ribbon(HUE[c.id], 10, 0.013), hand: ribbon(HUE[c.id], 10, 0.010), peg: 0, amt: 0 }));
+    const STR = KT.CHARS.map((c, i) => ({ id: c.id, i, end: c.end, run: ribbon(HUE[c.id], 60, 0.014), head: ribbon(HUE[c.id], 10, 0.013), hand: ribbon(HUE[c.id], 10, 0.010), peg: 0, amt: 0 }));
     const order = KT.EVENTS.filter(e => !e.layer).map(e => e.id);
     const v = new THREE.Vector3();
     function anchor(p, k) { const n = p.nodes[k], m = k === 'head' ? [0.02, 0.96] : [0, -0.1]; v.set(m[0], m[1], 0); n.localToWorld(v); return [v.x, v.y, v.z]; }
@@ -142,12 +155,12 @@
       for (const s of STR) {
         const y = top - s.i * 0.07, z = -0.45, a = actors.find(q => q.id === s.id && q.on && !hushed(q.cue.quiet, state.time)), cut = s.end && order.indexOf(s.end) < order.indexOf(KT.CUES[state.id].before || state.id); // an introduction stands before a scene
         s.amt += ((a ? 1 : 0) - s.amt) * 0.12;
-        const pts = [], n = 40, sway = still ? 0 : Math.sin(t * 0.7 + s.i) * 0.02;
+        const pts = [], n = 60, sway = still ? 0 : Math.sin(t * 0.7 + s.i) * 0.02;
         const pegX = a ? anchor(a.puppet, 'head')[0] * 0.96 : s.peg; if (a) s.peg = pegX;
-        const L = -view.half - 2.5, R = cut ? -view.half + 1.9 + s.i * 0.16 : view.half + 2.5;
+        const cx = frame.position.x, L = Math.min(-12.5, cx - view.half - 2), R = cut ? -view.half + 1.9 + s.i * 0.16 : Math.max(12.5, cx + view.half + 2), bend = 1.23 + s.i * 0.045; // on a phone the view travels along the whole stage, and the strings must not end in the middle of the picture
         for (let i = 0; i < n; i++) {
           const u = i / (n - 1), x = lerp(L, R, u); let yy = y - Math.sin(u * 3.1416) * (0.05 + sway);
-          if (cut) { const k = Math.max(0, (u - 0.72) / 0.28); yy -= k * k * (1.5 + s.i * 0.08); pts.push([x - k * k * 0.5 + Math.sin(k * 7 + s.i) * 0.09 * k, yy, z]); continue; }
+          if (cut) { const k = Math.max(0, (x - R + bend) / bend); yy -= k * k * (1.5 + s.i * 0.08); pts.push([x - k * k * 0.5 + Math.sin(k * 7 + s.i) * 0.09 * k, yy, z]); continue; }
           yy -= Math.exp(-Math.pow((x - s.peg) / 0.34, 2)) * 0.2 * s.amt;
           pts.push([x, yy, z]);
         }
@@ -177,7 +190,7 @@
     const thMat = new THREE.LineBasicMaterial({ color: new THREE.Color().setRGB(1, 0.9, 0.66), transparent: true, opacity: 0.75 });
     const starThreads = new THREE.LineSegments(thGeo, thMat); starThreads.frustumCulled = false; sky.add(starThreads);
     function stepThreads(cue, time, t) {
-      sky.visible = !!cue.stars && setIn > 0.45;
+      lip.visible = !cue.pit; sky.visible = !!cue.stars && setIn > 0.45;
       if (!sky.visible) return;
       starMat.uniforms.time.value = still ? 0 : t;
       const k0 = (time - cue.threads[0]) / (cue.threads[1] - cue.threads[0]);
@@ -205,7 +218,7 @@
     }
     function poseAt(play, time) {
       if (time <= play[0][0]) return [play[0][1], play[0][1], 0];
-      for (let i = 1; i < play.length; i++) if (time < play[i][0]) { const k = (time - play[i - 1][0]) / (play[i][0] - play[i - 1][0]); return [play[i - 1][1], play[i][1], play[i][2] ? lerp(k, ease(k), 0.35) : ease(k)]; } // a walk flows on from step to step
+      for (let i = 1; i < play.length; i++) if (time < play[i][0]) { const d = play[i][0] - play[i - 1][0], k = d < JUMP ? 0 : (time - play[i - 1][0]) / d; return [play[i - 1][1], play[i][1], play[i][2] ? lerp(k, ease(k), 0.35) : ease(k)]; } // a walk flows on from step to step
       const l = play[play.length - 1][1]; return [l, l, 1];
     }
     const rideOn = id => { const n = id && cur.nodes.find(q => q.userData.id === id), u = n && n.userData; return u ? [u.mesh.position.x - u.home.x, u.mesh.position.y - u.home.y] : [0, 0]; };
@@ -233,7 +246,7 @@
         a.on = !c.on || (time >= c.on[0] && time < c.on[1]); g.visible = a.puppet.shadow.visible = a.on && lower > 0.001;
         const flatOut = Math.min(1, Math.max(0, -a.puppet.now.y / 160));
         a.puppet.shadow.position.set(c.x + rx + a.puppet.now.x / 100 * s * (c.face || 1), (c.y || 0) + 0.035, z + 0.1); a.puppet.shadow.scale.set(s * (1 + flatOut * 1.1), s, 1);
-        a.puppet.shadow.visible &&= (c.y || 0) > -0.5 && (c.y || 0) < 0.8 && drop < 0.05 && a.puppet.now.y < 60 && !c.carry;
+        a.puppet.shadow.visible &&= (c.y || 0) > -0.5 && (c.y || 0) < 0.8 && drop < 0.05 && a.puppet.now.y < 60 && a.puppet.now.y > -330 && !c.carry; // nor does anybody who waits under the floor
       });
       for (const a of actors) if (a.cue.carry) { const q = carried(a, time); if (q) a.puppet.group.position.set(...q); }
     }
@@ -264,7 +277,7 @@
       const s = buildSet(cue);
       if (cur && cur !== s) { if (old) placeSet(old, 0, true); old = cur; setOut = 1; } else if (cur === s) old = null;
       cur = s; state.id = id; state.time = state.run = 0; state.playing = true; setIn = lower = 0;
-      for (const { userData: u } of s.nodes) if (u.mesh) { u.mesh.position.copy(u.home); u.mesh.rotation.z = 0; if (u.hinge !== undefined) u.mesh.scale.x = u.k; } // nothing stays where another scene in the same set has moved it
+      for (const { userData: u } of s.nodes) if (u.mesh) { u.mesh.position.copy(u.home); u.mesh.rotation.z = 0; if (u.hinge !== undefined) u.mesh.scale.x = u.k; if (u.sides) for (const c of u.sides) c.visible = true; } // nothing stays where another scene in the same set has moved it
       cast(cue);
       if (instant) { if (old) { placeSet(old, 0, true); old = null; } setIn = lower = 1; state.time = state.run = at ?? cue.length; STR.forEach(q => { q.amt = actors.some(a => a.id === q.id) ? 1 : 0; }); }
       placeSet(s, setIn);
