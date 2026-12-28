@@ -67,17 +67,10 @@
     serfMother: () => womanRig(null, null, head({ female: 1, hat: 'kerchief', hatTone: 0.75, hair: 'none', nose: 8, eye: 1.5, browY: 67, gaunt: 1 }), { tone: 0.55, w: 0.86, flounce: false, buttons: false, apron: 1 }),
     /* "This poor child of five" */
     girlFive: () => womanRig(null, null, kid({ hair: 'long', hairTone: 0.7, nose: 4, eye: 2, browY: 68, smile: -1.2, female: 1 }), { tone: 1, w: 0.56, leg: 0.42, headScale: 1.2, buttons: false, flounce: false, sash: 1 }),
-    girlSeven: () => womanRig(null, null, kid({ hair: 'ringlets', hairTone: 0.4, nose: 4, eye: 1.6, browY: 68, smile: -1, female: 1 }), { tone: 0.8, w: 0.62, leg: 0.5, headScale: 1.14, buttons: false }),
     /* Ivan's collection: "a pamphlet translated from the French", "Nekrassov", "Turks and Circassians" in Bulgaria, a trial */
-    richard: () => peasant(head({ hair: 'wild', hairTone: 0.5, beard: 'goatee', beardTone: 0.4, nose: 11, gaunt: 1, eye: 1.7, browY: 68, smile: 1 }), { tone: 0.95, len: 40, torso: { extra: q => { q.line(open([[-30, 30], [0, 22], [32, 30]]), 6, 0.1, 0); q.line(open([[-30, 42], [0, 34], [32, 42]]), 6, 0.1, 0); } } }),
-    pastor: () => monk(head({ hair: 'parted', hairTone: 0.8, nose: 11, smile: 1.4, lid: 1 }), { tone: 0.12, leg: 1.02, belt: false, extra: q => { q.piece(poly([[2, 124], [16, 120], [20, 88], [10, 92], [4, 88], [-4, 92]]), { tone: 1, dir: 90, edge: 2 }); }, props: held('gospel', { at: [4, -24], z: 4 }) }),
     genevaLady: () => give(CAST.guestLady(), held('flowers', { at: [2, -20], z: 4, rot: 180 })),
     genevaLadyB: () => give(CAST.guestWife(), held('bouquet', { at: [2, -20], z: 4, rot: 180 })),
-    carter: () => give(peasant(head({ hair: 'fringe', hairTone: 0.3, hat: 'cap', hatTone: 0.4, beard: 'full', beardTone: 0.3, nose: 12, frown: 1, fat: 5 }), { tone: 0.6, len: 80 }), held('stick', { at: [2, -14], z: 4 })),
-    soldier: () => { const r = gentleman(head({ hair: 'short', hairTone: 0.05, beard: 'droop', beardTone: 0.05, nose: 15, hook: 0.6, smile: 2, browW: 5, browTone: 0, after: p => { p.piece(blob([[-34, 66, 1], [-28, 118, 1], [24, 122, 1], [36, 74, 1], [0, 76]]), { tone: 0.6, dir: 90, puff: 14, edge: 2.4 }); p.line(open([[-2, 120], [-30, 126], [-44, 100]]), 3, 1, 60); p.line(open([[-44, 102], [-46, 80]]), 6, 1, 90); } }), { tone: 0.45, torso: { shirt: false, lapel: false, extra: q => { brass(q); q.piece(blob([[-36, 34], [0, 24], [38, 34], [40, 6], [0, -4], [-38, 6]]), { tone: 0.95, dir: 6, puff: 6, edge: 2.2 }); } }, tails: { len: 46 } }); r.parts.held = { ...PROPS.pistolLow, on: 'handB', at: [0, -22], z: -4.2, rot: 100 }; return r; },
-    villageMother: () => CAST.mother(),
     advocate: () => gentleman(head({ hair: 'parted', hairTone: 0.6, beard: 'goatee', beardTone: 0.4, nose: 14, fat: 3, smile: 0.8 }), { tone: 0.12, belly: 8 }),
-    accused: () => gentleman(head({ hair: 'pomade', hairTone: 0.3, beard: 'whiskers', beardTone: 0.35, nose: 11, fat: 6, smile: 1.2 }), { tone: 0.25, belly: 10 }),
 
     /* V.5. The poem */
     spirit,
