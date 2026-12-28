@@ -68,6 +68,11 @@ const PEOPLE = {
   mikhail: { name: 'Mikhail', role: 'a respected man of fifty', about: 'He visits the young Zosima every evening, and has something to say that he cannot say.' },
   inquisitor: { name: 'The Grand Inquisitor', role: 'a cardinal of ninety' },
   christ: { name: 'Christ', role: 'he never says a word' },
+  tempter: { name: 'The tempter', role: 'the devil, in the desert' },
+  general: { name: 'The general', role: 'a rich landowner' },
+  serfBoy: { name: 'The boy', role: 'eight years old, a serf’s child' },
+  serfMother: { name: 'His mother', role: '' },
+  girlFive: { name: 'A girl of five', role: '' },
   wicked: { name: 'The wicked woman', role: '' },
   angel: { name: 'Her angel', role: '' },
   devil: { name: 'The visitor', role: 'the devil, or a dream' },
@@ -88,7 +93,7 @@ const PUPPETS = {
   adelaida: 'adelaida', sofia: 'sofia', sofiaLoose: 'sofia', lizaveta: 'lizaveta', generalWidow: 'widow', generalWidowRug: 'widow', grigoryRug: 'grigory', seminarist: 'student', nurse: 'nurse',
   fyodor: 'fy', fyodorYoung: 'fy', fyodorGlass: 'fy', fyodorBottle: 'fy', fyodorGown: 'fy', fyodorBandage: 'fy', fyodorMorning: 'fy',
   dmitri: 'dm', dmitriTot: ['dm', 'Dmitri, three'], dmitriBanknote: 'dm', dmitriVisit: 'dm', dmitriNotes: 'dm', dmitriHat: 'dm', dmitriGlass: 'dm', dmitriBare: 'dm', dmitriNight: 'dm', dmitriFence: 'dm', dmitriBlood: 'dm', dmitriQuilt: 'dm', dmitriRag: 'dm', dmitriCourt: 'dm', dmitriWard: 'dm', dmitriRoad: 'dm', dmitriPistols: 'dm', dmitriWall: 'dm', dmitriShirt: 'dm', dmitriDuel: 'dm', dmitriArrives: 'dm', fyodorNight: 'fy', dmitriIkon: 'dm', boyMitya: ['dm', 'Dmitri as a child', ''],
-  babyIv: ['iv', 'Ivan, a baby'], ivanBoy: ['iv', 'Ivan, about six'], ivan: 'iv', ivanBag: 'iv', ivanHat: 'iv', ivanNight: 'iv', ivanTicket: 'iv', ivanLetter: 'iv', ivanTowel: 'iv', ivanNotes: 'iv', ivanSick: 'iv',
+  babyIv: ['iv', 'Ivan, a baby'], ivanBoy: ['iv', 'Ivan, about six'], ivan: 'iv', ivanBag: 'iv', ivanHat: 'iv', ivanNight: 'iv', ivanTicket: 'iv', ivanCup: 'iv', ivanLetter: 'iv', ivanTowel: 'iv', ivanNotes: 'iv', ivanSick: 'iv',
   babyAl: ['al', 'Alyosha, a baby'], alyoshaTot: ['al', 'Alyosha, three'], alyoshaBoy: ['al', 'Alyosha, three'], alyoshaSchool: 'al', alyosha: 'al', alyoshaWrap: 'al', alyoshaLetter: 'al', alyoshaSip: 'al', alyoshaRoll: 'al', alyoshaOut: 'al', alyoshaCoat: 'al',
   babySm: ['sm', 'The baby', 'later called Smerdyakov'], smerdyakov: 'sm', smerdyakovNapkin: 'sm', smerdyakovGuitar: 'sm', smerdyakovBed: 'sm', smerdyakovHanky: 'sm', smerdyakovNotes: 'sm', smerdyakovPin: 'sm',
   grushenkaGirl: ['gr', 'Grushenka, seventeen', ''], grushenkaPaper: 'gr', grushenka: 'gr', grushenkaMantle: 'gr', grushenkaLace: 'gr', fenyaTray: 'fenya', fenyaCandle: 'fenya', fenyaLetter: 'fenya', rakitinEve: 'rakitin', laceLetter: 'gr', laceSip: 'gr', grushenkaBlack: 'gr',
@@ -106,7 +111,7 @@ const PUPPETS = {
   smerdyakovShade: ['sm', '', 'as he tells it'], fyodorShade: ['fy', '', 'as Smerdyakov tells it'], grigoryShade: ['grigory', '', 'as Smerdyakov tells it'], marfaShade: ['marfa', '', 'as Smerdyakov tells it'],
   captain: 'captain', prosecutor: 'prosecutor', prosecutorCoat: 'prosecutor', prosecutorFinds: 'prosecutor', prosecutorLaw: 'prosecutor', nelyudovLaw: 'nelyudov', nelyudov: 'nelyudov', fetyukovich: 'fetyukovich', president: 'president', foreman: 'foreman',
   presidentReads: 'president', prosecutorSpeaks: 'prosecutor', fetyukovichBook: 'fetyukovich', foremanUp: 'foreman', ivanCourt: 'iv', katerinaCourt: 'ka', 'grigory#2': ['grigory', '', 'on the night of the murder'], 'herzenstube#2': 'herzenstube', herzYoung: ['herzenstube', '', 'twenty-three years earlier'], mityaChild: ['dm', 'Dmitri as a child', ''], dmitriShade: ['dm', '', 'as the charge describes him'], fyodorTold: ['fy', '', 'as the defence imagines him'],
-  markel: 'markel', markelMother: 'markelMother', rival: 'rival', mikhail: 'mikhail', mikhailBed: 'mikhail', paissyBook: 'paissy', inquisitor: 'inquisitor', inquisitorDay: 'inquisitor', prisoner: 'christ', wicked: 'wicked', angel: 'angel', devil: 'devil',
+  markel: 'markel', markelMother: 'markelMother', rival: 'rival', mikhail: 'mikhail', mikhailBed: 'mikhail', paissyBook: 'paissy', inquisitor: 'inquisitor', inquisitorDay: 'inquisitor', prisoner: 'christ', spirit: 'tempter', generalWalks: 'general', generalRides: 'general', serfBoy: 'serfBoy', serfMother: 'serfMother', girlFive: 'girlFive', wicked: 'wicked', angel: 'angel', devil: 'devil',
   dostoevsky: 'dostoevsky', dostoevskyHome: 'dostoevsky', dostoevskyRoad: 'dostoevsky', dostoevskyIll: 'dostoevsky', solovyov: 'solovyov', solovyovRoad: 'solovyov', narrator: 'narrator', narratorTells: 'narrator', annaD: 'annaD', annaMourns: 'annaD', annaOut: 'annaD', lyosha: 'lyosha', prokhorovna: 'prokhorovna', nerveDoctor: 'nerveDoctor', amvrosy: 'amvrosy', lyuba: 'lyuba', fedya: 'fedya',
   zosimaShade: ['zo', '', 'not yet written'], motherShade: ['mother', '', 'not yet written'], officerPole: 'officer', second: 'second',
 };
@@ -115,14 +120,16 @@ const PUPPETS = {
 const CHANGES = [
   ['b1', 'fy', 'he will be the father'], ['b1', 'adelaida', 'a rich heiress'], ['b3', 'grigory', 'Fyodor’s servant'], ['b14', 'dm', 'he watches the house'],
   ['b7', 'dm', 'a young officer'], ['b9', 'zo', 'a monk, an elder'], ['b10', 'gr', 'the woman Fyodor wants'],
-  ['d1a', 'li', 'her daughter, fourteen'], ['m1', 'pole', 'the officer Grushenka loved'], ['m8', 'mother', 'in Dmitri’s dream'], ['d2c', 'smurov', 'a schoolboy'], ['d2j', 'christ', 'Christ, who never speaks', 'The prisoner'],
+  ['d1a', 'li', 'her daughter, fourteen'], ['m1', 'pole', 'the officer Grushenka loved'], ['m8', 'mother', 'in Dmitri’s dream'], ['d2c', 'smurov', 'a schoolboy'], ['d2u d2j', 'christ', 'Christ, who never speaks', 'The prisoner'], ['d2v d2w d2x', 'christ', 'in the desert, long ago'], ['d2y', 'markel', 'Zosima’s brother, as he remembers him'],
   ['m4 m6 m8 m9 g1 n3 t1 t2b t3 t4 t6 e3', 'gr', 'in love with Dmitri'], ['t1 t1b t2 t2b t3 t4 t5 t6', 'dm', 'on trial for murder'], ['e3', 'dm', 'convicted of murder'], ['g2 g5 n6 t1 t2b t3 t4 e2 e3', 'ka', 'once engaged to Dmitri'], ['n4', 'li', 'once engaged to Alyosha'], ['n2 n2b', 'il', 'the captain’s son'], ['g3 n5', 'dm', 'in prison, charged with murder'],
 ];
 
 /* The rest of the crowd, scene by scene. */
 const CROWD = {
   b1: 'the coachman', b4: 'the priest', b3: 'an old midwife', b6: 'the coachman', b9: 'pilgrims', b12: 'gypsies and villagers', b13: 'schoolboys', d1a: 'peasant women', d1c: 'a monk, the librarian', d1d: 'the librarian, and the coachman', d1i: 'Katerina’s two aunts, and a maid', d2a: 'monks', d2c: 'schoolboys', x1: 'the old nurse, and the doctor', x2: 'his servant, and the two men’s seconds',
-  d2i: 'a waiter', d3b: 'two neighbours who help to carry him',
+  d2i: 'a waiter', d2q: 'the people Ivan tells about: two soldiers and a mother, Richard, a pastor and a lady of Geneva, a carter, a father and his daughter, and his lawyer', d2s: 'huntsmen, and the general’s servants', d2t: 'two angels',
+  d2v: 'hungry people, and a cardinal who feeds them', d2w: 'two angels, Christ on the cross, a cardinal, and people who want a miracle', d2x: 'a cardinal, happy people, and the few who keep the secret',
+  d2y: 'three more of his old friends, and the novice who looks after him', d3b: 'two neighbours who help to carry him',
   x3: 'his wife, and his birthday guests', d2l: 'three more of his old friends, and the novice who looks after him', d3a: 'the coachman', d3c: 'monks, and a pious official', d3f: 'the coachman, and men with the horses', d2f: 'Samsonov’s son, a village priest, and a forester', d3g: 'an old servant of Samsonov’s', d3h: 'Matryona, the old cook', d3k: 'Matryona, the old cook, Perkhotin’s boy Misha, and a shopman', d3m: 'the wedding guests, and a young monk asleep', x4: 'the people of Seville, two guards, and the girl who is raised', x5: 'a beggar woman, and other sinners', m1: 'two girls of the village', m2: 'girls of the village, two of them dressed as bears and one with a stick, a peasant, and the band', m4: 'the police inspector, two peasants with constables’ badges, and the investigator’s secretary', d3j: 'the police inspector, and two witnesses',
   m6: 'the police inspector, the secretary, two constables, and a peasant who brings the clothes', m7: 'the secretary, and two constables', m8: 'the secretary, two constables and a peasant; in the dream, the driver', m9: 'the police inspector, the secretary, two constables, and the people of Mokroye',
   g1: 'Matryona, the old cook, and a shadow that Grushenka sees in her fever', g2: 'a telegraph clerk, Katerina’s aunt and sister in Moscow, the priest, and the men at the grave', g3: 'the prison warder, and a dying tradesman in the other bed', g5: 'a waiter at the tavern', n3: 'a little girl whom the Poles have sent',

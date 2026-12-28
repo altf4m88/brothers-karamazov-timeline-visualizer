@@ -57,7 +57,7 @@
        ['borne', second, place, ...poses]            carried there, in that pose, in step with the people who walk
      He turns the way he goes. `turn` (1 right, -1 left), `z` (depth, added to the actor's own) and `h` (the height of the ground: a step, a bridge, a slope) hold until the next change. */
   /* How big the children are beside the grown-ups, whose size runs from 1.1 to 1.3: Ilyusha, "an undersized weakly" boy of nine, comes up to his father's shoulder; Kolya, whose great grief is "his being so short", stays below every man. */
-  const GROWN = { ilyusha: 0.8, ilyushaBread: 0.8, ilyushaToy: 0.8, ilyushaBed: 0.8, ilyushaShade: 0.92, misha: 0.9, zosimaBoy: 0.84, nastya: 0.87, kostya: 0.87, ivanBoy: 0.88, alyoshaBoy: 0.9, lyuba: 0.92, fedya: 0.86, lyosha: 0.85, sevChildB: 0.92 };
+  const GROWN = { ilyusha: 0.8, ilyushaBread: 0.8, ilyushaToy: 0.8, ilyushaBed: 0.8, ilyushaShade: 0.92, misha: 0.9, zosimaBoy: 0.84, nastya: 0.87, kostya: 0.87, ivanBoy: 0.88, alyoshaBoy: 0.9, lyuba: 0.92, fedya: 0.86, lyosha: 0.85, sevChildB: 0.92, serfBoy: 0.84, girlFive: 0.74, girlSeven: 0.84 };
   const grown = who => GROWN[who] ?? (/^(boy|room|kolya|kartashov)/.test(who) ? 0.86 : 1);
   const STEPS = { walk: [0.42, 'walkA', 'walkB'], run: [0.22, 'stride', 'strideB'], borne: [0.42] }, ARMS = ['torso', 'head', 'armF', 'foreF', 'handF', 'armB', 'foreB', 'handB'];
   function M(who, z, o, ...keys) {
