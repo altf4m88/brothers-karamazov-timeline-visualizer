@@ -92,7 +92,7 @@
     /* in the church and at the grave nobody keeps his cap on */
     boyCapBare: () => give(faced(out(CAST.boyCap(), false), { hair: 'short', nose: 7 }), { cap: capB }), boyBootsBare: () => give(faced(out(CAST.boyBoots()), { hair: 'parted', hairTone: 0.3, nose: 5 }), { cap: capB }), boyFurBare: () => out(child(null, null, kid({ hair: 'short', hairTone: 0.3, nose: 5 }), { tone: 0.5, leg: 0.78, len: 74 })),
     boyTall: () => out(child(null, null, kid({ hair: 'parted', hairTone: 0.15, nose: 9, gaunt: 1, browY: 66 }), { tone: 0.36, leg: 1.0, len: 70 })),
-    boySmall: () => out(child(null, null, kid({ hair: 'fringe', hairTone: 0.9, nose: 3, eye: 1.8, browY: 67 }), { tone: 0.92, leg: 0.6, len: 58, headScale: 1.3 })),
+    boySmall: () => out(child(null, null, kid({ hair: 'fringe', hairTone: 0.9, nose: 3, eye: 1.8, browY: 67 }), { tone: 0.92, leg: 0.6, len: 58, headScale: 1.16 })),
     boyFur: () => out(child(null, null, kid({ hair: 'short', hairTone: 0.3, hat: 'fur', hatTone: 0.3, nose: 5 }), { tone: 0.5, leg: 0.78, len: 74 })),
     boyScarf: () => over(out(child(null, null, kid({ hair: 'short', hairTone: 0.12, nose: 6, eye: 1.5 }), { tone: 0.66, leg: 0.86, len: 56 })), 'torso', muffler),
     /* Smurov "picked it up and carried it after him", and threw "a piece of red brick" at the sparrows */
@@ -141,7 +141,7 @@
     annaMourns: () => give(anna({ tone: 0.12, buttons: false }), { shirt: F('smallShirt', white({ at: [2, -12], scale: 1.05 })), hanky: B('hanky', white({ at: [2, -18], z: 4.4 })) }),
     /* "old Prokhorovna", who was staying with them */
     prokhorovna: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'kerchief', hatTone: 0.88, hair: 'none', fat: 6, nose: 11, chin: 3, smile: 0.9 }), { tone: 0.62, w: 1.1, leg: 0.86, apron: 1, buttons: false, flounce: false, shawl: { tone: 0.4 } }),
-    lyosha: () => child(null, null, kid({ hair: 'short', hairTone: 0.75, nose: 4, eye: 1.9, browY: 67, smile: 1 }), { tone: 1, leg: 0.42, len: 34, headScale: 1.4 }),
+    lyosha: () => child(null, null, kid({ hair: 'short', hairTone: 0.75, nose: 4, eye: 1.9, browY: 67, smile: 1 }), { tone: 1, leg: 0.42, len: 34, headScale: 1.3 }),
     /* a specialist in nervous diseases, with twenty patients waiting for him at home */
     nerveDoctor: () => give(gentleman(head({ hair: 'parted', hairTone: 0.7, beard: 'whiskers', beardTone: 0.75, nose: 10, fat: 4, old: 0.6, eye: 1.2, after: p => { p.line(oval(31, 50, 9, 8), 2.4, 1, 0); p.line(oval(31, 50, 11, 10), 1.5); p.line(open([[21, 51], [-6, 48]]), 2.2, 1, 0); } }), { tone: 0.24, belly: 8, tails: { len: 104 } }), { bag: { ...PROPS.bag, on: 'handB', at: [2, -10], z: -4.4, scale: 0.8 } }),
     /* Father Amvrosy, sixty-five, ill and bent, as his portraits have him: a soft black cap, a thin beard, small lively eyes */

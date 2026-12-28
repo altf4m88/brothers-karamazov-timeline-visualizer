@@ -92,7 +92,6 @@
       ${head(e.meet ? 'Where the book explains this' : 'Where it is in the book', `<p>${where(e)}</p>`)}
       ${head(e.ref ? 'Taken from the book' : 'What is known', `<ul>${c.book.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`)}
       ${head('A note on the text', para(e.note))}
-      ${head('Invented for the stage', para(c.ours))}
       ${e.ref ? '<p class="soft">Quotations are from Constance Garnett’s 1912 translation.</p>' : ''}`;
   }
   function openCard(on) { $('card').hidden = !on; $('read').setAttribute('aria-expanded', on); if (on) { $('card').scrollTop = 0; $('close').focus({ preventScroll: true }); } else if (document.activeElement === document.body || $('card').contains(document.activeElement)) $('read').focus(); }

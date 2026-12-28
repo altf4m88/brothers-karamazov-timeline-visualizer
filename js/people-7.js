@@ -64,8 +64,8 @@
     zhutchka: () => { const r = CAST.perezvon(); return over(r, 'torso', p => { for (let i = 0; i < 6; i++) p.line(open([[34 + i * 10, 20], [30 + i * 10, 2], [35 + i * 10, -16]]), 2.6, 0.02, 80); }); },
     muttDark: () => mutt(0.32, [[24, 0, 13, 9], [80, 6, 10, 12]]),
     /* "Nastya, the elder, a girl of eight, could read, and Kostya, the boy, aged seven, was very fond of being read to by her." (X.2) */
-    nastya: () => womanRig(null, null, kid({ hair: 'long', hairTone: 0.6, smile: 0.9, eye: 1.8, browY: 67, female: 1 }), { tone: 0.75, w: 0.64, leg: 0.5, headScale: 1.22, apron: 1, buttons: false, flounce: false }),
-    kostya: () => child(null, null, kid({ hair: 'fringe', hairTone: 0.85, nose: 4, eye: 1.9, browY: 67, smile: 1 }), { tone: 0.95, leg: 0.46, len: 26, headScale: 1.36, extra: blouse }),
+    nastya: () => womanRig(null, null, kid({ hair: 'long', hairTone: 0.6, smile: 0.9, eye: 1.8, browY: 67, female: 1 }), { tone: 0.75, w: 0.64, leg: 0.5, headScale: 1.14, apron: 1, buttons: false, flounce: false }),
+    kostya: () => child(null, null, kid({ hair: 'fringe', hairTone: 0.85, nose: 4, eye: 1.9, browY: 67, smile: 1 }), { tone: 0.95, leg: 0.46, len: 26, headScale: 1.22, extra: blouse }),
     /* "a stout woman of forty, marked with small-pox" (X.2) */
     agafya: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'kerchief', hatTone: 0.62, hair: 'none', fat: 10, nose: 9, smile: 0.7, after: pocks }), { tone: 0.55, w: 1.2, leg: 0.9, apron: 1, buttons: false, flounce: false, shawl: { tone: 0.4 }, props: { bag: { ...PROPS.provisions, on: 'handF', at: [2, -22], z: 5 } } }),
     /* "a young man ... with dark, curly hair and a long, pale face, marked with smallpox. He wore a long blue coat and a peaked cap" (X.3) */

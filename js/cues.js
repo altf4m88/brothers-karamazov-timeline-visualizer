@@ -12,7 +12,6 @@
       amb: [0.84, 0.91, 1, 0.15],
       lights: [{ at: [0.4, 5.0, -0.9], reach: 9.5, k: 2.3, color: GOLD, flicker: 0.06, fade: [[10.6, 1], [12, 0.12], [29.4, 0.12], [30.6, 1], [37, 1], [38.4, 0], [44, 0.08], [46.4, 0.42]] }, { at: [-2, 15, 5], reach: 17, k: 0.95, color: STAR, fade: [[0, 0.35], [10.6, 0.35], [12, 0], [30, 0], [30.6, 0.35], [37, 0.35], [38.4, 1]] }, { at: [0, 8, 4], reach: 15, k: 1.15, color: [1, 0.86, 0.6], fade: [[9.4, 0], [12, 1], [29.4, 1], [30.2, 0]] }, { at: [-9, 6, -1], reach: 16, k: 2.3, color: [1, 0.9, 0.66], fade: [[24, 0], [26.4, 1], [29.3, 1], [30, 0]] }],
       book: ['“Father Païssy, reading the Gospel in solitude over the coffin”; Porfiry asleep “on the floor of the other room”. (VII.4)', '“Why is the room growing wider? … Again the walls are receding.... Who is getting up there from the great table?” (VII.4)', '“The elder raised Alyosha by the hand and he rose from his knees.” (VII.4)', '“With three firm rapid steps he went right up to the coffin.” (VII.4)', '“There seemed to be threads from all those innumerable worlds of God, linking his soul to them”. (VII.4)'],
-      ours: 'The arches, the vines and the faces of the guests. The one Zosima calls “our Sun” is shown only as light.',
       stars: true, threads: [44.4, 48],
       moves: {
         ...lift(KT.FRONT.cell, [0, {}], [11.0, {}], [12.6, { y: 19 }], [29.3, { y: 19 }], [30.3, {}], [37.1, {}], [38.4, { y: 19 }]), cfloor: [[0, {}], [11.1, {}], [11.11, { y: -0.4 }], [30.2, { y: -0.4 }], [30.21, {}], [37.2, {}], [37.21, { y: -0.4 }]],

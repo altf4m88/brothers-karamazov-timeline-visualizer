@@ -56,9 +56,12 @@
        ['walk' | 'run', second, place, ...poses]     steps from the last place, arriving then; 'walk+' and 'run+' keep the arms of the pose on the way
        ['borne', second, place, ...poses]            carried there, in that pose, in step with the people who walk
      He turns the way he goes. `turn` (1 right, -1 left), `z` (depth, added to the actor's own) and `h` (the height of the ground: a step, a bridge, a slope) hold until the next change. */
+  /* How big the children are beside the grown-ups, whose size runs from 1.1 to 1.3: Ilyusha, "an undersized weakly" boy of nine, comes up to his father's shoulder; Kolya, whose great grief is "his being so short", stays below every man. */
+  const GROWN = { ilyusha: 0.8, ilyushaBread: 0.8, ilyushaToy: 0.8, ilyushaBed: 0.8, ilyushaShade: 0.92, misha: 0.9, zosimaBoy: 0.84, nastya: 0.87, kostya: 0.87, ivanBoy: 0.88, alyoshaBoy: 0.9, lyuba: 0.92, fedya: 0.86, lyosha: 0.85, sevChildB: 0.92 };
+  const grown = who => GROWN[who] ?? (/^(boy|room|kolya|kartashov)/.test(who) ? 0.86 : 1);
   const STEPS = { walk: [0.42, 'walkA', 'walkB'], run: [0.22, 'stride', 'strideB'], borne: [0.42] }, ARMS = ['torso', 'head', 'armF', 'foreF', 'handF', 'armB', 'foreB', 'handB'];
   function M(who, z, o, ...keys) {
-    const size = o.size ?? 1.2, play = []; let t = 0, x = 0, turn = 1, dz = 0, dh = 0;
+    const size = +((o.size ?? 1.2) * grown(who.split('#')[0])).toFixed(3), play = []; let t = 0, x = 0, turn = 1, dz = 0, dh = 0;
     const put = (T, X, { h, ...p }, flow) => { play.push([T, { ...p, y: (p.y || 0) + dh / size * 100, x: X / size * 100, turn, z: dz }, flow]); t = T; x = X; };
     for (const k of keys) {
       if (typeof k[0] === 'number') { const p = P(...k.slice(2)); const first = play.length && (p.turn ?? turn) !== turn && k[0] - t > 0.45; dz = p.z ?? dz; if (first) put(k[0] - 0.3, k[1], p); turn = p.turn ?? turn; dh = p.h ?? dh; put(k[0], k[1], p); continue; } // he turns quickly, at the end

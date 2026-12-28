@@ -437,7 +437,7 @@ const EVENTS = [
   // ---- Epilogue
   { id: 'e1', era: 'epi', when: '+2 days', title: 'The empty bed', ref: 'Ep.3', place: 'Snegiryov’s cottage', chars: ['il'], timing: 'stated',
     line: 'Ilyusha knows that he is dying. His father will cry, he tells the boys; be with him. And one night he asks his father to crumble a piece of bread on his grave, so that the sparrows will fly down. Two days after the sentence he dies.',
-    text: 'The boys he once fought are his friends now, and sit with him. His father hides his tears from him, and stays by him at night. The book tells the death in a single sentence, so we do not show it either: only the bed, and the end of his thread. His wish about the bread will be kept. “I shall hear,” he had said, “and it will cheer me up not to be lying alone.”',
+    text: 'The boys he once fought are his friends now, and sit with him. His father hides his tears from him, and stays by him at night. His wish about the bread will be kept. “I shall hear,” he had said, “and it will cheer me up not to be lying alone.”',
     why: 'Nobody is to blame for this death, and nothing explains it. Ilyusha thinks of the people he will leave behind. Dostoevsky had buried a small son of his own shortly before he began the novel.',
     quote: 'He had died two days after Mitya was sentenced.', cite: 'Epilogue, ch. 3' },
   { id: 'e2', era: 'epi', when: '+5 days, 9 a.m.', title: 'A plan of escape', ref: 'Ep.1', place: 'Katerina’s house', chars: ['al', 'ka', 'iv'], timing: 'stated',

@@ -65,7 +65,7 @@
     /* Kolya: "fair, pale skin, freckled", "small, lively gray eyes", a nose "small and unmistakably turned up" (X.4) */
     kolya: () => over(child(null, null, kid({ hair: 'short', hairTone: 0.7, hat: 'cap', hatTone: 0.35, nose: 8, ny: 37, eye: 1.2, smile: 0.7, chin: 0, after: p => { for (const [x, y] of [[22, 38], [27, 34], [24, 29], [31, 37], [18, 33]]) p.cut(oval(x, y, 1.4), { tone: 0 }); } }), { tone: 0.42, leg: 0.88, len: 74, extra: furCollar }), 'torso', p => { p.piece(blob([[-26, 112], [-16, 116], [34, 14], [26, 4]]), { tone: 1, dir: 70, edge: 2 }); p.piece(poly([[-46, 40], [-14, 44], [-12, 0], [-44, -4]]), { tone: 0.85, dir: 0, puff: 6, edge: 2.4 }); }),
     perezvon,
-    ilyushaBed: () => { const r = child('il', '#bdb5a7', kid({ hair: 'short', hairTone: 0.35, gaunt: 1, eye: 1.9, tone: 1 }), { tone: 1, leg: 0.7, len: 90, headScale: 1.24 }); return r; },
+    ilyushaBed: () => { const r = child('il', '#bdb5a7', kid({ hair: 'short', hairTone: 0.35, gaunt: 1, eye: 1.9, tone: 1 }), { tone: 1, leg: 0.7, len: 90, headScale: 1.12 }); return r; },
     snegiryovBare: () => { const r = CAST.snegiryov(); delete r.parts.held; return r; },
     doctorMoscow: () => gentleman(head({ hair: 'short', hairTone: 0.15, hat: 'fur', hatTone: 0.4, beard: 'whiskers', beardTone: 0.12, nose: 14, chin: 3, frown: 1, browY: 66 }), { tone: 0.62, belly: 20, leg: 1.04, torso: { shirt: false, lapel: false, extra: p => { furCollar(p); for (const y of [80, 56, 32, 8]) p.piece(oval(20, y, 3.4), { tone: 1, edge: 1.6 }); } }, tails: { len: 128 } }),
     /* "a dressing-gown and a cotton nightcap" (XI.1) */

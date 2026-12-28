@@ -35,6 +35,9 @@
     cap: prop([-34, -44, 68, 52], p => { p.piece(blob([[-26, -8, 1], [-28, -28], [0, -38], [28, -28], [24, -8, 1]]), { tone: 0.6, dir: 0, puff: 8, edge: 2.2 }); p.piece(rect(-26, -15, 50, 8), { tone: 1, dir: 0, edge: 1.8 }); p.piece(blob([[8, -8, 1], [32, -6], [36, 0], [22, 0], [6, -3, 1]]), { tone: 0.2, dir: 0, edge: 2 }); }),
     /* a gentleman's hat, carried by the brim; a banknote crushed into a ball */
     hat: prop([-46, -46, 92, 58], p => { p.piece(blob([[-25, -4, 1], [-28, -34], [-18, -42], [18, -42], [28, -34], [25, -4, 1]]), { tone: 0.35, dir: 90, puff: 10, edge: 2.4 }); p.piece(rect(-26, -13, 52, 7), { tone: 0.95, dir: 0, edge: 1.8 }); p.piece(blob([[-43, -3], [0, 5], [43, -3], [38, -9], [0, -5], [-38, -9]]), { tone: 0.6, dir: 0, puff: 3, edge: 2.2 }); }),
+    /* "a banknote for five thousand roubles", then the same one folded (III.4) */
+    banknote: prop([-40, -26, 80, 52], p => { p.piece(rect(-35, -20, 70, 40), { tone: 1, dir: 0, edge: 2.4 }); p.line(open([[-30, -15], [30, -15], [30, 15], [-30, 15], [-30, -15]]), 1.5); p.piece(oval(0, 0, 10, 12), { tone: 0.45, dir: 45, puff: 4, edge: 2 }); for (const x of [-21, 21]) { p.line(oval(x, 0, 5, 6), 1.6); for (const y of [-11, 11]) p.line(open([[x - 5, y], [x + 5, y]]), 1.6); } }),
+    banknoteFolded: prop([-24, -26, 48, 52], p => { p.piece(poly([[-16, -19], [21, -15], [21, 23], [-16, 20]]), { tone: 0.6, dir: 0, edge: 2.2 }); p.piece(poly([[-18, -20], [16, -21], [16, 18], [-18, 20]]), { tone: 1, dir: 0, edge: 2.4 }); p.line(oval(2, -1, 5, 6), 1.6); for (const y of [-12, 11]) p.line(open([[-4, y], [9, y]]), 1.6); p.line(open([[-12, -14], [-12, 14]]), 1.6); }),
     crumple: prop([-24, -44, 48, 48], p => { p.piece(blob([[-16, -10, 1], [-19, -26, 1], [-8, -30], [-4, -40, 1], [9, -34, 1], [18, -30], [16, -14, 1], [6, -6, 1], [-6, -8]]), { tone: 1, dir: 30, puff: 6, edge: 2.4 }); for (const l of [[[-10, -14], [-2, -24], [6, -30]], [[4, -12], [6, -22], [13, -24]], [[-14, -24], [-6, -20]]]) p.line(open(l), 1.8); }),
     stalk: prop([-20, -86, 40, 100], p => { for (const [x, k, l] of [[-9, 0.7, -58], [0, 1, -76], [8, 0.8, -50]]) p.piece(blob([[x - 4, 10, 1], [x + 4, 10, 1], [x * 0.6 + 3, l * 0.6], [x + 4, l, 1], [x - 1, l + 8, 1], [x - 5, l - 4, 1], [x * 0.6 - 4, l * 0.6]]), { tone: k, dir: 88, puff: 3, edge: 1.8 }); }),
     pistol: prop([-18, -76, 44, 92], p => { p.piece(poly([[-4, 8], [6, 8], [5, -66], [-3, -66]]), { tone: 0.9, dir: 90, puff: 4, edge: 2 }); p.piece(blob([[-5, 12, 1], [8, 10, 1], [22, -6], [18, -14], [6, -8]]), { tone: 0.5, dir: 40, puff: 4, edge: 2 }); p.line(oval(9, -14, 6), 2.2, 0.9); }),
@@ -99,17 +102,17 @@
     sofiaLoose: () => womanRig(null, null, head({ female: 1, hair: 'long', hairTone: 0.65, nose: 6, eye: 1.8, browW: 2, browY: 67, smile: -1 }), { tone: 0.95, w: 0.82, leg: 0.88, buttons: false, flounce: false }),
     generalWidow: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'bonnet', hair: 'none', nose: 16, hook: 0.9, chin: 6, frown: 1, fat: 4, browW: 4 }), { tone: 0.3, w: 1.12, leg: 1.02, shawl: { tone: 0.75 } }),
     ivanBoy: () => child('iv', IV, kid({ hair: 'parted', hairTone: 0.35, frown: 1, smile: -0.6 }), { tone: 0.85, leg: 0.64, len: 44, extra: dirty, props: rugPart }),
-    alyoshaBoy: () => child('al', '#199e70', kid({ hair: 'short', hairTone: 0.75, eye: 1.8, smile: 0.4 }), { tone: 1, leg: 0.46, len: 30, headScale: 1.34, extra: dirty, props: rugPart }),
+    alyoshaBoy: () => child('al', '#199e70', kid({ hair: 'short', hairTone: 0.75, eye: 1.8, smile: 0.4 }), { tone: 1, leg: 0.46, len: 30, headScale: 1.24, extra: dirty, props: rugPart }),
     grigoryRug: () => { const r = CAST.grigory(); Object.assign(r.parts, held('rug', { on: 'foreF', at: [2, -40], z: 4.2 })); return r; },
     generalWidowRug: () => { const r = CAST.generalWidow(); Object.assign(r.parts, held('rug', { at: [6, -10], z: 4.2, scale: 1.25 })); return r; },
     dmitriOfficer: () => uniform('dm', DM, 'dmitri', { leg: 1.02 }),
-    dmitriBanknote: () => { const r = CAST.dmitriOfficer(); Object.assign(r.parts, held('envelope', { at: [6, -30], z: 5, rot: 90, scale: 1.1, spot: '#f2c8d4' })); return r; },
+    dmitriBanknote: () => { const r = CAST.dmitriOfficer(); Object.assign(r.parts, held('banknote', { at: [5, -36], z: 5, rot: 90, spot: '#f2c8d4' }), { fold: held('banknoteFolded', { at: [5, -28], z: 5, rot: 90, spot: '#f2c8d4' }).held }); return r; },
     katerinaShawl: () => womanRig('ka', KA, head({ female: 1, hair: 'bun', hairTone: 0.3, nose: 10, chin: 3, eye: 1.6, browW: 3.8, browTone: 0.02, browY: 63 }), { tone: 0.6, dressSpot: 1, leg: 1.08, w: 1.02, shawl: { tone: 0.35, pattern: false } }),
     /* "the slim, delicate, shy, timid, dreamy, and sad girl of eighteen" (VII.3) */
     grushenkaGirl: () => womanRig('gr', GR, head({ female: 1, hair: 'bun', hairTone: 0.42, nose: 6, eye: 1.5, lid: 0.8, browW: 2.2, smile: -0.7, after: braid }), { tone: 0.8, w: 0.74, leg: 0.94, shawl: { tone: 0.9, pattern: false }, flounce: false, props: heldB('bundle', { z: -3.4 }) }),
-    /* b7: he has his cap in his hand, then the banknote, then his sword */
-    dmitriVisit: () => { const r = CAST.dmitriBanknote(), at = held('blade', { at: [2, -20], z: 5 }).held, cap = held('cap', { at: [4, -24], z: 5 }).held; Object.assign(r.parts, { blade: at, cap }); return r; },
-    katerinaVisit: () => { const r = CAST.katerinaShawl(); Object.assign(r.parts, held('envelope', { at: [4, -26], z: 4, rot: 90, spot: '#f2c8d4' })); return r; },
+    /* b7: the banknote, whole and then folded, and later his sword */
+    dmitriVisit: () => { const r = CAST.dmitriBanknote(); r.parts.blade = held('blade', { at: [2, -20], z: 5 }).held; return r; },
+    katerinaVisit: () => { const r = CAST.katerinaShawl(); Object.assign(r.parts, held('banknoteFolded', { at: [5, -28], z: 4, rot: 90, spot: '#f2c8d4' })); return r; },
     grigoryLantern: () => { const r = CAST.grigory(); Object.assign(r.parts, held('lantern', { spot: '#ffc766', z: 4 })); return r; },
     midwife: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'kerchief', hatTone: 0.85, hair: 'none', nose: 14, hook: 0.5, chin: 5 }), { tone: 0.62, w: 0.98, apron: 1, buttons: false, flounce: false }),
     /* "that captain, father's agent, had given Grushenka an I.O.U. of mine" (III.5) */
@@ -174,7 +177,7 @@
     mikhailBed: () => { const r = robeRig(null, '#fff', head({ hair: 'parted', hairTone: 0.8, beard: 'whiskers', beardTone: 0.85, nose: 12, gaunt: 1, old: 1, smile: 0.9 }), { tone: 1, leg: 1.0 }); r.parts.head.box = [-76, -96, 158, 244]; return r; },
     zosimaReads: () => { const r = CAST.zosimaCivil(); Object.assign(r.parts, held('book', { at: [6, -22], z: 4 })); return r; },
     secondCase: () => { const r = CAST.second(); r.parts.held = { box: [-48, -34, 96, 60], on: 'handF', at: [0, -12], z: 4, draw(p) { p.piece(rect(-40, -26, 80, 32), { tone: 0.5, dir: 0, puff: 4, edge: 2 }); p.line(open([[-40, -8], [40, -8]]), 2, 1, 0); p.piece(rect(-6, -13, 12, 10), { tone: 1, edge: 1.6 }); } }; return r; }, // the pistols in their case
-    zosimaBoy: () => child('zo', ZO, kid({ hair: 'short', hairTone: 0.55, eye: 1.8 }), { tone: 0.8, leg: 0.58, len: 40, headScale: 1.28 }),
+    zosimaBoy: () => child('zo', ZO, kid({ hair: 'short', hairTone: 0.55, eye: 1.8 }), { tone: 0.8, leg: 0.58, len: 40, headScale: 1.16 }),
     markelMother: () => womanRig(null, null, head({ female: 1, hat: 'lace', hair: 'bun', hairTone: 0.4, nose: 9, gaunt: 1, smile: -0.8, lid: 1 }), { tone: 0.3, w: 0.92 }),
     zosimaOfficer: () => { const r = uniform('zo', ZO, head({ hair: 'parted', hairTone: 0.4, beard: 'droop', beardTone: 0.3, nose: 10, smile: 1.2, eye: 1.2 }), { leg: 1.02, tone: 0.8 }); Object.assign(r.parts, held('pistol', { at: [2, -18], z: 4 })); r.parts.head.box = [-76, -96, 158, 244]; return r; },
     rival: () => { const r = gentleman(head({ hair: 'short', hairTone: 0.15, beard: 'whiskers', beardTone: 0.15, nose: 13, frown: 1, hat: 'top' }), { tone: 0.35, leg: 1.04 }); Object.assign(r.parts, held('pistol', { at: [2, -18], z: 4 })); return r; },

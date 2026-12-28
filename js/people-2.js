@@ -21,7 +21,7 @@
   /* ---------- children: a coat cut short, a big head ---------- */
   const child = (id, spot, hd, o = {}) => {
     const r = coatRig(id, spot || '#fff', hd, { plain: !id, leg: o.leg ?? 0.74, tone: o.tone ?? 0.55, armW: 14, torso: { shirt: false, lapel: false, extra: o.extra }, tails: { len: o.len ?? 62 }, props: o.props });
-    r.parts.head = { ...r.parts.head, box: BIGHEAD, scale: o.headScale ?? 1.2 };
+    r.parts.head = { ...r.parts.head, box: BIGHEAD, scale: o.headScale ?? 1.1 };
     return r;
   };
   const strap = p => { p.piece(blob([[-26, 122], [-16, 126], [34, 20], [26, 10]]), { tone: 1, dir: 70, edge: 2 }); };
@@ -68,7 +68,7 @@
     /* Snegiryov: patched dark cotton coat, "checked trousers of an extremely light color" (IV.6) */
     snegiryov: () => { const r = gentleman(head({ hair: 'short', hairTone: 0.8, beard: 'wisp', beardTone: 0.95, nose: 12, ny: 35, eye: 1.4, gaunt: 1, old: 1, browY: 66 }), { tone: 0.5, leg: 0.84, torso: { lapel: false, extra: patch(6, 62) }, tails: { len: 70, extra: patch(-16, -36, 11) }, props: held('notes', { at: [4, -30], z: 4, rot: 90, spot: '#f2c8d4' }) });
       for (const k of ['thF', 'shF', 'thB', 'shB']) { const d = r.parts[k]; r.parts[k] = { ...d, ...(/^th/.test(k) ? { draw: p => { p.piece(blob([[-20, 14], [0, 20], [20, 14], [19, -40], [12, -108], [-12, -108], [-19, -40]]), { tone: 1, dir: 82, puff: 16, edge: 2 }); checks(p); } } : {}) }; if (/^sh/.test(k)) over(r, k, p => { p.piece(blob([[-13, 8], [0, 14], [13, 8], [13, -40], [12, -74, 1], [-13, -76, 1], [-14, -40]]), { tone: 1, dir: 82, puff: 12, edge: 2 }); for (const x of [-7, 2, 10]) p.line(open([[x, 8], [x, -74]]), 2, 0); for (let y = 0; y > -74; y -= 13) p.line(open([[-14, y], [13, y]]), 2, 0); }); } return r; },
-    ilyusha: () => { const r = child('il', '#bdb5a7', kid({ hair: 'short', hairTone: 0.35, gaunt: 1, eye: 1.8, frown: 1, tone: 1 }), { tone: 0.55, leg: 0.7, len: 40, headScale: 1.24 }); r.parts.foreF = { ...r.parts.foreF, ...outgrown(0.55) }; r.parts.foreB = { ...r.parts.foreB, ...outgrown(0.42) }; return over(r, 'thF', patch(4, -84, 12)); },
+    ilyusha: () => { const r = child('il', '#bdb5a7', kid({ hair: 'short', hairTone: 0.35, gaunt: 1, eye: 1.8, frown: 1, tone: 1 }), { tone: 0.55, leg: 0.7, len: 40, headScale: 1.12 }); r.parts.foreF = { ...r.parts.foreF, ...outgrown(0.55) }; r.parts.foreB = { ...r.parts.foreB, ...outgrown(0.42) }; return over(r, 'thF', patch(4, -84, 12)); },
     boyCap: () => child(null, null, kid({ hair: 'short', hat: 'cap', nose: 7, smile: 0.4 }), { tone: 0.62, extra: satchel, props: held('stone', { z: 4 }) }),
     boySmurov: () => child(null, null, kid({ hair: 'curls', nose: 4, smile: 0.4 }), { tone: 0.22, leg: 0.8, extra: satchel, props: heldB('stone', { z: -3.4 }) }),
     boyCurly: () => child(null, null, kid({ hair: 'fringe', hairTone: 0.35, nose: 6, smile: 0.4 }), { tone: 0.55, leg: 0.92, extra: strap }),
