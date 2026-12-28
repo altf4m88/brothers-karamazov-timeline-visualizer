@@ -11,7 +11,7 @@ The timeline of Dostoevsky's *The Brothers Karamazov* as a paper theatre in the 
 - **Threads**: who is in each scene, where the book tells it, and where the two sums of 3,000 roubles go.
 - **Debate**: ten questions. For each, what Ivan says, what Zosima says, and what Alyosha does, with the scenes in which they do it. A scene that belongs to one of the questions has a button that leads there.
 - **Show up to Book …**: scenes from later chapters stay behind the curtain.
-- **Tour** and **Sound**: play the whole novel through; the sounds are generated in the browser.
+- **Tour** and **Sound**: play the whole novel through, with wind, fire and the rustle of paper. The sounds are generated in the browser.
 
 ## Running it
 
@@ -34,8 +34,9 @@ Three.js and the typeface load from a CDN, so it needs a connection.
 | `js/puppets.js`, `js/people*.js`, `js/poses.js` | The puppets, the cast and the poses |
 | `js/sets*.js` | The scenery (`sets-5.js`: the introductions) |
 | `js/cues*.js` | What happens in each scene, and the passages behind it (`cues-5.js`: the introductions, `cues-6.js`: the trial, `cues-7.js`: the Epilogue, `cues-8.js`: the author's own years, `cues-9.js`: Ivan's argument about God and his poem of the Grand Inquisitor, `cues-10.js`: the true stories that Ivan collects, `cues-11.js`: the women at the porch, love in action, and the stories Zosima tells from his life, `cues-12.js`: what he teaches) |
-| `js/stage.js` | Set changes, light, strings, camera, and the running of a scene |
-| `js/sound.js`, `js/ui.js` | The sounds; the captions, chart, search, debate, bookmark and tour |
+| `js/stage.js` | Set changes, light, strings, camera, and the running of a scene. Also what happens when people touch: a cue lists each hold, kiss, blow and hand-over with its seconds and its exact place, and any other hand stops just before a neighbour |
+| `js/sound-paper.js`, `js/sound-score.js`, `js/sound.js` | The noises, drawn in code; when each one is heard, mostly read from the movements; and how they are mixed |
+| `js/ui.js` | The captions, chart, search, debate, bookmark and tour |
 | `js/names.js` | The names over the puppets and the People room |
 | `img/` | The small pictures and portraits, rendered from the stage |
 

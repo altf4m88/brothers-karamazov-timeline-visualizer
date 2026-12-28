@@ -143,11 +143,12 @@
     for (const [id, j, w] of [['prev', a, 'Previous'], ['next', b, 'Next']]) { $(id).disabled = j < 0; $(id).innerHTML = j < 0 ? '' : `<small>${w}</small>${esc(short(RUN[j]))}`; $(id).dataset.to = j; }
     if (hid) { openCard(false); $('card').innerHTML = ''; } else card(e);
     mark();
+    const shut = !stage || stage.covered; // nobody sees how the set is put up
     if (stage) {
-      if (hid) stage.curtain(true); else { const was = stage.covered; stage.show(e.id, o); if ($('bill').hidden) { if (was) KT.Sound.curtain(); stage.curtain(false); } }
+      if (hid) { if (!shut) KT.Sound.curtain(true); stage.curtain(true); } else { stage.show(e.id, o); if ($('bill').hidden) { if (shut) KT.Sound.curtain(); stage.curtain(false); } }
     }
     lay(e, hid); if (stage && !hid) tell(stage.state.step);
-    KT.Sound.scene(hid ? null : e.id, !$('bill').hidden);
+    KT.Sound.scene(hid ? null : e.id, shut || !$('bill').hidden ? 'shut' : stage.still ? 'still' : '');
     clearTimeout(ahead); ahead = setTimeout(prepare, 1500);
     if (!hid && !o.quiet) store.set('last', e.id);
     watched();
