@@ -16,7 +16,7 @@ Object.assign((window.KT.SAY ||= {}), {
   ],
   d1b: [
     [0, 'Dmitri comes in late: a servant told him the wrong time. He bows to Zosima, and then, to everyone’s surprise, just as low to his father.'],
-    [5, 'Fyodor jumps up and bows back. He turns even that into a joke.'],
+    [5, 'Fyodor jumps up and bows back. He turns even that into a joke.', 5.85],
     [7, 'A guest repeats what Ivan says in private: people love one another only because they believe in a life after death.'],
     [8.3, 'Take that belief away, says Ivan, and nothing is a sin any more. Everything is allowed. “I’ll remember it,” says Dmitri.'],
     [9.2, 'Zosima sees that Ivan himself is torn by the question. His reason says that there is no God, and he cannot be at peace with that.'],
@@ -53,8 +53,9 @@ Object.assign((window.KT.SAY ||= {}), {
     [0, 'At dinner Grigory tells of a soldier who let himself be flayed alive rather than give up Christ.'],
     [3.7, 'Smerdyakov, the cook, smiles. Fyodor wants to know why.'],
     [5.7, 'The man need not have died, says Smerdyakov. The moment he thinks of giving up Christ, he is no longer a Christian. So he has nothing left to betray.'],
-    [10.2, 'Besides, nobody’s faith can move mountains. If everyone’s faith is weak, God can hardly be hard on a cook.'],
-    [13, 'Grigory, who brought him up, is thunderstruck. Fyodor roars with laughter: “He’s got this all up for your benefit,” he whispers to Ivan.'],
+    [9.7, 'Fyodor is delighted. “He’s got this all up for your benefit,” he whispers in Ivan’s ear. “He wants you to praise him.”'],
+    [12.2, 'Besides, says Smerdyakov, nobody’s faith can move mountains. If everyone’s faith is weak, God can hardly be hard on a cook.'],
+    [13.4, 'Grigory, who brought him up, is thunderstruck. Fyodor roars with laughter.'],
     [15.4, 'And it is Ivan whom Smerdyakov is watching. Ivan has talked to him about God as if he were an equal. He wants to show that he can think too.'],
   ],
   d1g: [
@@ -74,7 +75,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [13.3, 'Dmitri shouts as he goes: “If I haven’t killed him, I’ll come again and kill him.” The whole house hears it.'],
   ],
   d1i: [
-    [0, 'Alyosha has come to end the engagement for his brother. Katerina meets him radiant, with both hands held out.'],
+    [0, 'Alyosha has come to end the engagement for his brother. Katerina meets him radiant, with both hands held out.', 3.6],
     [5, 'She believes that she has won. Grushenka loves another man, she says, and will set Dmitri free. And she calls her in from behind the curtain.'],
     [9.4, 'She kisses Grushenka on the lips and on the hand. She wants to win by being kind, and to be admired for it.'],
     [12.9, 'Ladies like her have looked down on Grushenka for years. Grushenka lifts Katerina’s hand, laughs, and will not kiss it. She has promised nothing, she says.'],
@@ -95,7 +96,7 @@ Object.assign((window.KT.SAY ||= {}), {
   d2a: [
     [0, 'Not everyone in the monastery loves Zosima. Father Ferapont is against him. He lives alone on bread and water, and people come far to marvel at him.'],
     [4.2, 'He sees devils everywhere, and has caught one by the tail in a door. To some of the monks this is what holiness looks like: hard, hungry, frightening.'],
-    [7.7, 'Zosima is an elder. He hears people’s thoughts and is obeyed without question. That is new here, and some envy him for it.'],
+    [7.7, 'Zosima is an elder. He hears people’s thoughts and is obeyed without question. That is new here, and some envy him for it.', 10.4],
     [10.6, 'In the morning, very weak, he tells the monks to love one another. They are no better than the people outside, and each is responsible for all.'],
     [14.8, 'He sends Alyosha back to town, because his family needs him. And he promises not to die without him.'],
   ],

@@ -134,8 +134,8 @@
     tea(f, 6.7); return { flats: f, floor: FL.road(41) };
   }
 
-  /* ---------- V.5: the cell again, and what the old man sees for tomorrow ---------- */
-  function cell({ street = false, fire = false } = {}) {
+  /* ---------- V.5: the dungeon in Seville, the tavern beside it, and what the old man sees for tomorrow ---------- */
+  function dungeonNight({ street = false, fire = false } = {}) {
     const s = KT.SETS.dungeon(), f = s.flats;
     if (fire) { // "will rush to heap up the embers of Thy fire"
       f.push(put(-8.75, [-6.2, 0, 7, 8.4], p => { p.piece(blob([[-5.8, 0, 1], [-5.8, 4.8], [-4.8, 6.9], [-2.8, 8.0], [-0.8, 6.9], [0.2, 4.8], [0.2, 0, 1]]), { tone: 0.03, edge: 0.08 }); const r = seeded(17); for (let i = 0; i < 46; i++) p.piece(oval(-5.2 + r() * 4.8, 4.6 + r() * 2.8, 0.03 + r() * 0.04), { tone: 1 }); }, { id: 'pyresky', self: 0.6, from: 'down' }));
@@ -215,6 +215,6 @@
     return { flats: f, floor: FL.road(61) };
   }
 
-  Object.assign(KT.SETS, { lifelove, parallels, outhouse, hunt, harmony, cell, wilderness, pinnacle, kingdoms });
+  Object.assign(KT.SETS, { lifelove, parallels, outhouse, hunt, harmony, dungeonNight, wilderness, pinnacle, kingdoms });
   Object.assign(KT.KIT, { night, hill, backs, hound });
 })();

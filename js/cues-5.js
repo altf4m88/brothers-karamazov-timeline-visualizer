@@ -50,9 +50,9 @@
     ['As a student he wrote about street incidents for the newspapers, “under the signature of ‘Eye-Witness.’” (I.3)']);
 
   meet('meet-sn', two('SNEGIRYOV', 'ILYUSHA'), null, [['worn', 'a', 0.9], ['kite', 'b', 0.95], ['vodka', 'c', 0.85]],
-    [A('snegiryov', -1.9, -3.3, { ...pair, when: { held: [98, 99] } }, [0, 'stand'], [1.3, 'stand', { head: 6 }], [2.0, 'heart', { torso: -20, head: -8 }], [2.7, 'offer', { torso: -12 }], [3.4, 'stand', { armF: 104, foreF: 30, armB: -26 }], [4.4, 'hideFace'], [5.2, 'stand', { armF: 58, foreF: 34, head: -6 }], [END, 'stand', { armF: 62, foreF: 30, head: -8 }]),
-      A('ilyusha', 1.8, -3.3, { ...pair, size: 0.96, face: -1 }, [0, 'stand', { armF: -10, armB: 14, torso: -4 }], [2.8, 'stand', { armF: -10, armB: 14, torso: -4 }], [3.4, 'lookUp', { armF: 110, foreF: 20 }], [4.4, 'lookUp', { armF: 100, foreF: 24 }], [5.2, 'offer', { head: 6 }], [END, 'offer', { head: 6 }])],
-    ['On their table there is “a small bottle with a few drops of vodka”. (IV.6)', 'His coat is “very shabby”, “patched and spotted”. (IV.6)', 'Father and son own a kite. (IV.7)']);
+    [A('snegiryov', -1.9, -3.3, { ...pair, when: { held: [98, 99] } }, [0, 'stand'], [1.3, 'stand', { head: 6 }], [2.0, 'heart', { torso: -20, head: -8 }], [2.7, 'offer', { torso: -12 }], [3.4, 'stand', { armF: 104, foreF: 30, armB: -26 }], [4.4, 'hideFace'], [5.2, 'stand', { armF: 58, foreF: 34, torso: -20, head: -4 }], [END, 'stand', { armF: 62, foreF: 30, torso: -20, head: -6 }]),
+      A('ilyusha', 1.8, -3.3, { ...pair, size: 0.96, face: -1 }, [0, 'stand', { armF: -10, armB: 14, torso: -4 }], [2.8, 'stand', { armF: -10, armB: 14, torso: -4 }], [3.4, 'lookUp', { armF: 110, foreF: 20 }], [4.4, 'lookUp', { armF: 100, foreF: 24 }], [5.2, 'offer', { torso: -14, head: 14 }], [END, 'offer', { torso: -14, head: 14 }])],
+    ['On their table there is “a small bottle with a few drops of vodka”. (IV.6)', 'His coat is “very shabby”, “patched and spotted”. (IV.6)', 'Father and son own a kite. (IV.7)'], { touch: [[5.1, 9, 'snegiryov', 'F', null, [0.24, 3.3]], [5.1, 9, 'ilyusha', 'F', null, [0.34, 3.3]]] });
 
   meet('meet-sm', one('SMERDYAKOV'), 'sm', [['pan', 'a', 0.92], ['shine', 'b', 0.95], ['scent', 'd', 0.95]],
     [A('smerdyakov', 0, -3.3, solo, [0, 'behind', { head: -4 }], [1.4, 'behind', { head: -2 }], [2.0, 'stand', { armF: 60, foreF: 80, head: -10 }], [2.9, 'lookDown', { armF: 20 }], [3.8, 'lookDown', { armF: 20, torso: -8 }], [4.6, 'stand', { armF: 70, foreF: 116, head: 8 }], [5.3, 'behind', { head: 8 }], [END, 'behind', { head: 10 }])],
@@ -72,8 +72,8 @@
     ['He bet two roubles that he would lie between the rails while the train went over him. (X.1)', 'He carries “a little bronze cannon” in his satchel. (X.2)', 'He will be fourteen “in a fortnight”. (X.4)']);
 
   meet('meet-la', two('THE PROSECUTOR', 'FETYUKOVICH', 3.4, 3.2), null, [['paper', 'a', 0.92], ['laurel', 'b', 0.92], ['scales', 'c', 0.85]],
-    [A('prosecutor', -1.85, -3.3, pair, [0, 'behind', { torso: 4 }], [1.4, 'talk'], [2.2, 'point', { head: 4 }], [3.0, 'heart', { torso: 6 }], [3.8, 'talk2'], [4.6, 'hideFace', { torso: -10 }], [5.4, 'behind', { torso: 4 }], [END, 'behind', { torso: 6, head: 4 }]),
-      A('fetyukovich', 1.85, -3.3, { ...pair, face: -1 }, [0, 'stand', { torso: -10 }], [1.6, 'listen', { torso: -14 }], [3.0, 'talk', { torso: -10 }], [3.8, 'offer', { torso: -14 }], [4.8, 'heart', { torso: -10 }], [5.6, 'stand', { torso: -14, head: 4 }], [END, 'stand', { torso: -14, head: 6 }])],
+    [A('prosecutor', -1.85, -3.3, pair, [0, 'behind', { torso: 4 }], [1.4, 'talk'], [2.2, 'behind', { torso: 6, head: 6 }], [2.9, 'folded', { torso: 6, head: 8 }], [4.2, 'folded', { torso: 4, head: 4 }], [4.8, 'heart', { torso: -4, head: 6 }], [5.5, 'heart', { torso: 2, head: 8 }], [END, 'heart', { torso: 2, head: 6 }]),
+      A('fetyukovich', 1.85, -3.3, { ...pair, face: -1 }, [0, 'stand', { torso: -10 }], [1.6, 'heart', { torso: -14 }], [2.4, 'heart', { torso: -18, head: -8 }], [3.0, 'folded', { torso: -4, head: 8 }], [4.4, 'folded', { torso: -6, head: 4 }], [5.6, 'folded', { torso: -10, head: 6 }], [END, 'stand', { torso: -14, head: 6 }])],
     ['It is said that they have been “enemies from the beginning of their careers in Petersburg”. (XII.1)', 'Fetyukovich’s cases are “long remembered all over Russia”. (XII.1)']);
 
   /* The whole knot at once, before the first day begins. */
@@ -83,12 +83,12 @@
     moves: Object.fromEntries(R.map((t, i) => ['r' + i, drop(t)])),
     book: ['Rakitin explains all of this to Alyosha on the first day of the novel, and enjoys it. (II.7)'],
     cast: [
-      who('alyosha', X.AL, 1, [0, 'stand'], [6.6, 'stand'], [7.6, 'lookUp'], [8.3, 'offer', { head: 4 }], [8.8, 'offer', { head: 4 }]),
+      who('alyosha', X.AL, 1, [0, 'stand'], [6.6, 'stand'], [7.6, 'lookUp'], [8.3, 'stand', { armF: 24, foreF: 64, armB: 16, foreB: 70, head: 4 }], [8.8, 'stand', { armF: 24, foreF: 64, armB: 16, foreB: 70, head: 4 }]),
       who('ivan', X.IV, 1, [0, 'behind'], [5.6, 'behind'], [6.4, 'folded', { head: 6 }], [8.8, 'folded', { head: 6 }]),
       who('katerina', X.KA, 1, [0, 'stand', { torso: 6, head: 8 }], [1.4, 'offer', { torso: 4 }], [2.4, 'heart', { torso: 6, head: 8 }], [8.8, 'heart', { torso: 6, head: 8 }]),
-      who('dmitri', X.DM, 1, [0, 'stand'], [1.4, 'listen'], [2.4, 'plead'], [3.6, 'stand', { armF: 70, foreF: 20 }], [4.6, 'strike', { torso: -6 }], [5.4, 'plead'], [8.8, 'plead', { head: 4 }]),
+      who('dmitri', X.DM, 1, [0, 'stand'], [1.4, 'listen'], [2.4, 'heart', { torso: -10, head: 4 }], [3.5, 'heart', { torso: -6, head: 6 }], [4.0, 'stand', { armF: 20, foreF: 100, torso: 2 }], [4.6, 'strike', { torso: 0 }], [5.4, 'heart', { torso: -8, head: 4 }], [8.8, 'heart', { torso: -6, head: 6 }]),
       who('grushenkaLace', X.GR, -1, [0, 'hip'], [2.6, 'hip', { head: 10 }], [3.7, 'hip', { head: -4 }], [8.8, 'hip', { head: 8 }]),
-      who('fyodor', X.FY, -1, [0, 'hip'], [3.5, 'plead'], [4.7, 'recoil'], [5.5, 'heart', { torso: 4 }], [8.8, 'heart', { torso: 4 }]),
+      who('fyodor', X.FY, -1, [0, 'hip'], [2.2, 'hip'], [2.9, 'stand', { armF: 24, foreF: 96, armB: 16, foreB: 104, torso: -14, head: -2 }], [3.9, 'stand', { armF: 16, foreF: 106, armB: 24, foreB: 94, torso: -10, head: 2 }], [4.7, 'recoil'], [5.5, 'heart', { torso: 4 }], [8.8, 'heart', { torso: 4 }]),
     ],
   };
 })();

@@ -64,7 +64,7 @@ Object.assign((window.KT.SAY ||= {}), {
 
   /* Day 3 */
   d3a: [
-    [0, 'Ivan is leaving. His father wants to kiss him good-bye. Ivan quickly holds out his hand instead, so that he need not be kissed.'],
+    [0, 'Ivan is leaving. His father wants to kiss him good-bye. Ivan quickly holds out his hand instead, so that he need not be kissed.', 2.7],
     [5, 'Fyodor begs him to stop on the way at Chermashnya, where he has a wood to sell. If anything happened, he could be called back from there. From Moscow he could not.'],
     [9.2, 'Smerdyakov jumps up to straighten the rug. Ivan hears himself tell him that he is going to Chermashnya. Why does he tell him that?'],
     [12, '“It’s always worth while speaking to a clever man,” answers the cook. What does he mean by it?'],
@@ -130,7 +130,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [28.4, 'She gets into the carriage. Nobody warns Dmitri, who thinks that she is safe at Samsonov’s.'],
   ],
   d3g: [
-    [0, 'Dmitri’s last hope is Madame Khokhlakova. She is rich, and she has never liked him.'],
+    [0, 'Dmitri’s last hope is Madame Khokhlakova. She is rich, and she has never liked him.', 4.4],
     [4.9, 'He wants to borrow three thousand roubles. He must pay back Katerina first. Only then can he begin a new life with Grushenka.'],
     [9.8, '“I will save you,” she says before he has finished. She will give him more than three thousand, much more. He is beside himself with joy.'],
     [13.8, 'She searches her drawers. He waits for the money. What she finds is a little silver ikon, and she hangs it round his neck.'],
@@ -169,7 +169,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [30.9, 'The novel does not show us who did it. From now on we know only what the town knows.'],
   ],
   d3k: [
-    [0, 'With blood on his hands Dmitri runs back to Fenya, and takes her by the throat. Where is she? This time the girl tells him everything.'],
+    [0, 'With blood on his hands Dmitri runs back to Fenya, and takes her by the throat. Where is she? This time the girl tells him everything.', 3.4],
     [4.4, 'Grushenka has gone to Mokroye, to the officer who left her five years ago. Dmitri lets go of the girl, and sits down as if struck dumb.'],
     [11, 'He had forgotten that man. He does not blame her for a moment: the other one came first. All that he can do for her is to step aside.'],
     [16.3, 'At half past eight he is at Perkhotin’s, to fetch his pistols. There is blood on his face, and in his hand a wad of hundred-rouble notes.'],
@@ -252,7 +252,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [19, 'He is lying by the fence, covered in blood, but alive. “He has murdered ... his father murdered,” he mutters. He means Dmitri.'],
     [24.4, 'There is a light in the master’s window. She looks in, sees Fyodor lying on the floor, and runs for the neighbours.'],
     [32.7, 'They carry Grigory in, and wash the blood from his head. He saw only one man running, and he is sure who it was.'],
-    [40, 'Smerdyakov lies in the next bed, unconscious, with foam on his lips. The doctor thinks that he will not live through the night.'],
+    [41.7, 'Smerdyakov lies in the next bed, unconscious, with foam on his lips. The doctor thinks that he will not live through the night.'],
     [47.4, 'Perkhotin cannot forget the blood and the money. At eleven at night he knocks at Madame Khokhlakova’s door: did she give Dmitri three thousand?'],
     [51.7, 'Not one rouble! “Good God! He must have killed his old father!” she cries, and puts it in writing that she never gave him money.'],
     [59.2, 'He hurries on to the police captain, and finds everyone on their feet round a card table. They have just heard that Fyodor has been murdered.'],
@@ -325,7 +325,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [13.7, 'Grushenka bows down before him. Everybody hears it: “I will follow you for ever, wherever they may send you.”'],
     [16.9, '“Forgive me, Grusha, for my love,” he answers, “for ruining you, too, with my love.” He has nothing left to offer her.'],
     [24.9, 'A cart is waiting. The whole inn has come out to stare at him.'],
-    [30.8, '“Forgive me at parting, good people!” he shouts. Two or three voices ask him the same. The innkeeper, who took his money all night, does not turn round.'],
+    [30.8, '“Forgive me at parting, good people!” he shouts. Two or three voices ask him the same. The innkeeper, who took his money all night, does not answer.'],
     [35.4, 'Only young Kalganov runs out, without his cap, and shakes his hand.'],
     [41.3, 'Then he sits down in a corner and cries like a little boy, although he hardly doubts that Dmitri did it.'],
   ],

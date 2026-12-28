@@ -90,7 +90,7 @@
   Object.assign(CAST, {
     /* ---------- before the novel ---------- */
     /* "such a worthless, puny weakling, as we all called him" (I.1) */
-    fyodorYoung: () => gentleman(head({ hair: 'pomade', hairTone: 0.12, nose: 15, hook: 0.9, fat: 5, smile: 1.4, chin: -1, lid: 1.2 }), { id: 'fy', spot: FY, leg: 0.84, belly: 6, armW: 14 }),
+    fyodorYoung: () => gentleman(head({ hair: 'pomade', hairTone: 0.12, nose: 15, hook: 0.9, fat: 5, smile: 1.4, chin: -1, lid: 1.2 }), { id: 'fy', spot: FY, leg: 0.84, belly: 6, armW: 14, props: held('bag', { at: [2, -10], z: 4, scale: 0.9 }) }),
     /* "a hot-tempered, bold, dark-browed, impatient woman, possessed of remarkable physical strength" (I.1) */
     adelaida: () => womanRig(null, null, head({ female: 1, hair: 'abundant', hairTone: 0.1, nose: 10, browW: 5, browTone: 0, frown: 1, chin: 2, eye: 1.4 }), { tone: 0.9, leg: 1.08, w: 1.02, shawl: { tone: 0.3, pattern: false }, props: held('bag', { at: [2, -10], z: 4, scale: 0.9 }) }),
     /* "in his fourth year" when she died (I.3), so old enough to remember */
@@ -103,6 +103,7 @@
     generalWidow: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'bonnet', hair: 'none', nose: 16, hook: 0.9, chin: 6, frown: 1, fat: 4, browW: 4 }), { tone: 0.3, w: 1.12, leg: 1.02, shawl: { tone: 0.75 } }),
     ivanBoy: () => child('iv', IV, kid({ hair: 'parted', hairTone: 0.35, frown: 1, smile: -0.6 }), { tone: 0.85, leg: 0.64, len: 44, extra: dirty, props: rugPart }),
     alyoshaBoy: () => child('al', '#199e70', kid({ hair: 'short', hairTone: 0.75, eye: 1.8, smile: 0.4 }), { tone: 1, leg: 0.46, len: 30, headScale: 1.24, extra: dirty, props: rugPart }),
+    grigoryWash: () => { const r = CAST.grigory(); Object.assign(r.parts, held('towel', { at: [2, -14], z: 4 })); return r; }, // "washed him in a tub with his own hands" (III.1)
     grigoryRug: () => { const r = CAST.grigory(); Object.assign(r.parts, held('rug', { on: 'foreF', at: [2, -40], z: 4.2 })); return r; },
     generalWidowRug: () => { const r = CAST.generalWidow(); Object.assign(r.parts, held('rug', { at: [6, -10], z: 4.2, scale: 1.25 })); return r; },
     dmitriOfficer: () => uniform('dm', DM, 'dmitri', { leg: 1.02 }),

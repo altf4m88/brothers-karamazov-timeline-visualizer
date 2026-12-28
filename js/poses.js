@@ -5,7 +5,7 @@
   const KT = (window.KT ||= {});
   const POSE = {
     stand: { armF: 6, foreF: 14, armB: -4, foreB: 16 },
-    folded: { armF: 16, foreF: 84, armB: 22, foreB: 92 },
+    folded: { armF: -14, foreF: 104, armB: -8, foreB: 108 },
     talk: { armF: 40, foreF: 60, handF: 14, armB: 8, foreB: 34 },
     talk2: { armF: 62, foreF: 30, handF: -8, armB: 22, foreB: 52 },
     plead: { armF: 64, foreF: 46, handF: 12, armB: 76, foreB: 38, handB: 12, torso: -10, head: 6 },
@@ -35,6 +35,7 @@
     strideB: { thF: -28, shF: -20, thB: 34, shB: -10, skU: -10, skL: -6, torso: -8, armF: -22, foreF: 30, armB: 26, foreB: 40 },
     bar: { armF: 95, foreF: 3, armB: -92, foreB: -3, torso: 3, head: 5, thF: 15, thB: -15, skU: 3, skL: -3 }, // arms stretched wide
     sit: { y: -96, thF: 86, shF: -86, thB: 80, shB: -80, tails: 66, skU: 82, skL: -84, torso: 3, armF: 26, foreF: 50, armB: 20, foreB: 48 },
+    lap: { armF: -20, foreF: 90, armB: -16, foreB: 92 }, // hands on his own knees, for people who sit close together
     kneel: { y: -98, thF: 8, shF: -98, thB: 2, shB: -92, skU: 8, skL: -98, tails: 4 },
     kneelLow: { y: -92, torso: -101, head: -6, skU: 40, skL: -128, thF: 40, shF: -130, thB: 36, shB: -126, tails: 30, armF: 78, foreF: 96, armB: 70, foreB: 100 },
     astride: { thF: 52, shF: -60, thB: 52, shB: -60, tails: 40, armF: 30, foreF: 62, armB: 22, foreB: 58 }, // in the saddle: the thigh lies along the horse, the foot is in the stirrup; hide thB, the horse is in front of it

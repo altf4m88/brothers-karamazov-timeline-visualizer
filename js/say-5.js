@@ -53,7 +53,7 @@ Object.assign((window.KT.SAY ||= {}), {
   ],
   /* the eve of the trial: the boys */
   n1: [
-    [0, 'Two months have passed. This is Kolya Krasotkin, almost fourteen. The whole class looks up to him, and he hates being taken for a child.'],
+    [0, 'Two months have passed. This is Kolya Krasotkin, almost fourteen. The whole class looks up to him, and he hates being taken for a child.', 2.4],
     [5.2, 'This morning he has to mind two small children. He shows them his toy cannon, and makes his dog play dead for them.'],
     [11.6, 'At last he is free to go. Ilyusha, a boy from his school, is dying. Kolya has never been to see him, and today he means to do it.'],
     [21, 'On the way he lectures his friend Smurov like a grown man, and jokes with the market people, to show how well he understands them.'],
@@ -62,7 +62,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [50.4, 'Ilyusha used to worship him. But then Smerdyakov taught the boy a cruel trick: to hide a pin in bread, and throw it to a hungry dog.'],
     [57.6, 'The dog, Zhutchka, squealed and ran away. Ilyusha was horrified at himself. He told Kolya everything, crying.'],
     [65.7, 'Kolya wanted to teach him a lesson, and said that they were no longer friends.'],
-    [69.4, 'Then the class began to tease Ilyusha about his father. In the end he ran at Kolya and stabbed him in the leg with a penknife.'],
+    [69.4, 'Then the class began to tease Ilyusha about his father. In the end he ran at Kolya and stabbed him in the leg with a penknife.', 75.8],
     [77.6, 'Nobody has seen the dog since. Kolya has a secret reason for having stayed away so long, he says, and it has to do with the dog.'],
     [82, 'He has looked forward to this meeting. “I’ve come to learn of you, Karamazov.” “And I of you,” says Alyosha.'],
   ],
@@ -154,7 +154,7 @@ Object.assign((window.KT.SAY ||= {}), {
   ],
   /* the eve of the trial: Ivan's night */
   n7: [
-    [0, 'A snowstorm has begun. A drunken peasant lurches against Ivan, who hates him before he has even thought about him, and knocks him down.'],
+    [0, 'A snowstorm has begun. A drunken peasant lurches against Ivan, who hates him before he has even thought about him, and knocks him down.', 5],
     [7, '“He will be frozen,” he thinks, and walks on. One question fills his head, and there is no room in it for another man’s life.'],
     [13.4, 'Marya lets him in. Smerdyakov is very ill and not himself, she whispers. Please do not talk to him too long.'],
     [21.9, 'He has grown thin and yellow. He is sure that Ivan knows everything, and is only play-acting because the trial frightens him.'],
@@ -247,7 +247,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [75.2, 'Alyosha need not swear, because he is the prisoner’s brother. Then they go out again, and are called in one by one.'],
   ],
   t1b: [
-    [0, 'Old Grigory comes first. He served Fyodor for most of his life. He is calm, and nobody can make him contradict himself.'],
+    [0, 'Old Grigory comes first. He served Fyodor for most of his life. He is calm, and nobody can make him contradict himself.', 5.4],
     [5.9, 'He is fair to Dmitri: the father wronged him over the money. But the son burst in, beat the old man, and threatened to come back and kill him.'],
     [11, 'And that night, he swears, the garden door stood open. So Dmitri must have been in the house. He is mistaken, but he believes it.'],
     [21.4, 'Now it is the lawyer’s turn. What was in the medicine for Grigory’s back that night? Spirit. And what was left over he drank? He did.'],

@@ -62,7 +62,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [24.6, 'He will not share the boy with anyone, and he will not let them carry him out. He must lie by the big stone, where the two of them used to walk.'],
     [31.3, 'The old landlady is shocked. The churchyard is holy ground, and they will pray for him there. He gives in.'],
     [36.4, 'The boys stop, so that the mother can say goodbye. She trembles all over, and cannot say a word.'],
-    [42.9, 'The church is not far. The boys carry the coffin, and the bells are ringing.'],
+    [42.9, 'The church is not far. The boys carry the coffin, and the bells are ringing.', 46.75],
     [47, 'The captain runs beside them, lost. He tries to help, and gets in their way.'],
     [51.7, 'A flower falls into the snow. He rushes after it, as if his whole life depended on it.'],
     [56.4, 'The bread! Has he forgotten the crust of bread? No, the boys tell him, it is in your pocket.'],
@@ -73,7 +73,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [84, 'The grave is filled in. The boys remind him of the bread.'],
     [89.2, 'He crumbles it over the grave, as his son had asked him to. “Come, fly down, birds, fly down, sparrows!”'],
     [93.7, 'Somebody offers to hold his flowers for him. No! He is afraid that they want to take them away.'],
-    [96.4, 'Then he turns round, almost calm, and starts for home.'],
+    [96.4, 'Then all at once, almost calm, he starts for home.'],
   ],
 
   e3c: [

@@ -279,6 +279,10 @@
   const REST = { x: 0, y: 0, z: 0, lean: 0, torso: 0, head: 0, armF: 6, foreF: 12, armB: -4, foreB: 14, thF: 4, shF: -4, thB: -6, shB: 0, skU: 0, skL: 0, tails: 0, handF: 0, handB: 0, turn: 1 }; // turn: 1 as drawn, -1 facing the other way; between them the card swivels edge-on
   const JOINT = { torso: 'torso', head: 'head', armF: 'armF', foreF: 'foreF', armB: 'armB', foreB: 'foreB', thF: 'thF', shF: 'shF', thB: 'thB', shB: 'shB', skU: 'skU', skL: 'skL', tails: 'tails', handF: 'handF', handB: 'handB' };
 
+  /* where one figure can be touched by another: [node, x, y] in that node's own measure */
+  const SPOTS = { crown: ['head', 0.02, 0.95], hair: ['head', -0.1, 0.86], brow: ['head', 0.34, 0.66], eye: ['head', 0.28, 0.51], nose: ['head', 0.5, 0.33], cheek: ['head', 0.2, 0.25], ear: ['head', -0.08, 0.44], lips: ['head', 0.44, 0.18], chin: ['head', 0.36, -0.02], beard: ['head', 0.4, -0.12], throat: ['head', 0.18, -0.1], nape: ['head', -0.22, 0.05],
+    shoulder: ['torso', -0.05, 1.02], chest: ['torso', 0.24, 0.75], belly: ['torso', 0.3, 0.2], back: ['torso', -0.3, 0.7], waist: ['torso', -0.28, 0.15], upperF: ['armF', 0.05, -0.4], elbowF: ['foreF', 0, 0], elbowB: ['foreB', 0, 0], wristF: ['handF', 0, 0.02], wristB: ['handB', 0, 0.02], handF: ['handF', 0, -0.18], handB: ['handB', 0, -0.18], knee: ['shF', 0.05, 0.05], foot: ['shF', 0.3, -1.1], hem: ['skL', 0.36, -1.0], lap: ['torso', 0.5, 0.06] };
+
   const plateCache = new Map();
   function build(THREE, lights, name, { freq = 21, ppu = 2.2, spotK = 0.8 } = {}) {
     const def = CAST[name](), group = new THREE.Group(), nodes = { root: new THREE.Group() }, mats = [];
@@ -319,5 +323,5 @@
     };
     return api.pose({});
   }
-  Object.assign(KT, { CAST, REST, buildPuppet: build, RIG: { eye, HEADS, armPart, forePart, handPart, coatRig, robeRig, coatTorso, robeTorso, tails, robe } });
+  Object.assign(KT, { CAST, REST, SPOTS, buildPuppet: build, RIG: { eye, HEADS, armPart, forePart, handPart, coatRig, robeRig, coatTorso, robeTorso, tails, robe } });
 })();

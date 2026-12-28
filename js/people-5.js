@@ -61,6 +61,9 @@
     /* in the kitchen, in the garden and on the fence: the pestle, "the clean white handkerchief" and what it turns into, and the blood on his hands and face (VIII.3-4) */
     dmitriWall: () => { const r = dm({ grip: true }), red = (k, z) => ({ ...r.parts[k], on: k, at: [0, 0], z, spot: RED }); return give(r, { pestle: { ...PROPS.pestle, on: 'handF', at: [2, -18], z: 3.1, rot: 78, spot: '#e2b04c' }, clean: { ...PROPS.towel, on: 'handF', at: [2, -14], z: 4, scale: 0.85 }, soaked: { ...PROPS.towel, on: 'handF', at: [2, -14], z: 4, scale: 0.85, spot: RED }, redF: red('handF', 3.26), redB: red('handB', -4.74), redFace: CAST.dmitriBlood().parts.bloodFace }); },
     /* "The old man’s head was covered with blood" (VIII.4) */
+    /* "Ivan gave them ten roubles each" (V.7) */
+    grigoryTip: () => give(CAST.grigory(), { bill: { ...PROPS.banknote, on: 'handF', at: [4, -32], z: 4, rot: 90, scale: 0.75 } }),
+    ivanLeaves: () => give(CAST.ivanBag(), { bill: { ...PROPS.banknote, on: 'handF', at: [4, -32], z: 4, rot: 90, scale: 0.75 } }),
     grigoryHurt: () => give(CAST.grigory(), { redFace: CAST.dmitriBlood().parts.bloodFace }),
     /* at the wash-stand, in his shirt-sleeves: "But take off your coat" (VIII.5) */
     dmitriShirt: () => { const r = dm({ tails: { len: 16 } }), red = (k, z) => ({ ...r.parts[k], on: k, at: [0, 0], z, spot: RED }), face = CAST.dmitriBlood().parts.bloodFace; for (const k of ['F', 'B']) { Object.assign(r.parts['arm' + k], armPart({ tone: k === 'F' ? 1 : 0.7, w: 17 }), { spot: 0 }); Object.assign(r.parts['fore' + k], forePart({ tone: k === 'F' ? 1 : 0.7 }), { spot: 0 }); } return give(r, { redF: red('handF', 3.26), redB: red('handB', -4.74), redFace: face, cloth: { ...PROPS.towel, on: 'handF', at: [2, -14], z: 4 } }); },
@@ -70,15 +73,16 @@
     /* before the inn: the roll of notes held up "before the innkeeper’s nose", five roubles for Andrey, the box of pistols (VIII.6) */
     dmitriArrives: () => dm({ props: { notes: { ...PROPS.notes, on: 'handF', at: [4, -32], z: 4, rot: 90, scale: 1.3 }, fee: { ...PROPS.notes, on: 'handB', at: [4, -28], z: -4.2, rot: 90, scale: 0.6 }, case: pistolCase({ on: 'handF' }) } }),
     /* ---------- the inn at Mokroye: each with what he drinks from, plays with or carries in (VIII.7) ---------- */
-    poleInn: () => { const r = CAST.pole(); return give(r, tumbler(), { packB: { ...PROPS.pack, on: 'handB', at: [2, -26], z: -4.2 }, own: { ...PROPS.pack, on: 'handF', at: [2, -26], z: 4 } }); },
+    poleInn: () => { const r = CAST.pole(); return give(r, tumbler(), { packB: { ...PROPS.pack, on: 'handB', at: [2, -26], z: -4.2, scale: 1.25 }, own: { ...PROPS.pack, on: 'handF', at: [2, -26], z: 4, scale: 1.25 } }); },
     vrubInn: () => give(CAST.vrublevsky(), tumbler()),
     kalgInn: () => give(CAST.kalganov(), tumbler(), { bottle: { ...PROPS.bottle, on: 'handF', at: [2, -22], z: 4 } }),
     maxInn: () => give(CAST.maximov(), tumbler(), { card: { ...PROPS.pack, on: 'handF', at: [2, -26], z: 4, scale: 0.7 } }),
     grushInn: () => give(CAST.grushenkaLace(), tumbler()),
-    dmitriRevel: () => dm({ props: { bottle: { ...PROPS.bottle, on: 'handF', at: [2, -22], z: 4 }, notes: { ...PROPS.notes, on: 'handF', at: [4, -32], z: 4, rot: 90, scale: 1.2 }, ...tumbler() } }),
+    dmitriRevel: () => dm({ props: { bottle: { ...PROPS.bottle, on: 'handF', at: [2, -22], z: 4, scale: 1.35 }, notes: { ...PROPS.notes, on: 'handF', at: [4, -32], z: 4, rot: 90, scale: 1.2 }, ...tumbler() } }),
     /* "She pulled a white cambric handkerchief out of her pocket, and took it by one corner in her right hand, to wave it in the dance." (VIII.8) */
     grushRevel: () => give(CAST.grushenkaLace(), tumbler(), { hanky: { ...PROPS.hanky, on: 'handF', at: [2, -22], z: 4, scale: 1.05 } }),
     fiddler: () => peasant(head({ hair: 'short', hairTone: 0.2, beard: 'full', beardTone: 0.22, nose: 10, hat: 'cap' }), { tone: 0.34, len: 104, props: { fiddle: { ...PROPS.fiddle, on: 'torso', at: [20, 108], z: 1.5, rot: -4 }, bow: { ...PROPS.bow, on: 'handF', at: [2, -10], z: 4 } } }),
+    peasantCup: () => give(CAST.peasantA(), tumbler(), { notes: { ...PROPS.notes, on: 'handB', at: [4, -32], z: -4.2, rot: 90, scale: 1.2 } }),
     zitherMan: () => peasant(head({ hair: 'short', hairTone: 0.6, beard: 'long', beardTone: 0.7, nose: 11, old: 1, hat: 'cap', hatTone: 0.2 }), { tone: 0.5, len: 84, props: { zither: { ...PROPS.zither, on: 'torso', at: [48, 14], z: 2.6 } } }),
     trifonInn: () => give(CAST.trifon(), { tray: { ...PROPS.tray, on: 'handF', at: [16, -16], z: 4.6, rot: -84 }, pack: { ...PROPS.pack, on: 'handF', at: [2, -28], z: 4, scale: 1.25 } }),
     /* ---------- the law (VIII.8; IX.1-9) ---------- */

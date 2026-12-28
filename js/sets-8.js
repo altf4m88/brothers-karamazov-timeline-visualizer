@@ -44,7 +44,7 @@
       tree(p, -1.2, 6.6, { lean: 0.4, r: seeded(3), tone: 0.4 });
     }, { id: 'fefar' }));
     f.push(put(-3.68, [5.0, 0, 2.6, 4.4], p => p.piece(rect(5.0, 0, 2.6, 4.4), { tone: 0.04, dir: 90 }), { id: 'fedark' }));
-    f.push(put(-3.64, [2.6, 0, 10.4, 8.6], p => { // the left end has sunk
+    f.push(put(-3.46, [2.6, 0, 10.4, 8.6], p => { // the left end has sunk
       const Y = (x, y) => y - (9.8 - x) * 0.055;
       p.piece(poly([[3.4, 0], [12.6, 0], [12.6, Y(12.6, 5.1)], [3.4, Y(3.4, 5.1)]]), { tone: 0.42, dir: 0, edge: 0.06 }); for (let i = 1; i < 9; i++) p.line(open([[3.4, Y(3.4, i * 0.6)], [12.6, Y(12.6, i * 0.6)]]), 0.05, 0.06, 0); for (let i = 0; i < 9; i++) p.piece(oval(3.42, Y(3.4, 0.3 + i * 0.6), 0.24, 0.26), { tone: 0.75, dir: 20, puff: 0.08, edge: 0.04 });
       p.piece(poly([[2.9, Y(2.9, 5.0)], [13, Y(13, 5.0)], [12.4, Y(12.4, 7.3)], [4.2, Y(4.2, 7.2)]]), { tone: 0.95, dir: 6, puff: 0.3, edge: 0.06 }); p.piece(blob([[2.8, Y(2.8, 4.9), 1], [2.9, Y(2.9, 5.35)], [7, Y(7, 5.3)], [13, Y(13, 5.3), 1], [13, Y(13, 4.95), 1], [8, Y(8, 4.8)]]), { tone: 1, dir: 0, puff: 0.12, edge: 0.05 }); p.piece(rect(9.6, 6.6, 0.9, 1.6), { tone: 0.6, dir: 0, edge: 0.05 });

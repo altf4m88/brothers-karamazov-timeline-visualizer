@@ -138,7 +138,7 @@ Object.assign((window.KT.SAY ||= {}), {
 
   /* V.5: the Grand Inquisitor */
   x4: [
-    [0, 'Ivan’s story. In Seville the Church burns people alive for their faith. One day Christ comes back. He says nothing, but everyone knows him.'],
+    [0, 'Ivan’s story. In Seville the Church burns people alive for their faith. One day Christ comes back. He says nothing, but everyone knows him.', 1.5],
     [4.3, 'An old man, blind from childhood, calls out to him, and can see again.'],
     [8.6, 'A little girl is being carried to her grave. Her mother throws herself at his feet: if it is you, raise my child!'],
     [12, '“Maiden, arise!” he says. He will say nothing else in the whole story. She sits up, and smiles.'],

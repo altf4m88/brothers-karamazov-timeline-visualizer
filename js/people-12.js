@@ -86,7 +86,7 @@
     facGirl: () => give(womanRig(null, null, kid({ hair: 'long', hairTone: 0.5, nose: 5, eye: 1.6, browY: 68, smile: -0.7, female: 1 }), { tone: 0.6, w: 0.62, leg: 0.6, headScale: 1.1, flounce: false, buttons: false }), { held: F('pie', { at: [2, -18], scale: 1.4 }) }),
     facBoyB: () => give(child(null, null, kid({ hair: 'fringe', hairTone: 0.85, nose: 5, eye: 1.6, smile: -0.6 }), { tone: 0.75, leg: 0.6, len: 58, headScale: 1.1 }), { held: F('pie', { at: [2, -18], scale: 1.4 }) }),
     facGirlB: () => give(womanRig(null, null, kid({ hair: 'long', hairTone: 0.2, nose: 4, eye: 1.7, browY: 68, smile: -0.5, female: 1 }), { tone: 0.85, w: 0.62, leg: 0.58, headScale: 1.1, flounce: false, buttons: false, apron: 1 }), { held: F('pie', { at: [2, -18], scale: 1.4 }) }),
-    anfimCakes: () => give(CAST.anfimYoung(), { held: F('pies', { at: [4, -26] }) }),
+    anfimCakes: () => give(CAST.anfimYoung(), { held: F('pies', { at: [18, -18], z: 4.6, rot: -84 }) }),
     spiteful: () => give(gentleman(head({ hair: 'short', hairTone: 0.2, hat: 'top', hatTone: 0.06, beard: 'droop', beardTone: 0.1, nose: 15, hook: 0.6, gaunt: 1, eye: 1.5, browW: 6, frown: 1, smile: -1.4 }), { tone: 0.14, leg: 1, tails: { len: 62 } }), {}),
     stranger: () => peasant(head({ old: 1, hair: 'short', hairTone: 0.95, beard: 'wisp', beardTone: 0.95, nose: 12, gaunt: 1, eye: 1.4, smile: -0.4 }), { tone: 1, len: 66 }),
     alyoshaTaper: () => give(CAST.alyoshaWrap(), { taper: F('taper', { at: [2, -18], z: 4.4, rot: 234, scale: 1.5, self: 0.25 }), taperFlame: F('taperFlame', { at: [2, -18], z: 4.5, rot: 234, scale: 1.5, spot: '#ffc45a', spotK: 0.95, self: 0.95 }) }),

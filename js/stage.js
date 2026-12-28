@@ -4,6 +4,7 @@
   const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
   const settle = t => { t = Math.max(0, Math.min(1, t)); return 1 - Math.pow(1 - t, 3) * Math.cos(t * 5.2); }; // slides home and rocks a little
   const lerp = (a, b, t) => a + (b - a) * t;
+  const clamp = t => Math.max(-1, Math.min(1, t));
 
   KT.boot = function (THREE, host, { still = matchMedia('(prefers-reduced-motion: reduce)').matches, onReady } = {}) {
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -234,6 +235,38 @@
       const b = at(keys[i]), k = i ? ease((time - keys[i][0]) / 0.3) : 1, p = k < 1 ? at(keys[i - 1]) : b;
       return b && p && b.map((q, n) => lerp(p[n], q, k));
     }
+    /* A cue's touch: [[from, to, who, 'F' | 'B' | 'lips', whom, spot, forward, up, blend, level], ...]. Between these seconds that hand (F the near one, B the far one), or the mouth, lies exactly on the spot (KT.SPOTS),
+       whatever the two of them do meanwhile; whom: null and spot: [x, y] for a place on the stage. Forward is where the one who touches is looking. He comes just in front of the other, so that the hand can be seen.
+       level: how the hand is held, whatever the arm does (0 hanging, 90 straight ahead), for the sake of the thing in it. */
+    const facing = a => (a.puppet.now.turn < 0 ? -1 : 1) * (a.cue.face || 1);
+    const spot = (a, k) => { const [n, x, y] = KT.SPOTS[k]; a.puppet.group.updateMatrixWorld(true); const q = a.puppet.nodes[n].localToWorld(v.set(x, y, 0)); return [q.x, q.y]; };
+    /* bend the arm so that the hand comes to x, y (w: how far on the way); the result is what is missing when the arm is too short */
+    function reach(a, part, x, y, w) {
+      const u = a.puppet, g = u.group, n = u.nodes, now = u.now, arm = n['arm' + part], fore = n['fore' + part], hand = n['hand' + part];
+      g.updateMatrixWorld(true); n.torso.worldToLocal(v.set(x, y, g.position.z));
+      const dx = v.x - arm.position.x, dy = v.y - arm.position.y, p = -fore.position.y, q = 0.16 - hand.position.y, D = Math.hypot(dx, dy), d = Math.max(Math.abs(p - q) + 0.01, Math.min(D, p + q - 0.004)), deg = 180 / Math.PI;
+      const lift = Math.atan2(dx, -dy) * deg - Math.acos(clamp((p * p + d * d - q * q) / (2 * p * d))) * deg, bend = 180 - Math.acos(clamp((p * p + q * q - d * d) / (2 * p * q))) * deg, A = 'arm' + part, F = 'fore' + part;
+      u.pose({ [A]: now[A] + ((((lift - now[A]) % 360) + 540) % 360 - 180) * w, [F]: lerp(now[F], bend, w) });
+      return Math.max(0, D - p - q) * a.cue.size;
+    }
+    function touches(time) {
+      for (const a of actors) a.busy = null;
+      for (const [from, to, who, part, whom, where, fwd = 0, up = 0, blend = 0.35, level] of KT.CUES[state.id].touch || []) {
+        const w = ease(Math.min(1, (time - from) / blend + 1, (to - time) / blend + 1)), a = actors.find(q => q.cue.who === who), b = whom && actors.find(q => q.cue.who === whom);
+        if (w <= 0 || !a || !a.on || whom && !(b && b.on)) continue;
+        (a.busy ||= {})[part] = Math.max(w, a.busy?.[part] || 0);
+        const u = a.puppet, g = u.group, n = u.nodes, now = u.now, dir = facing(a), P = b ? spot(b, where) : where, x = P[0] + fwd * dir, y = P[1] + up, s = a.cue.size;
+        if (b && part !== 'B') { const z = b.puppet.group.position.z + 0.02; if (g.position.z < z) g.position.z = lerp(g.position.z, z, w); }
+        if (part === 'lips') { // he bends or straightens until the mouth is as high as the spot, and takes the half step that is missing
+          const t0 = now.torso, x0 = now.x; let best = null;
+          for (let step = 8, mid = t0; step > 0.2; step /= 4) { for (let k = -5; k <= 5; k++) { const t = mid + k * step; u.pose({ torso: t }); const d = Math.abs(spot(a, 'lips')[1] - y) + Math.abs(t - t0) * 0.002; if (!best || d < best[0]) best = [d, t]; } mid = best[1]; }
+          u.pose({ torso: best[1] }); const dx = (x - spot(a, 'lips')[0]) / s * 100 * (a.cue.face || 1); a.miss = Math.abs(dx) * s / 100; u.pose({ torso: lerp(t0, best[1], w), x: x0 + dx * w }); continue;
+        }
+        if (!n['hand' + part]) continue;
+        a.miss = reach(a, part, x, y, w);
+        if (level != null) u.pose({ ['hand' + part]: lerp(now['hand' + part], level - now.lean - now.torso - now['arm' + part] - now['fore' + part], w) });
+      }
+    }
     const LIMP = { torso: -5, head: -16, armF: 24, foreF: 6, armB: 20, foreB: 4, thF: 12, shF: -26, thB: 4, shB: -30 };
     function act(time, t) {
       const drop = setIn < 1 || lower < 1 ? 1 - settle(lower) : 0;
@@ -253,7 +286,28 @@
         a.puppet.shadow.position.set(c.x + rx + a.puppet.now.x / 100 * s * (c.face || 1), (c.y || 0) + 0.035, z + 0.1); a.puppet.shadow.scale.set(s * (1 + flatOut * 1.1), s, 1);
         a.puppet.shadow.visible &&= (c.y || 0) > -0.5 && (c.y || 0) < 0.8 && drop < 0.05 && a.puppet.now.y < 60 && a.puppet.now.y > -330 && !c.carry; // nor does anybody who waits under the floor
       });
+      touches(time); keepApart();
       for (const a of actors) if (a.cue.carry) { const q = carried(a, time); if (q) a.puppet.group.position.set(...q); }
+    }
+    /* a hand that has no touch to make does not go into anybody else; it stops just before him (apart: false in a cue: here it may) */
+    function keepApart() {
+      if (KT.CUES[state.id].apart === false) return;
+      const at = (a, node, x, y) => { a.puppet.nodes[node].localToWorld(v.set(x, y, 0)); return [v.x, v.y]; }, soft = t => ease(Math.max(0, Math.min(1, t)));
+      const all = actors.filter(a => a.on && !a.cue.carry && a.puppet.nodes.torso && a.puppet.nodes.head);
+      for (const a of all) a.puppet.group.updateMatrixWorld(true);
+      const bodies = all.map(b => ({ b, hip: at(b, 'torso', 0, 0), neck: at(b, 'torso', 0, 1.1), head: at(b, 'head', 0.03, 0.45), s: b.cue.size, dir: facing(b), z: b.puppet.group.position.z }));
+      for (const me of bodies) for (const part of ['F', 'B']) {
+        const { b: a, dir, s } = me, free = 1 - (a.busy?.[part] || 0); if (free <= 0 || !a.puppet.nodes['hand' + part] || !a.puppet.nodes['arm' + part]) continue;
+        const [hx, hy] = at(a, 'hand' + part, 0, -0.18), [sx] = at(a, 'arm' + part, 0, 0); let stop = null, most = 0;
+        for (const o of bodies) {
+          if (o === me || Math.abs(o.z - me.z) > 1.2) continue;
+          const faces = [], r = 0.5 * o.s, dy = Math.abs(hy - o.head[1]), wide = (o.dir === dir ? 0.34 : 0.4) * o.s, tall = o.neck[1] - o.hip[1];
+          if (dy < r + 0.2) faces.push([o.head[0] - dir * Math.sqrt(Math.max(0, r * r - dy * dy)), soft((r + 0.2 - dy) / 0.2)]);
+          if (tall > 0.3) { const t = (hy - o.hip[1]) / tall; if (t > -1.1 && t < 1.15) faces.push([lerp(o.hip[0], o.neck[0], Math.max(0, Math.min(1, t))) - dir * wide, soft((1.15 - t) / 0.15) * soft((t + 1.1) / 0.3)]); }
+          for (const [x, k] of faces) { const X = x - dir * 0.05, over = (hx - X) * dir, room = (X - sx) * dir, w = k * soft((room - 0.1) / 0.45) * free; if (over > 0 && w > 0 && over * w > most) { most = over * w; stop = X; } }
+        }
+        if (stop != null) { reach(a, part, hx - dir * most, hy, 1); a.puppet.group.updateMatrixWorld(true); }
+      }
     }
     function light(cue, time, t, up) {
       lights.amb.value.set(cue.amb[0], cue.amb[1], cue.amb[2], cue.amb[3] * up);
