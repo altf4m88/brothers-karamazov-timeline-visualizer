@@ -37,7 +37,7 @@
     sit: { y: -96, thF: 86, shF: -86, thB: 80, shB: -80, tails: 66, skU: 82, skL: -84, torso: 3, armF: 26, foreF: 50, armB: 20, foreB: 48 },
     kneel: { y: -98, thF: 8, shF: -98, thB: 2, shB: -92, skU: 8, skL: -98, tails: 4 },
     kneelLow: { y: -92, torso: -101, head: -6, skU: 40, skL: -128, thF: 40, shF: -130, thB: 36, shB: -126, tails: 30, armF: 78, foreF: 96, armB: 70, foreB: 100 },
-    astride: { thF: 30, shF: -30, thB: 40, shB: -70, tails: 22 },
+    astride: { thF: 52, shF: -60, thB: 52, shB: -60, tails: 40, armF: 30, foreF: 62, armB: 22, foreB: 58 }, // in the saddle: the thigh lies along the horse, the foot is in the stirrup; hide thB, the horse is in front of it
     onBack: { lean: 86, y: -168, armF: 20, foreF: 16, armB: -30, foreB: 20, thF: 4, shF: -8, thB: -4, shB: -6, head: -4 },
     onSide: { lean: -84, y: -166, armF: 60, foreF: 40, armB: 70, foreB: 50, thF: 34, shF: -40, thB: 16, shB: -30, skU: 24, skL: -34, head: 8 },
     asleep: { lean: 84, y: -168, armF: 50, foreF: 70, armB: 20, foreB: 40, head: 6 },

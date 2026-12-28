@@ -85,6 +85,15 @@
     if (run) { leg([[0.66, 0.78], [1.15 - w, 0.72], [1.5 - w, 0.92]]); leg([[-0.7, 0.86], [-0.8 + w, 0.46], [-1.3 + w, 0.26]]); } else { leg([[0.66, 0.8], [0.7, 0.4], [0.72, 0.02]]); leg([[-0.82, 0.84], [-1.0, 0.44], [-0.88, 0.02]]); }
     p.line(open([[-0.8, 1.12], [-0.2, 1.07], [0.36, 1.15], [0.8, 1.42]].map(z => q(...z).slice(0, 2))), 0.03 * s, 1); p.cut(oval(...q(1.14, 1.36).slice(0, 2), 0.035 * s), { tone: 1 });
   };
+  /* a saddled horse that a puppet can sit on: the seat is at [0, 1.86 s], the reins end where his far hand is */
+  const mount = (id, z, s, tone, seed) => put(z, [-2.1 * s, -0.2, 4.3 * s, 3.2 * s], p => {
+    const q = a => a.map(([u, v, c]) => [u * s, v * s, c]), light = (a, w) => L(p, q(a), w * s, 1);
+    horse(p, 0, 0, s, { m: 1, tone, r: seeded(seed) });
+    p.piece(blob(q([[-0.62, 1.74], [0.36, 1.76], [0.42, 1.36], [0.34, 1.16, 1], [-0.6, 1.16, 1], [-0.68, 1.4]])), { tone: 1, dir: 84, puff: 0.08, edge: 0.05 }); p.piece(blob(q([[-0.55, 1.72], [0.3, 1.74], [0.34, 1.38], [0.27, 1.24, 1], [-0.53, 1.24, 1], [-0.6, 1.42]])), { tone: 0.3, dir: 84, puff: 0.08, edge: 0.04 });
+    p.piece(blob(q([[-0.62, 2.04], [-0.46, 1.9], [-0.1, 1.84], [0.2, 1.88], [0.32, 2.04], [0.42, 1.98], [0.36, 1.72], [0.14, 1.6], [-0.4, 1.62], [-0.6, 1.76]])), { tone: 0.22, dir: 10, puff: 0.12, edge: 0.05 });
+    light([[0.12, 1.6], [0.1, 0.98]], 0.05); light([[1.62, 2.52], [1.42, 2.2]], 0.035); light([[1.8, 2.28], [1.62, 2.0]], 0.035); light([[1.34, 2.66], [1.5, 2.36], [1.72, 2.14]], 0.03); p.piece(oval(...q([[1.7, 2.12]])[0].slice(0, 2), 0.045 * s), { tone: 1, edge: 0.03 });
+    light([[1.7, 2.12], [1.3, 1.9], [0.9, 1.92], [0.56, 2.06]], 0.03);
+  }, { id, from: 'left' });
   function hunt() {
     const f = [skyFlat('grey', { seed: 61 })], r = seeded(23);
     f.push(put(-11, [-14, 0, 28, 9], p => { hill(p, [[-14, 2.4], [-6, 3.0], [2, 2.2], [9, 2.8], [14, 2.2]], 0, { tone: 0.62 }); for (const [x, h] of [[1.4, 4.6], [3.8, 5.6], [5.6, 4.2], [8.4, 5.4], [10.6, 4.8]]) tree(p, x, h + 1.4, { lean: 0.2, tone: 0.5, r }); }, { self: 0.2 }));
@@ -94,7 +103,7 @@
     f.push(put(-6.9, [6.6, 0, 6, 6.4], p => { // the lock-up
       p.piece(rect(7.4, 0, 4.6, 4.2), { tone: 0.3, dir: 0, edge: 0.07 }); for (let i = 0; i < 8; i++) p.piece(rect(7.4, i * 0.52, 4.6, 0.5), { tone: 0.3 + (i % 3) * 0.06, dir: 0, puff: 0.16, edge: 0.05 }); p.piece(poly([[6.8, 4.0], [9.7, 6.0], [12.4, 4.0]]), { tone: 0.5, dir: 30, edge: 0.06 }); p.piece(rect(8.0, 0, 1.6, 3.0), { tone: 0.6, dir: 90, puff: 0.06, edge: 0.07 }); L(p, [[8.0, 1.5], [9.6, 1.5]], 0.14); p.piece(rect(10.3, 2.2, 0.9, 0.7), { tone: 0.02, edge: 0.06 }); for (let i = 0; i < 3; i++) L(p, [[10.5 + i * 0.24, 2.2], [10.5 + i * 0.24, 2.9]], 0.05); }, { id: 'lockup', from: 'right' }));
     f.push(night(-11.9, 63, 160, 0.02, { id: 'hnight', self: 0.4 }));
-    f.push(put(-6.0, [-2.6, -0.2, 5.6, 4.4], p => horse(p, 0, 0, 1.18, { m: 1, tone: 0.16, r: seeded(4) }), { id: 'charger', from: 'left' }));
+    f.push(mount('charger', -6.0, 1.8, 0.16, 4), mount('mountB', -7.1, 1.62, 0.62, 5), mount('mountC', -8.0, 1.62, 0.9, 6)); // "all mounted around him in full hunting parade"
     [[-5.3, 0.9, 0.95, 0], [-5.1, 0.84, 0.6, 1.2], [-4.9, 0.96, 0.98, 2.2], [-4.7, 0.88, 0.75, 3.1], [-4.6, 0.84, 0.95, 4.2], [-4.4, 0.94, 0.55, 5.0]].forEach(([z, s, t, ph], i) => f.push(put(z, [-1.8, -0.2, 3.6, 2.2], p => hound(p, 0, 0, s, { tone: t, run: false }), { id: 'hs' + i, from: 'left' }), put(z + 0.02, [-1.8, -0.2, 3.6, 2.2], p => hound(p, 0, 0, s, { tone: t, ph }), { id: 'hr' + i, from: 'left', jog: { rate: 11 + i * 0.4, up: 0.22, phase: ph, tip: 0.05 } })));
     f.push(put(-4.2, [-1.8, -0.2, 3.6, 2.2], p => hound(p, 0, 0, 0.88, { tone: 0.95, run: false }), { id: 'fav', from: 'left' }));
     f.push(put(-3.3, [-0.5, -0.2, 1, 0.7], p => p.piece(blob([[-0.28, 0], [-0.22, 0.24], [0.04, 0.32], [0.28, 0.2], [0.3, 0]]), { tone: 1, dir: 20, puff: 0.12, edge: 0.05 }), { id: 'hstone', from: 'down' }));

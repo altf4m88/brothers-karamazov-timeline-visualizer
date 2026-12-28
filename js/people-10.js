@@ -5,7 +5,7 @@
   const { HEADS, robeRig } = KT.RIG;
   const open = (pts, k) => blob(pts, true, k), W = '#fff', K = '#000';
   const prop = (box, draw) => ({ box, draw }), F = (what, o = {}) => ({ ...PROPS[what], on: 'handF', at: [2, -20], z: 4, rot: 0, ...o });
-  const give = (r, parts) => (Object.assign(r.parts, parts), r);
+  const give = (r, ...parts) => (Object.assign(r.parts, ...parts), r);
 
   Object.assign(PROPS, {
     loaf: prop([-40, -30, 80, 56], p => { p.piece(blob([[-32, -14], [-34, 4], [-18, 18], [6, 20], [28, 12], [34, -4], [26, -18], [-6, -22]]), { tone: 1, dir: 16, puff: 14, edge: 2.4 }); for (const x of [-16, 0, 15]) p.line(open([[x - 5, 14], [x + 3, 4], [x + 6, -6]]), 3); }),
@@ -27,6 +27,7 @@
   const brass = p => { for (const y of [106, 88, 70, 52, 34]) for (const x of [2, 28]) p.piece(oval(x, y - x * 0.05, 3.6), { tone: 1, edge: 1.4 }); p.piece(blob([[-8, 124], [4, 134], [16, 126], [16, 114], [0, 112]]), { tone: 0.95, dir: 0, edge: 2 }); p.piece(blob([[-38, 12], [0, 4], [44, 12], [44, 0], [0, -8], [-38, 0]]), { tone: 1, dir: 0, edge: 2 }); p.piece(blob([[8, 88], [14, 98], [20, 88], [30, 86], [21, 79], [23, 69], [14, 75], [6, 69], [8, 79], [-1, 86]]), { tone: 1, dir: 40, edge: 1.8 }); };
   const fringe = p => { p.piece(blob([[-20, 12], [0, 20], [20, 10], [22, 0], [0, 2], [-22, 2]]), { tone: 1, dir: 0, puff: 6, edge: 2.2 }); for (let i = 0; i < 10; i++) p.line(open([[-20 + i * 4.6, 2], [-21 + i * 4.8, -13]]), 2, 1, 90); };
   const general = o => over(gentleman(head({ hair: 'short', hairTone: 0.9, hat: 'cap', hatTone: 0.2, beard: 'whiskers', beardTone: 0.95, nose: 14, hook: 0.4, fat: 10, frown: 1, old: 1, lid: 0.8, browTone: 0.9, browW: 5 }), { tone: 0.28, belly: 22, leg: 0.98, torso: { shirt: false, lapel: false, extra: brass }, tails: { len: 60 }, ...o }), 'armF', fringe);
+  const stirrup = { box: [-30, -30, 80, 150], on: 'shF', at: [4, -112], z: -2, draw: p => { p.line(open([[-2, 22], [-6, 70], [-10, 112]]), 4, 1, 90); p.line(blob([[-16, -8, 1], [-14, 12], [-2, 24], [12, 12], [14, -8, 1]]), 4.4, 1); } };
   const hornOn = { horn: { ...PROPS.horn, on: 'torso', at: [-8, 26], z: 3.8, rot: 20 } };
   const huntsman = (hd, o) => { const r = peasant(head({ hair: 'none', hat: 'cap', hatTone: 0.15, beard: 'droop', beardTone: 0.2, nose: 13, ...hd }), { tone: 0.35, len: 74, ...o }); r.parts.horn = hornOn.horn; return r; };
 
@@ -59,7 +60,9 @@
 
     /* V.4. The village and the general */
     generalWalks: () => give(general(), held('stick', { at: [2, -16], z: 4 })),
-    generalRides: () => give(general(), held('whip', { rot: 60, z: 4 })),
+    generalRides: () => give(general(), held('whip', { rot: 60, z: 4 }), { stirrup }),
+    huntsmanRides: () => give(huntsman({}, {}), { stirrup }),
+    huntsmanRidesB: () => give(huntsman({ beard: 'full', beardTone: 0.35, fat: 5, nose: 11 }, { tone: 0.5 }), { stirrup }),
     huntsman: () => huntsman({}, {}),
     huntsmanB: () => huntsman({ beard: 'full', beardTone: 0.35, fat: 5, nose: 11 }, { tone: 0.5 }),
     /* "a serf-boy, a little child of eight" */
