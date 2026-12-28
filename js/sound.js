@@ -158,16 +158,19 @@
     };
   }
 
-  let ctx = null, d = null, on = false, now = { id: null, t: 0 };
+  let ctx = null, d = null, on = false, hushed = false, now = { id: null, t: 0 };
+  const level = () => d?.master.gain.setTargetAtTime(on && !hushed ? 0.85 : 0, ctx.currentTime, 0.1);
   KT.Sound = {
-    AMB, HIT, bedAt, desk, available: !!AC, get on() { return on; },
+    AMB, HIT, bedAt, desk, available: !!AC, get on() { return on; }, get hushed() { return hushed; },
     toggle() {
       if (!AC) return false;
       if (!ctx) { ctx = new AC(); d = desk(ctx); d.master.gain.value = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) ctx.suspend(); else if (on) ctx.resume(); }); }
-      on = !on; if (on) ctx.resume(); d.master.gain.setTargetAtTime(on ? 0.85 : 0, ctx.currentTime, 0.1); d.loop(on ? bedAt(now.id, now.t) : null); return on;
+      on = !on; if (on) ctx.resume(); level(); d.loop(on ? bedAt(now.id, now.t) : null); return on;
     },
-    scene(id, quiet) { const same = id === now.id; now = { id, t: 0 }; if (!on) return; if (id && !same && !quiet) d.hit('scenery', 0.5); d.loop(bedAt(id, 0)); },
+    hush(is) { if (is !== hushed) { hushed = is; level(); } }, // while the scene is paused
+    scene(id, quiet) { const same = id === now.id; now = { id, t: 0 }; KT.Sound.hush(false); if (!on) return; if (id && !same && !quiet) d.hit('scenery', 0.5); d.loop(bedAt(id, 0)); },
     curtain() { if (on) d.hit('curtain', 0.7); },
-    tick(t) { if (t < now.t) now.t = 0; if (on && now.id) { for (const [at, name, vel] of HIT[now.id] || []) if (at > now.t && at <= t) d.hit(name, vel); if (Array.isArray(AMB[now.id])) d.loop(bedAt(now.id, t)); } now.t = t; },
+    tick(t) { if (t < now.t || t > now.t + 1.5) now.t = t; // someone has gone back, or on, to another step
+      if (on && now.id) { for (const [at, name, vel] of HIT[now.id] || []) if (at > now.t && at <= t) d.hit(name, vel); if (Array.isArray(AMB[now.id])) d.loop(bedAt(now.id, t)); } now.t = t; },
   };
 })();

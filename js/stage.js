@@ -268,8 +268,8 @@
     }
 
     /* ---------- running order ---------- */
-    const state = { id: null, time: 0, run: 0, playing: false };
-    let cur = null, old = null, setIn = 0, setOut = 1, lower = 0, clock = 0;
+    const state = { id: null, time: 0, run: 0, step: 0, read: 0, held: false }; // step: which step of the text; read: for how many seconds it has been there; held: paused
+    let cur = null, old = null, setIn = 0, setOut = 1, lower = 0, clock = 0, steps = [], rate = 0;
     function cast(cue) {
       for (const p of Object.values(puppets)) p.group.visible = p.shadow.visible = false;
       actors.length = 0;
@@ -277,19 +277,30 @@
       const idle = Object.entries(puppets).filter(([, p]) => !actors.some(a => a.puppet === p)).sort((a, b) => a[1].used - b[1].used);
       for (const [k, p] of idle.slice(0, Math.max(0, idle.length - 14))) { scene.remove(p.group, p.shadow); p.shadow.geometry.dispose(); p.shadow.material.dispose(); p.dispose(); delete puppets[k]; }
     }
-    function show(id, { instant = still || veil.k === 1, at = veil.k === 1 && !still ? 0 : undefined } = {}) { // behind the closed curtain the scene is simply set, ready to start
-      const cue = KT.CUES[id]; if (!cue) return;
+    const picture = i => i < steps.length - 1 ? steps[i].end - 0.02 : KT.CUES[state.id].length; // for those who want no motion: how the stage looks when a step has been played
+    function show(id, { instant, at } = {}) {
+      const cue = KT.CUES[id], shut = veil.k === 1; if (!cue) return;
       const s = buildSet(cue);
       if (cur && cur !== s) { if (old) placeSet(old, 0, true); old = cur; setOut = 1; } else if (cur === s) old = null;
-      cur = s; state.id = id; state.time = state.run = 0; state.playing = true; setIn = lower = 0;
+      cur = s; state.id = id; steps = KT.steps(id); state.time = state.run = state.step = state.read = rate = setIn = lower = 0; state.held = still;
+      at ??= instant && !shut ? cue.length : still ? picture(0) : 0; instant ||= still || shut; // behind the closed curtain the scene is simply set, ready to start
       for (const { userData: u } of s.nodes) if (u.mesh) { u.mesh.position.copy(u.home); u.mesh.rotation.z = 0; if (u.hinge !== undefined) u.mesh.scale.x = u.k; if (u.sides) for (const c of u.sides) c.visible = true; } // nothing stays where another scene in the same set has moved it
       cast(cue);
-      if (instant) { if (old) { placeSet(old, 0, true); old = null; } setIn = lower = 1; state.time = state.run = at ?? cue.length; STR.forEach(q => { q.amt = actors.some(a => a.id === q.id) ? 1 : 0; }); }
+      if (instant) { if (old) { placeSet(old, 0, true); old = null; } setIn = lower = 1; state.time = state.run = at; while (state.step < steps.length - 1 && at >= steps[state.step].end) state.step++; STR.forEach(q => { q.amt = actors.some(a => a.id === q.id) ? 1 : 0; }); }
       placeSet(s, setIn);
     }
-    function replay() { state.time = state.run = 0; }
-    /* A short scene holds as many steps as a long one. It is played slower, so that one can read the caption and still see each step. */
-    const pace = cue => cue.pace ?? (cue.before ? 0.75 : Math.min(1, 0.56 + Math.max(0, cue.length - 8) * 0.0125)); // 9 s take 16, 14 take 22, 25 take 32; from 43 on as written
+    /* ---------- the clock: it follows the text (say.js) ---------- */
+    function step(i, play = !still) { // to one step of this scene, by its number
+      state.step = Math.max(0, Math.min(steps.length - 1, i)); state.read = rate = 0; state.held = !play; state.time = state.run = play ? steps[state.step].at : picture(state.step);
+    }
+    function hold(on) { if (still && !on) step(state.step, true); else state.held = on; }
+    function pass(dt) {
+      const L = KT.CUES[state.id].length, p = steps[state.step], wait = p.wait > 0 && state.time <= p.stop + 0.12 && state.read < p.read - (p.end - p.stop) / p.rate, halt = state.held || wait && state.time >= p.stop - KT.BRAKE * rate;
+      rate += ((halt ? 0 : p.rate) - rate) * Math.min(1, dt * 7); // nobody stops or starts with a jerk
+      if (state.time >= L) { state.run += dt; return; } // the scene is over; whoever does the same thing again and again goes on
+      state.run = state.time = Math.min(L, state.time + dt * rate);
+      if (state.step < steps.length - 1 && state.time >= p.end) { state.step++; state.read = 0; }
+    }
 
     /* ---------- camera ---------- */
     const look = { yaw: 0, pitch: 0, tx: 0, ty: 0, hx: 0, hy: 0, zoom: 1, tz: 1 };
@@ -301,9 +312,9 @@
       const k = ease((time - p[i - 1][0]) / (p[i][0] - p[i - 1][0])); return p[i].slice(1).map((q, j) => lerp(p[i - 1][j + 1], q, k));
     }
     function frameCamera(cue, time) {
-      const [ax, ay, az] = sight(cue.cam, still ? 1e9 : time);
+      const [ax, ay, az] = sight(cue.cam, time);
       const z = az * look.zoom, d = view.h / 2 / Math.tan(Math.PI / 12) / z;
-      const cx = view.phone ? (cue.phonePan ? track(cue.phonePan.map(q => [q[0], { x: q[1] }]), still ? 1e9 : time).x : cue.phoneX || 0) : ax, up = view.phone && cue.phoneUp ? track(cue.phoneUp.map(q => [q[0], { y: q[1] }]), still ? 1e9 : time).y : 0, base = (view.phone && view.h > 9.8 ? -1.0 + view.h / 2 / z : ay + (view.h - 9.7) / 2 / z) + up; // extra height goes above, the floor stays where it is; phoneUp: [[second, y], ...] looks up on a phone
+      const cx = view.phone ? (cue.phonePan ? track(cue.phonePan.map(q => [q[0], { x: q[1] }]), time).x : cue.phoneX || 0) : ax, up = view.phone && cue.phoneUp ? track(cue.phoneUp.map(q => [q[0], { y: q[1] }]), time).y : 0, base = (view.phone && view.h > 9.8 ? -1.0 + view.h / 2 / z : ay + (view.h - 9.7) / 2 / z) + up; // extra height goes above, the floor stays where it is; phoneUp: [[second, y], ...] looks up on a phone
       look.yaw += (look.tx + look.hx - look.yaw) * 0.08; look.pitch += (look.ty + look.hy - look.pitch) * 0.08; look.zoom += (look.tz - look.zoom) * 0.1;
       const T = [cx, base, -3.2], r = d + 3.2;
       camera.position.set(T[0] + Math.sin(look.yaw) * r, T[1] + Math.sin(look.pitch) * r, T[2] + Math.cos(look.yaw) * Math.cos(look.pitch) * r);
@@ -353,14 +364,14 @@
     /* ---------- every frame ---------- */
     let last = performance.now(), frames = 0;
     function tick(now, step, draw = true) {
-      const dt = step ?? Math.min(0.05, (now - last) / 1000); last = now; clock += dt;
+      const real = step ?? Math.min(0.5, (now - last) / 1000), dt = Math.min(0.1, real); last = now; clock += dt; // where drawing is slow the play may lag, but nobody reads more slowly for that
       if (cur) {
         const cue = KT.CUES[state.id];
         if (old) { setOut = Math.max(0, setOut - dt / 0.95); placeSet(old, setOut, true); if (!setOut) old = null; }
         if (setIn < 1 && (!old || setOut < 0.45)) { setIn = Math.min(1, setIn + dt / 1.5); placeSet(cur, setIn); }
         if (setIn > 0.72 && lower < 1) lower = Math.min(1, lower + dt / 1.05);
         stepVeil(dt);
-        if (lower >= 1 && veil.k < 0.6 && !veil.to) { const d = dt * pace(cue); state.run += d; if (state.time < cue.length) state.time += d; }
+        if (veil.k < 0.6 && !veil.to) { state.read += real; if (lower >= 1) pass(dt); } // one can read while the scene is still being set
         const up = 0.12 + 0.88 * ease(setIn * 1.5 - 0.5);
         frameCamera(cue, state.time); moveFlats(cue, state.time, clock); act(state.time, clock); light(cue, state.time, clock, up); stepSnow(cue, dt, clock);
         scene.updateMatrixWorld(); stepStrings(clock); stepThreads(cue, state.time, clock);
@@ -373,13 +384,13 @@
       requestAnimationFrame(loop);
       if (KT.paused || document.hidden) { prev = 0; return; }
       const gap = prev ? now - prev : 16; prev = now;
-      const rest = cur && !old && setIn >= 1 && lower >= 1 && veil.k === veil.to && (veil.to || state.time >= KT.CUES[state.id].length) && !drag && Math.abs(look.tx + look.hx - look.yaw) < 0.002;
+      const rest = cur && !old && setIn >= 1 && lower >= 1 && veil.k === veil.to && (veil.to || state.held || state.time >= KT.CUES[state.id].length) && !drag && Math.abs(look.tx + look.hx - look.yaw) < 0.002;
       if (rest && (skip = !skip)) return;
       slow = slow * 0.95 + (gap > 26 && gap < 400 ? 1 : 0) * 0.05;
       if (slow > 0.7 && quality > 0.62) { quality *= 0.8; slow = 0; resize(); }
       tick(now);
     }
-    const stage = { show, replay, heads, get actors() { return actors; }, curtain: drawCurtain, get covered() { return veil.k > 0; }, get done() { return !!cur && !stage.busy && veil.k === 0 && state.time >= KT.CUES[state.id].length; }, state, look, view, tick, lights, get busy() { return !!old || setIn < 1 || lower < 1; }, get frames() { return frames; }, get memory() { return { ...renderer.info.memory, sets: built.size, puppets: Object.keys(puppets).length }; }, warm: id => { const c = KT.CUES[id]; if (!c) return; buildSet(c); c.cast.forEach(q => { const p = callPuppet(q); p.group.visible = p.shadow.visible = actors.some(a => a.puppet === p); }); } };
+    const stage = { show, step, hold, still, heads, replay: () => step(0, true), get actors() { return actors; }, curtain: drawCurtain, get covered() { return veil.k > 0; }, get done() { return !!cur && !stage.busy && veil.k === 0 && state.time >= KT.CUES[state.id].length; }, state, look, view, tick, lights, get busy() { return !!old || setIn < 1 || lower < 1; }, get frames() { return frames; }, get memory() { return { ...renderer.info.memory, sets: built.size, puppets: Object.keys(puppets).length }; }, warm: id => { const c = KT.CUES[id]; if (!c) return; buildSet(c); c.cast.forEach(q => { const p = callPuppet(q); p.group.visible = p.shadow.visible = actors.some(a => a.puppet === p); }); } };
     requestAnimationFrame(loop);
     onReady && onReady(stage);
     return stage;
