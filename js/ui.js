@@ -85,7 +85,7 @@
   function card(e) {
     const c = KT.CUES[e.id], cash = e.meet ? [] : money(e), out = para(e.reveal) + says(e.rquote, e.rcite);
     $('card').innerHTML = `<button id="close" type="button">Close</button><p class="soft">${esc(when(e))}${e.place ? `<br>${esc(e.place)}` : ''}</p><h2>${esc(e.title)}</h2>${para(e.text)}
-      ${e.meet ? head(e.whose, para(e.why)) + head('The name', para(e.names)) : head('Why', para(e.why)) + head('Who is on stage', company(e))}
+      ${e.meet ? head(e.whose, para(e.why)) + head('The name', para(e.names)) : head('Why', para(e.why)) + head('The question behind it', beside(e) && beside(e) + '<p><button class="link" data-room type="button">All ten questions, with Ivan and Zosima side by side</button></p>') + head('Who is on stage', company(e))}
       ${says(e.quote, e.cite)}
       ${out ? secret(e) ? `<p class="soft">More about this scene comes out in ${esc(chapter(told(EV[e.revealAt])))}. <button class="link" data-tell="${e.id}" type="button">Tell me now</button></p>` : head('What comes out later', out) : ''}
       ${head('The money', cash.map(([n, t]) => `<p><b>${esc(n)}.</b> ${esc(t)}</p>`).join(''))}
@@ -94,6 +94,15 @@
       ${head('A note on the text', para(e.note))}
       ${e.ref ? '<p class="soft">Quotations are from Constance Garnett’s 1912 translation.</p>' : ''}`;
   }
+
+  /* ---------- Ivan and Zosima: ten questions, and what each of them says ---------- */
+  const SIDE = { iv: 'Ivan', zo: 'Zosima', al: 'Alyosha' }, about = l => l[0].split(' ');
+  const asked = e => KT.SIDES.flatMap(q => { const k = Object.keys(SIDE).find(k => about(q[k]).includes(e.id)); return k ? [{ q, k, shown: about(q[k])[0] === e.id }] : []; }); // the questions a scene is about, and whose side it takes
+  const beside = e => asked(e).map(({ q, k, shown }) => `<p><i>${esc(q.q)}</i></p><ul class="who">${Object.keys(SIDE).filter(j => !(shown && j === k)).map(j => { // on the card: what the others say to it
+    const o = EV[about(q[j])[0]], here = o === e; return `<li style="--c:${HUE[j]}"><b>${SIDE[j]}.</b> ${veiled(o) ? 'Not read yet.' : esc(q[j][1])}${here ? '' : ` <button class="link" data-go="${o.id}" type="button">${esc(short(o))}</button>`}</li>`; }).join('')}</ul>`).join('');
+  const triptych = q => `<section id="q-${q.id}"><h3>${esc(q.q)}</h3><ol>${Object.keys(SIDE).map(k => { const e = EV[about(q[k])[0]]; return `<li><button type="button" data-go="${e.id}"${e === RUN[at] ? ' aria-current="true"' : ''}><img src="${thumb(e)}" alt="" width="480" height="300" loading="lazy" decoding="async"><i style="--c:${HUE[k]}">${SIDE[k]}</i><b>${esc(short(e))}</b><span>${esc(veiled(e) ? 'Not read yet' : q[k][1])}</span></button></li>`; }).join('')}</ol></section>`;
+  const debate = () => { $('pairs').innerHTML = KT.SIDES.map(triptych).join(''); };
+
   let stopped = false; // by the card: nothing is missed while it is being read
   function openCard(on) { if (on === $('card').hidden && stage) { if (on) { stopped = !stage.state.held && !stage.done; if (stopped) stage.hold(true); } else if (stopped) { stopped = false; if (stage.state.held) stage.hold(false); } } $('card').hidden = !on; $('read').setAttribute('aria-expanded', on); drive(); if (on) { $('card').scrollTop = 0; $('close').focus({ preventScroll: true }); } else if (document.activeElement === document.body || $('card').contains(document.activeElement)) $('read').focus(); }
   const prepare = () => { if (!stage) return; if (stage.busy) return ahead = setTimeout(prepare, 400); const n = neighbour(at, 1); if (n >= 0 && !veiled(RUN[n])) stage.warm(RUN[n].id); }; // the next set waits in the wings
@@ -128,7 +137,8 @@
     $('when').textContent = hid ? 'Behind the curtain' : when(e); $('title').textContent = hid ? cap(chapter(told(e))) : e.title;
     $('line').parentElement.scrollTop = 0; stopped = false;
     $('acts').hidden = hid; $('gate').hidden = !hid; $('skip').hidden = !e.meet; $('names').hidden = !!e.meet || !onStage(e).length;
-    $('read').textContent = e.meet ? `More about ${e.at ? 'this' : e.who.length > 1 ? 'them' : KT.PEOPLE[e.who[0]].name}` : 'More about this scene';
+    { const p = asked(e)[0], b = $('other'); b.hidden = !p; b.dataset.row = p?.q.id ?? ''; b.textContent = p ? { iv: 'What Zosima says', zo: 'What Ivan says', al: 'Ivan and Zosima' }[p.k] : ''; }
+    $('read').innerHTML = `More<span> about ${e.meet ? e.at ? 'this' : e.who.length > 1 ? 'them' : esc(KT.PEOPLE[e.who[0]].name) : 'this scene'}</span>`;
     $('stage').setAttribute('aria-label', hid ? 'The stage, with the curtain down' : `On stage: ${onStage(e).map(w => w.name).join(', ') || KT.CROWD[e.id] || 'nobody'}`);
     for (const [id, j, w] of [['prev', a, 'Previous'], ['next', b, 'Next']]) { $(id).disabled = j < 0; $(id).innerHTML = j < 0 ? '' : `<small>${w}</small>${esc(short(RUN[j]))}`; $(id).dataset.to = j; }
     if (hid) { openCard(false); $('card').innerHTML = ''; } else card(e);
@@ -167,8 +177,9 @@
       s += `<path d="M${(x(p.from) - cw / 2).toFixed(1)} ${y}H${(x(p.to) + cw / 2).toFixed(1)}" stroke="${HUE[c.id]}" stroke-width="1" opacity=".5"/><path d="${SC.map((e, i) => !veiled(e) && cast(e).includes(c.id) ? `M${(x(i) - cw / 2 + (phone ? 0.3 : 1.5)).toFixed(1)} ${y}h${Math.max(1.6, cw - (phone ? 0.6 : 3)).toFixed(1)}` : '').join('')}" stroke="${HUE[c.id]}" stroke-width="${phone ? 2.4 : 3}"/>`;
     });
     if (place) s += SC.map((e, i) => veiled(e) ? `<path d="M${x(i).toFixed(1)} 2v${H - 6}" stroke="#3b362d" stroke-width="${Math.max(1, cw - 2).toFixed(1)}"/>` : '').join('');
-    const names = w < 1180 ? '' : KT.ERAS.map((r, k) => { const l = eraIndex.indexOf(k), z = eraIndex.lastIndexOf(k); return `<span style="left:${(x(l) - cw / 2).toFixed(1)}px;width:${((z - l + 1) * cw + gap).toFixed(1)}px" data-era="${r.id}">${esc(r.short === 'Author' ? 'Dostoevsky' : r.short)}</span>`; }).join('');
+    const names = w < 1180 ? '' : KT.ERAS.map((r, k) => { const l = eraIndex.indexOf(k), z = eraIndex.lastIndexOf(k); return `<span style="left:${(x(l) - cw / 2).toFixed(1)}px;width:${((z - l + 1) * cw + gap - 6).toFixed(1)}px" data-era="${r.id}">${esc(r.short === 'Author' && cw > 14 ? 'Dostoevsky' : r.short)}</span>`; }).join('');
     $('strip').innerHTML = `<svg width="${w}" height="${H}" aria-hidden="true">${s}</svg><i id="here" style="height:${H + 4}px"></i>${names ? `<div class="eras" aria-hidden="true">${names}</div>` : ''}`;
+    for (const s of $('strip').querySelectorAll('.eras span')) s.hidden = s.scrollWidth > s.clientWidth; // a name that has no room would run into the next one
     strip.x = x; strip.cw = cw; mark();
   }
   function mark() {
@@ -251,15 +262,17 @@
 
   /* ---------- the rooms off the stage ---------- */
   let held = false;
-  function room(id) {
+  function room(id, row) {
     tour(false); openCard(false); $('tip').hidden = true; held = !!KT.paused; KT.paused = true; $(id).showModal();
     if (id === 'scenes') { wall(); $('rows').querySelector('[aria-current]')?.scrollIntoView({ block: 'center' }); }
     if (id === 'threads') { chart.sel = sceneOf(at); drawChart(); const p = $('plot'); p.scrollLeft = chart.x(chart.sel) - p.clientWidth / 2; }
     if (id === 'people') { KT.people(); $('people').scrollTop = 0; }
+    if (id === 'debate') { debate(); $('debate').scrollTop = 0; if (row) $('q-' + row).scrollIntoView(); }
   }
   const enter = id => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); const i = index(id); if (i >= 0) visit(i); };
   for (const d of document.querySelectorAll('dialog')) { d.addEventListener('close', () => { KT.paused = held; }); d.addEventListener('click', ev => { const b = ev.target.closest('[data-go]'); if (b) enter(b.dataset.go); else if (ev.target.closest('[data-shut]')) d.close(); }); }
-  for (const id of ['scenes', 'people', 'threads']) $('b-' + id).onclick = () => room(id);
+  for (const id of ['scenes', 'people', 'threads', 'debate']) $('b-' + id).onclick = () => room(id);
+  $('other').onclick = () => room('debate', $('other').dataset.row);
   $('o-names').onchange = ev => set('names', ev.target.checked); $('o-meet').onchange = ev => { set('meet', ev.target.checked); KT.people(); };
 
   /* ---------- how far the reader has got ---------- */
@@ -305,7 +318,7 @@
   $('read').onclick = () => openCard($('card').hidden);
   $('names').onclick = () => set('names', !opts.names);
   $('skip').onclick = () => { tour(false); openCard(false); set('meet', false); $('next').focus({ preventScroll: true }); };
-  $('card').onclick = ev => { if (ev.target.id === 'close') openCard(false); if (ev.target.dataset.tell) { peeked.add(ev.target.dataset.tell + '!'); card(RUN[at]); strip(); $('close').focus({ preventScroll: true }); } };
+  $('card').onclick = ev => { if (ev.target.id === 'close') openCard(false); if (ev.target.dataset.go) { openCard(false); tour(false); visit(index(ev.target.dataset.go)); } if ('room' in ev.target.dataset) room('debate', $('other').dataset.row); if (ev.target.dataset.tell) { peeked.add(ev.target.dataset.tell + '!'); card(RUN[at]); strip(); $('close').focus({ preventScroll: true }); } };
   let tabbed = false; addEventListener('pointerdown', () => { tabbed = false; }, true); // has somebody come to this button with the Tab key?
   addEventListener('keydown', ev => {
     if (ev.key === 'Tab') tabbed = true;

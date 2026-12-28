@@ -216,4 +216,5 @@
   }
 
   Object.assign(KT.SETS, { lifelove, parallels, outhouse, hunt, harmony, cell, wilderness, pinnacle, kingdoms });
+  Object.assign(KT.KIT, { night, hill, backs, hound });
 })();

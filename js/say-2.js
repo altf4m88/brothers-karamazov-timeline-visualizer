@@ -3,10 +3,16 @@ Object.assign((window.KT.SAY ||= {}), {
   /* Day 1 */
   d1a: [
     [0, 'Fyodor and his eldest son are at war over money and a woman. Half as a joke, Fyodor has proposed to settle it in front of Zosima, the monk.'],
-    [1.7, 'Dmitri is late, so his father plays the clown. He falls on his knees and asks what he must do to gain eternal life.'],
-    [3.4, 'Alyosha dreads that the old man will be insulted. But Zosima listens patiently. Above all, he says, Fyodor must stop lying to himself.'],
-    [7.9, 'Outside, women have walked for miles to see him. He calms one who screams by laying his stole on her, and comforts another whose little son has died.'],
-    [12, 'Madame Khokhlakova is here too. Her daughter Lise hands Alyosha a note: Katerina, Dmitri’s fiancée, wants to see him.'],
+    [4.4, 'Dmitri is late, so his father plays the clown. He tells one silly story after another, and admits that he has just invented the end of the last.'],
+    [10, 'Miusov, a rich cousin of his first wife, jumps up, ashamed to have come with such a man. Zosima takes him by both hands, and makes him sit down again.'],
+    [18.2, 'Then he turns to the clown: “above all, do not be so ashamed of yourself, for that is at the root of it all.”'],
+    [22.9, '“It is from shame, great elder, from shame”. Fyodor always feels that everyone looks down on him, and takes him for a clown. So he plays one.'],
+    [28.3, 'He falls on his knees: “what must I do to gain eternal life?” Nobody can tell whether he is joking or really moved.'],
+    [32.3, '“You have known for a long time what you must do.” Less drink, less lust, less love of money. “And, above all—don’t lie.”'],
+    [36.4, '“Above all, don’t lie to yourself.” Whoever does that loses sight of the truth, and respects nobody any more. “And having no respect he ceases to love”.'],
+    [41.4, '“You know it is sometimes very pleasant to take offense, isn’t it?” Fyodor is delighted. He skips up, and kisses the old man’s hand.'],
+    [47, 'Other people are waiting outside, and they came first. “But don’t you tell lies all the same,” says Zosima kindly, and goes out to them.'],
+    [50.6, 'Alyosha was close to tears. Now he hurries after him, glad that he is not offended. Ivan has sat there the whole time with his eyes down.'],
   ],
   d1b: [
     [0, 'Dmitri comes in late: a servant told him the wrong time. He bows to Zosima, and then, to everyone’s surprise, just as low to his father.'],

@@ -32,39 +32,6 @@
   const plate = (p, x, y, w = 0.5) => p.piece(oval(x, y + 0.05, w, 0.09), { tone: 1, dir: 0, edge: 0.04 });
 
   /* =====================================================================  Day 1  ===================================================================== */
-  /* The elder's cell cut open (II.2), and beside it "the wooden portico below, built on to the outer wall of the precinct", with its "crowd of about twenty peasant women" (II.3) */
-  function portico() {
-    const f = [skyFlat('day', { seed: 61 })];
-    f.push(put(-10, [2, 0, 14, 12.5], p => { p.piece(rect(4.0, 0, 8.4, 5.2), { tone: 0.95, dir: 0, puff: 0.3, edge: 0.05 }); for (const [x, y, w, h] of [[8.2, 5.2, 2.6, 3.0], [5.4, 5.2, 1.6, 2.0], [11.0, 5.2, 1.6, 2.0]]) dome(p, x, y, w, h, 0.85); for (const x of [5.2, 7.2, 9.2, 11.2]) p.piece(blob([[x - 0.32, 1.6, 1], [x - 0.32, 3.2], [x, 3.8], [x + 0.32, 3.2], [x + 0.32, 1.6, 1]]), { tone: 0.12, edge: 0.05 }); }, { self: 0.22, from: 'right' }));
-    f.push(put(-7.4, [0, 0, 16, 5.4], p => { const r = seeded(9); p.piece(rect(0, 0, 16, 4.1), { tone: 0.8, dir: 0, edge: 0.06 }); for (let i = 0; i < 8; i++) for (let j = 0; j < 14; j++) if (r() > 0.5) p.line(open([[j * 1.2 + (i % 2) * 0.6, i * 0.5], [0.7 + j * 1.2 + (i % 2) * 0.6, i * 0.5]]), 0.035); p.piece(rect(0, 4.05, 16, 0.3), { tone: 0.5, dir: 0, puff: 0.1, edge: 0.05 }); for (let i = 0; i < 8; i++) p.piece(poly([[i * 2, 4.3], [1 + i * 2, 4.9], [2 + i * 2, 4.3]]), { tone: 0.6, dir: 60, edge: 0.05 }); }, { from: 'right' }));
-    f.push(put(-5.4, [1.0, 0, 7.8, 4.6], p => flip(p, 0, () => { // the crowd, looking up at him
-      const r = seeded(7); for (const [row, y, n] of [[0, 1.05, 6], [1, 0.35, 6], [2, -0.35, 5]]) for (let i = 0; i < n; i++) { const x = -7.9 + i * 1.12 + row * 0.42, s = 0.95 + r() * 0.14, t = 0.35 + r() * 0.5; p.piece(blob([[x - 0.62, 0, 1], [x - 0.6, y + 1.0], [x - 0.42, y + 1.9], [x + 0.42, y + 1.9], [x + 0.62, y + 1.0], [x + 0.62, 0, 1]]), { tone: t * 0.8, dir: 86, puff: 0.35, edge: 0.06 }); p.piece(blob([[x - 0.4 * s, y + 1.75], [x - 0.42 * s, y + 2.4], [x, y + 2.75], [x + 0.4 * s, y + 2.45], [x + 0.3 * s, y + 2.05], [x + 0.28 * s, y + 1.7]]), { tone: Math.min(1, t * 1.4), dir: 110, puff: 0.25, edge: 0.06 }); p.piece(blob([[x + 0.1, y + 2.4], [x + 0.36, y + 2.32], [x + 0.46, y + 2.12], [x + 0.34, y + 1.85], [x + 0.1, y + 1.85]]), { tone: 1, dir: 20, puff: 0.08, edge: 0.04 }); p.cut(oval(x + 0.28, y + 2.2, 0.035), { tone: 0 }); }
-    }), { from: 'right', shift: 4.2 }));
-    // the cell, cut open
-    f.push(put(-6.0, [-14, 0, 11.4, 9.4], p => {
-      boards(p, -14, 1.3, 11.3, 7.0, { n: 11, tone: 0.42, r: seeded(19) });
-      p.g.save(); p.g.clip(poly([[-8.9, 7.0], [-7.3, 7.0], [-3.4, 1.3], [-6.6, 1.3]])); const q = seeded(4); for (let i = 0; i < 11; i++) p.cut(rect(-14, 1.3 + i * 7 / 11, 11.3, 7 / 11 - 0.03), { tone: 0.78 + q() * 0.14, dir: (q() - 0.5) * 3 }); p.g.restore();
-      p.piece(rect(-14, 0, 11.3, 1.34), { tone: 0.6, dir: 0, edge: 0.05 });
-      icon(p, -5.5, 4.0, 2.1, 2.9); icon(p, -3.25, 4.9, 0.9, 1.2, { child: false }); icon(p, -6.55, 4.9, 0.9, 1.2, { child: false });
-      window_(p, -9.5, 3.7, 1.8, 2.7, { night: false, panes: [2, 3] });
-    }, { from: 'left' }));
-    f.push(put(-5.8, [-5.4, 3.6, 2, 4], p => hangingLamp(p, -4.4, 4.05, 7.2), { from: 'left', self: 0.6, spot: '#ffc766', spotK: 0.8 }));
-    f.push(put(-4.9, [-6.2, 1.2, 4, 3.4], p => sofa(p, -5.5, 1.3, 2.7, { tone: 0.34, h: 1.45 }), { from: 'left' }));
-    f.push(put(-4.7, [-9.6, 1.2, 4.4, 2.8], p => { for (const x of [-8.5, -7.45, -6.4]) chair(p, x, 1.32, 1.06); }, { from: 'left' }));
-    // the portico
-    f.push(put(-5.0, [-3.2, 0, 9, 10.4], p => {
-      boards(p, -2.6, 1.3, 6.9, 5.6, { n: 9, vertical: true, dir: 90, tone: 0.34, r: seeded(5) }); icon(p, 2.3, 4.0, 1.3, 1.75);
-      p.piece(poly([[-3.1, 6.9], [-2.3, 9.0], [4.2, 9.0], [5.3, 6.9]]), { tone: 0.5, dir: 78, puff: 0.2, edge: 0.06 }); p.piece(rect(-3.1, 6.65, 8.5, 0.36), { tone: 0.95, dir: 0, puff: 0.12, edge: 0.05 }); for (let i = 0; i < 16; i++) p.piece(poly([[-3.0 + i * 0.52, 6.66], [-2.5 + i * 0.52, 6.66], [-2.75 + i * 0.52, 6.2]]), { tone: 0.95, dir: 90, edge: 0.035 });
-      p.piece(rect(-2.6, 0, 7.0, 1.36), { tone: 0.6, dir: 0, puff: 0.12, edge: 0.06 });
-    }, { from: 'up' }));
-    f.push(put(-4.7, [0, 1.2, 5, 5.7], p => { for (const x of [0.4, 4.05]) { p.piece(rect(x, 1.3, 0.34, 5.4), { tone: 0.9, dir: 90, puff: 0.14, edge: 0.05 }); for (const y of [2.6, 4.6, 5.9]) p.piece(oval(x + 0.17, y, 0.29, 0.18), { tone: 1, dir: 0, puff: 0.1, edge: 0.04 }); } }, { from: 'up' }));
-    f.push(put(-4.35, [-2.6, 1.2, 4, 3.8], p => invalid(p, -0.3, 1.3, 'back'), { from: 'up' }), put(-3.75, [-2.4, 1.2, 5.4, 2.4], p => invalid(p, -0.3, 1.3, 'front'), { from: 'up' }));
-    // the roof of the house, the end of the wall between the two, the floor they share, the steps
-    f.push(put(-3.7, [-14, 1.2, 12.4, 9.6], p => { p.piece(poly([[-14, 7.45], [-14, 10.6], [-3.6, 10.6], [-1.9, 7.45]]), { tone: 0.42, dir: 80, puff: 0.2, edge: 0.06 }); for (let j = 0; j < 4; j++) p.line(open([[-14, 8.1 + j * 0.62], [-2.3 - j * 0.34, 8.1 + j * 0.62]]), 0.05); p.piece(rect(-14, 7.1, 12.1, 0.42), { tone: 0.9, dir: 0, puff: 0.12, edge: 0.05 }); p.piece(rect(-2.62, 1.3, 0.38, 5.9), { tone: 0.85, dir: 90, puff: 0.14, edge: 0.05 }); }, { from: 'left' }));
-    f.push(put(-2.7, [-14, 0, 17.2, 1.4], p => { p.piece(rect(-14, 0, 17.1, 1.36), { tone: 0.66, dir: 0, puff: 0.12, edge: 0.06 }); for (let i = 0; i < 13; i++) p.line(open([[-13.2 + i * 1.3, 0], [-13.2 + i * 1.3, 1.3]]), 0.05); }, { from: 'down' }));
-    f.push(put(-2.6, [2.6, 0, 2.8, 1.3], p => { for (let i = 0; i < 3; i++) p.piece(rect(2.8, 0, 2.3 - i * 0.7, 0.42 * (i + 1)), { tone: 0.9, dir: 0, puff: 0.07, edge: 0.05 }); }, { from: 'down' }));
-    return { flats: f, floor: FL.road(12) };
-  }
   /* The elder's cell from its other side, facing "one huge ancient ikon of the Virgin" with the lamp before it (II.2) */
   function ikonwall({ night = false } = {}) {
     const f = [];
@@ -378,6 +345,6 @@
     return { flats: f, floor: FL.road(67) };
   }
 
-  Object.assign(KT.SETS, { portico, ikonwall, refectory, summerhouse, dining, katroom, crossroads, hermits, ditch, stone, liseroom, gardenseat, tavern, dungeon, gate });
+  Object.assign(KT.SETS, { ikonwall, refectory, summerhouse, dining, katroom, crossroads, hermits, ditch, stone, liseroom, gardenseat, tavern, dungeon, gate });
   Object.assign(KT.KIT, { card, bush, bushAt, lattice, dome, armchair, armrest, invalid, samovar, bottle, cup, plate, imp, kite });
 })();

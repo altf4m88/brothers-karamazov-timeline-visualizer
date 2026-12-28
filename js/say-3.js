@@ -8,8 +8,9 @@ Object.assign((window.KT.SAY ||= {}), {
     [9.3, 'The town takes him for a cold man, all brain. But he loves life, he says, although he can see no sense in it: the blue sky, “the sticky little leaves”.'],
     [13, 'He longs to see Europe. He knows that it is only a graveyard: the great men who believed so passionately in their work are dead.'],
     [17.6, 'He will kneel at their graves and weep. It is not a matter of reason, he says. One loves “with one’s inside, with one’s stomach”.'],
-    [29, 'But he gives himself only until he is thirty. Until then his youth will carry him through any despair. After that he will put the cup down.'],
-    [35.4, 'Then half your work is done, says Alyosha: you love life. Now do the other half, and “raise up your dead, who perhaps have not died after all”.'],
+    [24.2, '“Love life more than the meaning of it?” asks Ivan. Certainly, says Alyosha: “it’s only then one will understand the meaning of it.”'],
+    [29, 'But Ivan gives himself only until he is thirty. Until then his youth will carry him through any despair. After that he will put the cup down.'],
+    [35.4, 'Half your work is done, says Alyosha: you love life. Now do the other half, and “raise up your dead, who perhaps have not died after all”.'],
     [38.2, 'Ivan likes him for that. Now, he says, let us talk as all Russian boys talk when they meet: is there a God?'],
   ],
   d2p: [

@@ -291,7 +291,7 @@
       const d = def.parts[k], key = name + ':' + k;
       let plate = plateCache.get(key);
       if (!plate) { plate = new Plate(...d.box, ppu); d.draw(plate); plateCache.set(key, plate); }
-      const mat = KT.plateMaterial(THREE, lights, plate, { unit: 0.01, freq: d.face ? freq * 1.12 : freq, bump: d.face ? 5.5 : 4.5, curve: d.face ? 3.2 : 2.4, rim: 0.9, spot: typeof d.spot === 'string' ? d.spot : def.spot, spotK: d.spot ? spotK : 0, seed: k.length * 3.7 });
+      const mat = KT.plateMaterial(THREE, lights, plate, { unit: 0.01, freq: d.face ? freq * 1.12 : freq, bump: d.face ? 5.5 : 4.5, curve: d.face ? 3.2 : 2.4, rim: 0.9, spot: typeof d.spot === 'string' ? d.spot : def.spot, spotK: d.spot ? spotK : 0, self: d.glow, seed: k.length * 3.7 }); // glow: it shines by itself
       const geo = new THREE.PlaneGeometry(d.box[2] / 100, d.box[3] / 100);
       geo.translate((d.box[0] + d.box[2] / 2) / 100, (d.box[1] + d.box[3] / 2) / 100, 0);
       const m = new THREE.Mesh(geo, mat);

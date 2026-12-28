@@ -140,7 +140,7 @@
         The gorgeous autumn flowers, in the beds round the house, were slumbering till morning." (VII.4)
      ===================================================================== */
   const STARS = (() => { const r = seeded(1880), a = []; for (let i = 0; i < 190; i++) { const m = r(); a.push({ x: -19 + r() * 38, y: 5.2 + Math.pow(r(), 0.8) * 17, s: m > 0.93 ? 0.5 + r() * 0.35 : m > 0.7 ? 0.24 + r() * 0.12 : 0.1 + r() * 0.08, p: r() * 6.28 }); } return a; })();
-  function cana({ day = false } = {}) { // day: the afternoon before, with the setting sun; in both scenes the elder's cell hangs in front (VII.1, VII.4)
+  function cana({ day = false, dream = false } = {}) { // the garden of the hermitage, with the elder's cell in front; day: the afternoon before, with the setting sun (VII.1); dream: only what the cell window shows, and the wedding (VII.4)
     const f = [], r = seeded(29), K = KT.KIT;
     if (day) {
       f.push(K.skyFlat('dusk', { seed: 31 }));
@@ -171,6 +171,7 @@
       for (let i = 0; i < 12; i++) p.piece(blob([[-12.1 + i * 1.12, 0.1, 1], [-12.1 + i * 1.12, 1.25], [-11.8 + i * 1.12, 1.65], [-11.5 + i * 1.12, 1.25], [-11.5 + i * 1.12, 0.1, 1]]), { tone: 0.16, dir: 90, edge: 0.05 });
       f.push({ p, z: -10, from: 'down', self: 0.34, scale: 0.8, shift: -1.1 }); f.push({ p: dome, z: -9.95, from: 'down', self: 0.34, spot: '#e8b64a', spotK: 0.95, scale: 0.8, shift: -1.1 });
     }
+    if (dream) return { flats: [...f, ...feastFlats(), ...K.cellFront({ night: true })], floor: floorGrass(12) };
     { // "the tombs, which were particularly numerous round the church" (VII.1)
       const p = new Plate(-13, 0, 15, 3, 90), q = seeded(17);
       for (let i = 0; i < 12; i++) { const x = -12 + i * 1.1 + q() * 0.5, h = 1.3 + q() * 0.9, w = 0.13; p.piece(blob([[x - 0.6, 0.9, 1], [x - 0.3, 1.16], [x + 0.3, 1.16], [x + 0.6, 0.9, 1]]), { tone: 0.5, dir: 0, puff: 0.1, edge: 0.05 }); for (const [u, v, l, t] of [[-w / 2, 0.9, w, h], [-0.32, 0.9 + h * 0.62, 0.64, w], [-0.17, 0.9 + h * 0.84, 0.34, w * 0.8]]) p.piece(rect(x + u, v, l, t), { tone: 0.7, dir: 90, edge: 0.04 }); }
@@ -210,7 +211,7 @@
       for (const [x, y, w, h] of [[-8.05, 0.6, 0.32, 3.5], [-8.6, 2.9, 1.42, 0.3], [-8.3, 3.5, 0.82, 0.24]]) p.piece(rect(x, y, w, h), { tone: 0.8, dir: 90, puff: 0.08, edge: 0.05 }); p.piece(poly([[-8.5, 1.7], [-7.3, 1.3], [-7.3, 1.55], [-8.5, 1.95]]), { tone: 0.8, dir: 160, edge: 0.05 });
       p.piece(blob([[-8.7, 0, 1], [-8.6, 0.96], [-6, 1.04], [-3.3, 0.94], [-3.1, 0, 1]]), { tone: 0.75, dir: 0, puff: 0.2, edge: 0.06 }); p.line(open([[-8.3, 0.7], [-3.5, 0.68]]), 0.05); for (let i = 0; i < 16; i++) p.line(open([[-8.8 + i * 0.38, 0], [-8.9 + i * 0.39, 0.3 + (i % 3) * 0.14]]), 0.05, 0.8, 90);
       f.push({ p, z: -4.4, from: 'left', id: 'grave' });
-    } else f.push(...feastFlats());
+    } else f.push(...K.vigil());
     return { flats: [...f, ...K.cellFront({ night: !day })], floor: floorGrass(12) };
   }
   /* Alyosha's dream: "Why is the room growing wider? ... It's the marriage, the wedding ... And who is getting up there from the great table?" (VII.4) */
