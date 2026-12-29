@@ -9,8 +9,9 @@ The timeline of Dostoevsky's *The Brothers Karamazov* as a paper theatre in the 
 - **People**: the family tree and everyone you have met so far, with a line on each and all the names they go by.
 - **Scenes**: every scene as a small picture, with search.
 - **Threads**: who is in each scene, where the book tells it, and where the two sums of 3,000 roubles go.
-- **Debate**: ten questions. For each, what Ivan says, what Zosima says, and what Alyosha does, with the scenes in which they do it. A scene that belongs to one of the questions has a button that leads there.
+- **Debate**: ten questions. For each, what Ivan says, what Zosima says, and what Alyosha does, with the scenes in which they do it. The scenes that belong to a question also name it under “More about this scene”.
 - **Show up to Book …**: scenes from later chapters stay behind the curtain.
+- **The warning**: before the seven darkest of the stories that Ivan tells his brother (Book V, chapter 4) the curtain closes, and you can skip them. Next, Previous and the tour then pass them over too, until you choose to see them.
 - **Tour** and **Sound**: play the whole novel through, with wind, fire and the rustle of paper. The sounds are generated in the browser.
 
 ## Running it

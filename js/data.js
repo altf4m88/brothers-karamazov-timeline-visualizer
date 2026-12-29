@@ -717,5 +717,10 @@ const SIDES = [
     zo: ['z7 x1 x2 x3 z3', 'He says the very opposite: “make yourself responsible for all men’s sins”. As soon as you mean it, “you will see at once that it is really so”.'],
     al: ['d3m', 'Under the stars he throws himself down and kisses the earth. He wants to be forgiven, “not for himself, but for all men, for all and for everything.”'] },
 ];
-Object.assign(KT, { CHARS, ERAS, TITLES, EVENTS, MONEY, SIDES });
+/* Before the darkest stories the curtain closes, and the reader may pass over them: from the scene "before" as far as the scene "to". */
+const WARNING = { id: 'warning', warn: true, era: 'd2', when: 'Afternoon', ref: 'V.4', title: 'A warning', before: 'd2qb', to: 'd2t',
+  say: ['The following scenes might be disturbing for some people.', 'You can skip them.'],
+  line: 'Ivan now tells his brother one story of cruelty after another. Most are about children, and one is about a horse.' };
+
+Object.assign(KT, { CHARS, ERAS, TITLES, EVENTS, MONEY, SIDES, WARNING });
 })();

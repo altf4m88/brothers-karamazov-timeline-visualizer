@@ -125,7 +125,7 @@ Object.assign((window.KT.SAY ||= {}), {
   ],
   d2t: [
     [0, 'Believers have an answer to all this, and Ivan takes it seriously. In the end, they say, there will be a harmony in which everything is healed.'],
-    [8.6, 'Lion and deer will lie side by side. The boy and his mother will embrace the general, and all three will cry: “Thou art just, O Lord!”'],
+    [8.6, 'Lion and deer will lie side by side. A mother will embrace the general, “the fiend who threw her child to the dogs”, and all three will cry: “Thou art just, O Lord!”'],
     [14.95, 'Everyone will see why it had to be. Perhaps I would cry it too, says Ivan. But I do not want to. While there is still time, I refuse.'],
     [20.6, 'For look what it is built on. “It’s not worth the tears of that one tortured child”, who prayed in the dark.'],
     [23.8, 'The mother may forgive the general for her own pain. For the pain of her child she has no right to forgive him, even if the child does.'],
