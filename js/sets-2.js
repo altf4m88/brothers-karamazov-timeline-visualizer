@@ -187,7 +187,6 @@
       }
       if (state !== 'coffee' && night) f.push(flames(side ? [[X - 1.0, 3.29, 1.1]] : [[X - 1.0, 3.29, 1.1], [X + 2.1, 3.29, 1.1]], -3.25));
     }
-    if (doors) f.push(KT.BLOOD.pool('kpool', 0.75, -2.72, [1.7, 0.86], 51, { shine: 0.26, drops: 6 }), KT.BLOOD.drops('kdrops', [[1.7, -2.6, 0.13], [2.05, -3.0, 0.1], [0.1, -2.3, 0.12]], 52)); // where he has been kicked in the face
     if (tale) flayed(f);
     f.push(beamTop(9.0, 0.7));
     return { flats: f, floor: FL.wood(47, 0.6) };

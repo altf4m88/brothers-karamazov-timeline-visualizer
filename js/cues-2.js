@@ -130,7 +130,6 @@
         leafL: [[0, { w: 0.35 }], [1.45, { w: 0.35 }], [1.9, { w: 1 }], [5.2, { w: 1 }], [5.32, { w: 0.14 }]],
         leafR: [[0, { w: 0.35 }], [1.55, { w: 0.35 }], [2.0, { w: 1 }], [5.2, { w: 1 }], [5.32, { w: 0.2, r: -0.05, y: -0.1 }]],
         vase: [[6.05, {}], [6.4, { x: -0.9, y: -2.6, r: 1.7 }], [6.41, { y: -30 }]], shards: [[6.4, { y: -30 }], [6.41, {}]],
-        kdrops: [[0, { y: -9 }], [11.76, { y: -9 }], [11.77, {}]], kpool: [[0, { s: 0 }], [11.7, { s: 0 }], [12.7, { s: 0.6 }], [14.4, { s: 1 }]],
       },
       book: ['Grigory “stood before the closed doors, stretching wide his arms, prepared to defend the entrance, so to speak, with the last drop of his blood”. (III.9)', 'Dmitri “hit Grigory with all his might. The old man fell like a log, and Dmitri, leaping over him, broke in the door”. Smerdyakov stayed “pale and trembling”. (III.9)', 'Then he “clutched the old man by the two tufts of hair that remained on his temples, tugged at them, and flung him with a crash on the floor. He kicked him two or three times with his heel in the face”. (III.9)', 'Ivan “threw his arms round him”; Alyosha helped, “holding Dmitri in front”. (III.9)'],
       cast: [

@@ -163,7 +163,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [36.0, 'Remember this handkerchief. It is Grigory’s blood that is on it, and on Dmitri’s hands.'],
   ],
   d3j: [
-    [0, 'That night Fyodor lies dead on the floor of his room. The new dressing-gown that he had put on for Grushenka is soaked with blood.', 1.4],
+    [0, 'That night Fyodor lies dead on the floor of his room. The new dressing-gown and the white shirt that he had put on for Grushenka are soaked with blood.', 1.4],
     [3, 'Marfa sees him first, through the lit window. She runs for the neighbours.'],
     [7.7, 'None of them dares to go in, because the door to the garden is wide open. When Dmitri passed it, it was shut.'],
     [13.1, 'The officials come. They think of Dmitri at once: he threatened his father in front of witnesses, and he desperately needed three thousand roubles.'],

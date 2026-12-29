@@ -36,10 +36,36 @@
   });
   const foam = () => ({ box: [18, -4, 30, 30], on: 'head', at: [0, 0], z: 1.1, draw: p => { for (const [x, y, r] of [[34, 12, 3.6], [38, 8, 3], [31, 7, 2.8], [35, 3, 2.4]]) p.piece(oval(x, y, r), { tone: 1, dir: 20, edge: 1 }); } });
 
+  /* what the gown and the shirt have drunk: on the dead man, and on his shadow when Smerdyakov tells of it */
+  KT.soakedCloth = () => { const { seeded, BLOOD: { spread, WORN } } = KT, on = { on: 'torso', at: [0, 0], box: [-64, -30, 140, 184] }; return {
+    soakShirt: { ...on, z: 1.5, ...WORN, draw(p) { const q = seeded(3);
+      p.piece(blob([[-9, 132], [3, 134], [11, 130], [23, 116], [31, 99], [29, 88], [37, 80], [34, 70], [40, 62, 1], [31, 58], [29, 46, 1], [22, 56], [17, 48, 1], [10, 60], [-3, 86], [-9, 112]]), { tone: 0.96, dir: 8, puff: 5 });
+      for (const l of [[[0, 122], [11, 116], [21, 112]], [[-4, 104], [10, 97], [26, 96]], [[0, 86], [14, 78], [31, 79]], [[11, 64], [22, 63], [32, 66]]]) p.line(open(l), 2.1);
+      p.line(open([[18, 119], [28, 96], [35, 78]]), 1.6);
+      for (const [x, y, k] of [[45, 66, 2.6], [41, 50, 3], [36, 41, 2.2], [49, 44, 1.8], [33, 48, 1.8], [40, 88, 2], [47, 32, 1.6]]) p.piece(blob(spread(q, [x, y], [k * 2, k * 2.3], { rough: 1, n: 10 })), { tone: 1, dir: 8 }); } },
+    soakCollar: { ...on, z: 1.55, ...WORN, draw(p) { p.piece(blob([[-13, 133, 1], [-10, 112], [-4, 86], [8, 61], [18, 46, 1], [11, 44], [4, 52, 1], [-2, 57], [-14, 84], [-19, 113], [-21, 126, 1]]), { tone: 0.62, dir: 60, puff: 4 }); } },
+    soakGown: { ...on, z: 1.5, ...WORN, draw(p) { const q = seeded(9);
+      p.piece(blob([[-24, 116], [-36, 103], [-40, 78], [-38, 48], [-36, 26, 1], [-31, 38], [-26, 20, 1], [-21, 36], [-15, 28, 1], [-11, 44], [-3, 40, 1], [-3, 55], [-15, 84], [-20, 110]]), { tone: 0.9, dir: 100, puff: 7 });
+      for (const l of [[[-26, 82], [-34, 44], [-31, 16]], [[-19, 74], [-21, 42], [-19, 14]], [[-7, 52], [-8, 34], [-8, 14]]]) p.line(open(l), 3.6); p.line(open([[-32, 98], [-26, 88], [-18, 92]]), 2);
+      for (const [x, y, k] of [[-28, 10, 2.4], [-12, 18, 2.6], [2, 32, 2.4], [-20, 4, 1.8]]) p.piece(blob(spread(q, [x, y], [k * 2, k * 2.6], { rough: 1, n: 10 })), { tone: 1, dir: 90 }); } },
+    soakSleeve: { on: 'armF', at: [0, 0], z: 3.2, box: [-34, -104, 68, 130], ...WORN, draw(p) { const q = seeded(11);
+      p.piece(blob([[-16, 11], [0, 18], [18, 9], [20, -14], [19, -34], [17, -52, 1], [12, -38], [7, -46], [4, -64, 1], [-1, -42], [-7, -40], [-12, -58, 1], [-16, -36], [-20, -20]]), { tone: 0.92, dir: 12, puff: 8 });
+      for (const l of [[[-19, -8], [-2, -16], [18, -8]], [[-17, -28], [-2, -34], [16, -26]]]) p.line(open(l), 2.2);
+      for (const [x, y, k] of [[10, -66, 2.4], [-6, -72, 2], [14, -78, 1.6]]) p.piece(blob(spread(q, [x, y], [k * 2, k * 2.4], { rough: 1, n: 10 })), { tone: 1, dir: 12 }); } } }; };
+
   Object.assign(CAST, {
     /* ---------- Book IX ---------- */
-    /* "His light-colored dressing-gown and white shirt were soaked with blood." (IX.2) */
-    fyodorDead: () => { const { soaked, struck } = KT.BLOOD; const r = CAST.fyodorGown(); delete r.parts.bruise; return give(r, { stain: soaked('torso', 1.5, [[[-2, 98], [70, 62], 1.2], [[6, 60], [48, 56], 1.4]], { runs: [[-24, 74, 40, 7], [16, 44, 26, 6], [30, 80, 34, 5]], folds: [[[-22, 122], [-10, 96], [-16, 70]], [[2, 124], [6, 92], [0, 56]], [[22, 116], [20, 90], [26, 66]]] }), sleeve: soaked('armF', 3.2, [[[0, -20], [30, 46], 1.3]], { seed: 9, box: [-40, -104, 80, 130] }), redFace: struck(7) }); },
+    /* "lying on his back, motionless, on the floor. His light-colored dressing-gown and white shirt were soaked with blood." (IX.2) The striped gown has fallen open; under it "a clean, dandified shirt of fine linen with gold studs" (VIII.4) */
+    fyodorDead: () => { const r = CAST.fyodorGown(), on = { on: 'torso', at: [0, 0], box: [-64, -30, 140, 184] }; delete r.parts.bruise;
+      const edge = [[-10, 112], [-4, 86], [9, 60], [25, 37], [42, 18]], hem = [[-20, 114], [-14, 84], [0, 54], [17, 31], [34, 14]]; // where the gown ends and the shirt begins, and the width of its collar
+      return give(r, {
+        shirt: { ...on, z: 1.3, spot: 0, draw(p) {
+          p.piece(blob([[-9, 134, 1], [4, 136], [11, 132], [24, 117], [34, 96], [43, 74], [50, 54], [56, 32], [55, 15, 1], ...[...edge].reverse()]), { tone: 1, dir: 6, puff: 3, edge: 2 });
+          p.piece(blob([[-4, 137], [11, 135], [22, 124], [17, 117], [7, 125], [-6, 127]]), { tone: 1, dir: 40, puff: 3, edge: 1.8 }); // its collar
+          p.line(open([[19, 118], [30, 95], [39, 72], [46, 48], [48, 20]]), 1.5); for (const l of [[[2, 74], [16, 66], [31, 65]], [[14, 54], [28, 47], [42, 47]], [[28, 36], [38, 32], [47, 34]]]) p.line(open(l), 1.4);
+          p.piece(blob([[-12, 136, 1], ...edge, ...[...hem].reverse(), [-22, 128, 1]]), { tone: 0.8, dir: 60, puff: 3, edge: 2.4 }); } },
+        studs: { ...on, z: 1.7, spot: '#ffc766', spotK: 1, glow: 0.4, draw: p => { for (const [x, y] of [[25, 107], [35, 84], [43, 60]]) p.piece(oval(x, y, 3), { tone: 1, edge: 1.4 }); } },
+      }, KT.soakedCloth(), { redFace: KT.BLOOD.struck(7) }); },
     /* "There’s a man called Foma ... an old soldier" (III.3); "Foma had come back from his wanderings and was staying the night with them" (IX.2) */
     foma: () => peasant(head({ hair: 'short', hairTone: 0.5, beard: 'droop', beardTone: 0.4, nose: 13, chin: 3, browW: 5, hat: 'cap', hatTone: 0.25 }), { tone: 0.62, leg: 1.04, len: 108 }),
     /* "Varvinsky, our district doctor, a young man, who had only just come to us from Petersburg" (IX.2) */
