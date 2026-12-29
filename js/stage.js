@@ -235,6 +235,14 @@
       const b = at(keys[i]), k = i ? ease((time - keys[i][0]) / 0.3) : 1, p = k < 1 ? at(keys[i - 1]) : b;
       return b && p && b.map((q, n) => lerp(p[n], q, k));
     }
+    /* pin: [[second, who, part, x, y, angle, over], ...]: something that sits on somebody's body, in the measure of that part of it, and leans and turns with it; from one key to the next on the same part it creeps. over: 1 on top of his near arm too, -1 behind him, so that it can come round the edge of the paper */
+    function pinned(a, time) {
+      const keys = a.cue.pin, g = a.puppet.group; let i = 0; while (i < keys.length - 1 && time >= keys[i + 1][0]) i++;
+      const p = keys[i], q = keys[i + 1], h = actors.find(o => o.cue.who === p[1]); if (!h || !h.on) { a.on = g.visible = false; return; }
+      const k = q && q[1] === p[1] && q[2] === p[2] ? ease(Math.max(0, (time - p[0]) / (q[0] - p[0]))) : 0, [x, y, r] = [3, 4, 5].map(j => lerp(p[j] || 0, (q || p)[j] || 0, k)), n = h.puppet.nodes[p[2]], b = r * Math.PI / 180;
+      h.puppet.group.updateMatrixWorld(true); n.localToWorld(v.set(x, y, 0)); const X = v.x, Y = v.y; n.localToWorld(v.set(x - Math.sin(b), y + Math.cos(b), 0));
+      g.position.set(X, Y, h.puppet.group.position.z + (p[6] < 0 ? -0.07 : p[6] || /^(arm|fore|hand)F/.test(p[2]) ? 0.058 : 0.03) * h.cue.size); g.rotation.z = Math.atan2(X - v.x, v.y - Y);
+    }
     /* A cue's touch: [[from, to, who, 'F' | 'B' | 'lips', whom, spot, forward, up, blend, level], ...]. Between these seconds that hand (F the near one, B the far one), or the mouth, lies exactly on the spot (KT.SPOTS),
        whatever the two of them do meanwhile; whom: null and spot: [x, y] for a place on the stage. Forward is where the one who touches is looking. He comes just in front of the other, so that the hand can be seen.
        level: how the hand is held, whatever the arm does (0 hanging, 90 straight ahead), for the sake of the thing in it. */
@@ -280,20 +288,21 @@
         if (c.when) for (const part in c.when) { const n = a.puppet.nodes[part], w = c.when[part]; let v = false; for (let j = 0; j < w.length; j += 2) v ||= time >= w[j] && time < (w[j + 1] ?? 1e9); if (n) n.visible = v; } // [from, to, from, to ...]
         const z = c.z + a.puppet.now.z; // a pose may step into the depth of the stage: through a doorway, into a coach
         const [rx, ry] = rideOn(c.ride);
-        g.position.set(c.x + rx, (c.y || 0) + ry + bob + drop * 10.5, z); g.scale.set(s * (c.face || 1), s, s);
+        g.position.set(c.x + rx, (c.y || 0) + ry + bob + drop * 10.5, z); g.scale.set(s * (c.face || 1), s, s); g.rotation.z = 0;
         a.on = !c.on || (time >= c.on[0] && time < c.on[1]); g.visible = a.puppet.shadow.visible = a.on && lower > 0.001;
         const flatOut = Math.min(1, Math.max(0, -a.puppet.now.y / 160));
         a.puppet.shadow.position.set(c.x + rx + a.puppet.now.x / 100 * s * (c.face || 1), (c.y || 0) + 0.035, z + 0.1); a.puppet.shadow.scale.set(s * (1 + flatOut * 1.1), s, 1);
-        a.puppet.shadow.visible &&= (c.y || 0) > -0.5 && (c.y || 0) < 0.8 && drop < 0.05 && a.puppet.now.y < 60 && a.puppet.now.y > -330 && !c.carry; // nor does anybody who waits under the floor
+        a.puppet.shadow.visible &&= (c.y || 0) > -0.5 && (c.y || 0) < 0.8 && drop < 0.05 && a.puppet.now.y < 60 && a.puppet.now.y > (KT.CUES[state.id].pit ? -120 : -330) && !c.carry && !c.pin; // nor does anybody who waits under the floor
       });
       touches(time); keepApart();
       for (const a of actors) if (a.cue.carry) { const q = carried(a, time); if (q) a.puppet.group.position.set(...q); }
+      for (const a of actors) if (a.cue.pin && a.on) pinned(a, time);
     }
     /* a hand that has no touch to make does not go into anybody else; it stops just before him (apart: false in a cue: here it may) */
     function keepApart() {
       if (KT.CUES[state.id].apart === false) return;
       const at = (a, node, x, y) => { a.puppet.nodes[node].localToWorld(v.set(x, y, 0)); return [v.x, v.y]; }, soft = t => ease(Math.max(0, Math.min(1, t)));
-      const all = actors.filter(a => a.on && !a.cue.carry && a.puppet.nodes.torso && a.puppet.nodes.head && a.puppet.def.rig !== 'beast');
+      const all = actors.filter(a => a.on && !a.cue.carry && !a.cue.pin && a.puppet.nodes.torso && a.puppet.nodes.head && a.puppet.def.rig !== 'beast');
       for (const a of all) a.puppet.group.updateMatrixWorld(true);
       const bodies = all.map(b => ({ b, hip: at(b, 'torso', 0, 0), neck: at(b, 'torso', 0, 1.1), head: at(b, 'head', 0.03, 0.45), s: b.cue.size, dir: facing(b), z: b.puppet.group.position.z }));
       for (const me of bodies) for (const part of ['F', 'B']) {
@@ -366,9 +375,9 @@
       const k = ease((time - p[i - 1][0]) / (p[i][0] - p[i - 1][0])); return p[i].slice(1).map((q, j) => lerp(p[i - 1][j + 1], q, k));
     }
     function frameCamera(cue, time) {
-      const [ax, ay, az] = sight(cue.cam, time);
+      const [ax, ay, wide] = sight(cue.cam, time), az = view.phone && cue.phoneZoom ? track(cue.phoneZoom.map(q => [q[0], { x: q[1] }]), time).x : wide; // phoneZoom: [[second, zoom], ...] where the desktop goes closer than a phone can
       const z = az * look.zoom, d = view.h / 2 / Math.tan(Math.PI / 12) / z;
-      const cx = view.phone ? (cue.phonePan ? track(cue.phonePan.map(q => [q[0], { x: q[1] }]), time).x : cue.phoneX || 0) : ax, up = view.phone && cue.phoneUp ? track(cue.phoneUp.map(q => [q[0], { y: q[1] }]), time).y : 0, base = (view.phone && view.h > 9.8 ? -1.0 + view.h / 2 / z : ay + (view.h - 9.7) / 2 / z) + up; // extra height goes above, the floor stays where it is; phoneUp: [[second, y], ...] looks up on a phone
+      const cx = view.phone ? (cue.phonePan ? track(cue.phonePan.map(q => [q[0], { x: q[1] }]), time).x : cue.phoneX || 0) : ax, up = view.phone && cue.phoneUp ? track(cue.phoneUp.map(q => [q[0], { y: q[1] }]), time).y : 0, base = view.phone && view.h > 9.8 ? -1.0 + view.h / 2 / z + up : ay + (view.h - 9.7) / 2 / z; // extra height goes above, the floor stays where it is; phoneUp: [[second, y], ...] looks up on a phone
       look.yaw += (look.tx + look.hx - look.yaw) * 0.08; look.pitch += (look.ty + look.hy - look.pitch) * 0.08; look.zoom += (look.tz - look.zoom) * 0.1;
       const T = [cx, base, -3.2], r = d + 3.2;
       camera.position.set(T[0] + Math.sin(look.yaw) * r, T[1] + Math.sin(look.pitch) * r, T[2] + Math.cos(look.yaw) * Math.cos(look.pitch) * r);

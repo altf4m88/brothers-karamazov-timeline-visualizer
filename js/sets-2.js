@@ -82,7 +82,7 @@
     return { flats: f, floor: FL.road(14) };
   }
   /* "a tumble-down green summer-house ... Its walls were of lattice-work ... a green wooden table fixed in the ground" (III.3) */
-  function summerhouse() {
+  function summerhouse({ at = 2.1, table = at, lane = true } = {}) { // at, table: where they stand; further to the left, only its end is seen and the stage is free. lane: with the hurdle to the lane
     const f = [skyFlat('dusk', { seed: 71 })];
     f.push(put(-9.6, [-14, 0, 28, 10], p => { const r = seeded(13); house(p, 5.0, 6.6, 4.6, { cols: 3, rows: 1, roof: 2.6, tone: 0.45, r }); tree(p, -9.4, 9.0, { lean: 0.5, leaves: 3, r }); tree(p, -3.2, 8.0, { lean: -0.3, leaves: 3, r }); tree(p, 2.4, 8.6, { lean: 0.3, leaves: 3, r }); }, { self: 0.15, from: 'left' }));
     f.push(put(-7.8, [-14, 0, 28, 4], p => { fence(p, -14, 14, 2.9, { tone: 0.4, r: seeded(2) }); const r = seeded(40); for (const x of [-10, -6.8, 7.4, 10.4]) bush(p, x, 3.6, 2.6, r, { tone: 0.5, berries: 14 }); }, { from: 'right', self: 0.08 }));
@@ -91,15 +91,15 @@
       for (const x of [-5.45, -1.85, 1.6, 5.1]) p.piece(poly([[x, 0], [x + 0.34, 0], [x + 0.38, 6.1], [x + 0.04, 6.1]]), { tone: 0.6, dir: 90, puff: 0.12, edge: 0.05 });
       p.piece(poly([[-6.6, 5.75], [-4.4, 8.5], [0.2, 9.7], [4.3, 8.3], [6.5, 5.55], [6.4, 5.25], [-6.5, 5.45]]), { tone: 0.42, dir: 80, puff: 0.35, edge: 0.07 });
       const r = seeded(4); for (let j = 0; j < 4; j++) for (let i = 0; i < 17 - j * 3; i++) { const x = -6.0 + j * 1.05 + i * 0.72, y = 6.0 + j * 0.82; if (r() > 0.12) p.piece(rect(x, y, 0.68, 0.86), { tone: 0.28 + r() * 0.34, dir: 86 + r() * 8, edge: 0.05 }); else p.hole(rect(x + 0.1, y + 0.1, 0.42, 0.5)); }
-    }, { from: 'up', shift: 2.1 }));
-    f.push(put(-4.4, [-4.8, 0, 9.6, 1.5], p => { for (const [a, b] of [[-4.4, 2.6], [1.9, 2.6]]) { p.piece(rect(a, 0.92, b, 0.24), { tone: 0.8, dir: 0, puff: 0.07, edge: 0.05 }); for (const x of [a + 0.25, a + b - 0.45]) p.piece(rect(x, 0, 0.2, 0.95), { tone: 0.6, dir: 90, edge: 0.04 }); } }, { from: 'down', shift: 2.1 }));
-    f.push(put(-3.0, [-1.4, 0, 3.4, 4], p => { p.piece(rect(0.05, 0, 0.4, 1.9), { tone: 0.55, dir: 90, puff: 0.12, edge: 0.05 }); p.piece(rect(-1.0, 1.85, 2.5, 0.24), { tone: 0.85, dir: 0, puff: 0.07, edge: 0.05 }); bottle(p, 0.75, 2.1, 1.35, 0.55); p.cut(rect(0.55, 2.16, 0.4, 0.42), { tone: 0.12, dir: 0 }); }, { from: 'down', shift: 2.1 }));
-    f.push(put(-4.0, [-7.6, 0, 3.4, 4], p => { // the hurdle between the lane and the garden, seen along its length, and the log Dmitri stands on
+    }, { from: 'up', shift: at }));
+    f.push(put(-4.4, [-4.8, 0, 9.6, 1.5], p => { for (const [a, b] of [[-4.4, 2.6], [1.9, 2.6]]) { p.piece(rect(a, 0.92, b, 0.24), { tone: 0.8, dir: 0, puff: 0.07, edge: 0.05 }); for (const x of [a + 0.25, a + b - 0.45]) p.piece(rect(x, 0, 0.2, 0.95), { tone: 0.6, dir: 90, edge: 0.04 }); } }, { from: 'down', shift: at }));
+    f.push(put(-3.0, [-1.4, 0, 3.4, 4], p => { p.piece(rect(0.05, 0, 0.4, 1.9), { tone: 0.55, dir: 90, puff: 0.12, edge: 0.05 }); p.piece(rect(-1.0, 1.85, 2.5, 0.24), { tone: 0.85, dir: 0, puff: 0.07, edge: 0.05 }); bottle(p, 0.75, 2.1, 1.35, 0.55); p.cut(rect(0.55, 2.16, 0.4, 0.42), { tone: 0.12, dir: 0 }); }, { from: 'down', shift: table }));
+    if (lane) f.push(put(-4.0, [-7.6, 0, 3.4, 4], p => { // the hurdle between the lane and the garden, seen along its length, and the log Dmitri stands on
       const q = [[-7.1, 0], [-7.0, 3.3], [-6.0, 2.75], [-6.05, 0]]; p.piece(poly(q), { tone: 0.3, dir: 0, edge: 0.05 }); for (let j = 0; j < 9; j++) for (let i = 0; i < 3; i++) { const u = i / 3, v = (j + 0.2) / 9, w = 1 / 3, h0 = 3.3 - 0.55 * u, h1 = 3.3 - 0.55 * (u + w); p.piece(blob([[-7.1 + u, v * h0], [-7.1 + u + w / 2, v * h0 + ((i + j) % 2 ? 0.16 : -0.02)], [-7.1 + u + w, v * h1], [-7.1 + u + w, v * h1 + 0.24], [-7.1 + u + w / 2, v * h0 + 0.24 + ((i + j) % 2 ? 0.16 : -0.02)], [-7.1 + u, v * h0 + 0.26]]), { tone: 0.75, dir: 0, puff: 0.06, edge: 0.04 }); }
       for (const [x, h] of [[-7.15, 3.7], [-6.05, 3.05]]) p.piece(poly([[x - 0.09, 0], [x + 0.09, 0], [x + 0.07, h], [x, h + 0.16], [x - 0.07, h]]), { tone: 0.95, dir: 90, puff: 0.06, edge: 0.05 });
       p.piece(blob([[-5.75, 0.0, 1], [-5.8, 0.62], [-4.6, 0.66], [-4.55, 0.0, 1]]), { tone: 0.7, dir: 0, puff: 0.2, edge: 0.05 }); p.piece(oval(-4.62, 0.32, 0.14, 0.32), { tone: 1, dir: 20, edge: 0.05 });
     }, { from: 'left' }));
-    f.push(put(-1.2, [-12, -0.5, 24, 3.4], p => { const r = seeded(3); for (const [x, w, h] of [[-8.6, 5, 2.6], [8.6, 5, 2.4], [-5.4, 2.4, 1.0], [5.6, 2.4, 0.9]]) bush(p, x, w, h, r, { tone: 0.36, n: 90, berries: 10 }); }, { from: 'down' }));
+    f.push(put(-1.2, [-12, -0.5, 24, 3.4], p => { const r = seeded(3); for (const [x, w, h] of lane ? [[-8.6, 5, 2.6], [8.6, 5, 2.4], [-5.4, 2.4, 1.0], [5.6, 2.4, 0.9]] : [[-9.2, 4, 2.0], [9.4, 4, 2.0]]) bush(p, x, w, h, r, { tone: 0.36, n: 90, berries: 10 }); }, { from: 'down' }));
     return { flats: f, floor: FL.grass(31) };
   }
   /* Fyodor's drawing-room: white furniture "upholstered in old, red, silky material", mirrors "in elaborate white and gilt frames",

@@ -105,7 +105,8 @@ Object.assign((window.KT.SAY ||= {}), {
     [6.0, 'Sausage, which a monk may not eat? Vodka? A visit to Grushenka? Alyosha says yes to everything.'],
     [11.8, 'She has promised Rakitin twenty-five roubles for bringing him. She thinks that Alyosha despises her, and she wants to seduce him for it.'],
     [20.5, 'She jumps laughing on his knee. Rakitin has the champagne brought, and waits for “the downfall of the righteous”.'],
-    [27.7, 'Alyosha takes one sip, and puts the glass down. His grief is so great that he is not afraid of her any more. He wonders at it himself.'],
+    [27.7, 'Alyosha takes one sip, and puts the glass down. The very thought of a woman used to frighten him. This one does not, and he wonders at it himself.'],
+    [29.5, 'His grief is “the strongest armor to protect him from every lust and temptation.” The insect that Dmitri warned him of does not wake.', 30.4],
     [31.2, 'Then she hears that his elder has died. She crosses herself, and slips off his knee, ashamed. That is when he sees who she really is.'],
     [33.9, 'He expected a wicked woman, he says, and has found “a true sister”. Now she tells him what she had planned, and throws Rakitin his money.'],
     [39.3, 'She sobs over the man who left her. If he whistled, she would go back to him “like a beaten dog”. She hates herself for that.'],
@@ -149,7 +150,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [34.8, 'Dmitri knows from Smerdyakov how she is to knock: twice slowly, then three times quickly. He gives the signal.'],
     [41.7, 'The old man leans out of the window and calls for her. So she is not there. Dmitri could turn round and go.'],
     [45.6, 'But that face is close to him now, the hooked nose, the greedy smile. This is what he was afraid of: not his anger, but his disgust.'],
-    [49.4, 'He pulls out the pestle. And here the narrator breaks off. “God was watching over me then,” Dmitri will say long afterwards.'],
+    [49.4, 'He pulls out the pestle. And here the book breaks off. “God was watching over me then,” Dmitri will say long afterwards.'],
   ],
   d3i: [
     [0, 'Grigory has woken up. His back hurts as much as ever, but his conscience will not let him lie there: nobody is guarding the house.'],
