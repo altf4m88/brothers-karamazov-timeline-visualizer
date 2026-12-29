@@ -155,7 +155,7 @@ Object.assign((window.KT.SAY ||= {}), {
   b7: [
     [0, 'Dmitri’s colonel must find 4,500 missing roubles, or be ruined. Dmitri has hinted that he will pay, if the man’s proud daughter comes to him alone.'],
     [2.4, 'She has come. Katerina once snubbed him, and he wanted revenge. Now she is in his power, and ready for the worst.'],
-    [3.7, 'He looks her up and down. His first idea “was a—Karamazov one”: “I felt a centipede biting at my heart then—a noxious insect, you understand?”'],
+    [3.7, 'He looks her up and down. His first idea “was a—Karamazov one”: a “venomous thought”, so strong that he can hardly breathe.'],
     [5.8, 'Then he turns away, goes to the window, and lays his forehead on the frozen glass. The ice burns it “like fire”.'],
     [7.8, 'He takes five thousand roubles out of a French dictionary, gives them to her, and asks for nothing.'],
     [11.4, 'He opens the door for her and makes a deep bow. He enjoyed his power for a moment, and is ashamed of it.'],

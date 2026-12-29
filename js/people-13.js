@@ -1,4 +1,4 @@
-/* The insect of Dmitri's confession, and the people around it: "I am that insect, brother, and it is said of me specially. All we Karamazovs are such insects" (III.3, III.4). */
+/* The insect of Dmitri's confession, and the people around it: "I am that insect, brother, and it is said of me specially. All we Karamazovs are such insects" (III.3, III.4). It is an image in his mouth: it is seen while he confesses (cues-13.js), and in no other scene. */
 (() => {
   const KT = (window.KT ||= {});
   const { blob, oval, CAST, PROPS, makeHead: head, womanRig, over } = KT;
@@ -42,28 +42,6 @@
     } };
   };
 
-  /* "Once I was bitten by a centipede, brother, and laid up a fortnight with fever from it." (III.4) Five pieces of a long body, hung on one another: a wave runs through them. */
-  const centipede = () => {
-    const limb = (p, pts, w) => { const o = open(pts); p.line(o, w + 4, 1); p.line(o, w, 0.02); };
-    const rings = (p, ys, w = 13) => {
-      for (const y of ys) for (const m of [-1, 1]) limb(p, [[7 * m, y], [22 * m, y + 7, 1], [37 * m, y - 8]], 3.4);
-      for (const y of ys) { const o = oval(0, y, w, 10.5); p.piece(o, { tone: 0.02, dir: 0, edge: 0 }); p.line(o, 2.8, 1); p.line(open([[-w * 0.5, y + 3.4], [w * 0.5, y + 3.4]]), 1.8, 0.85); }
-    };
-    const box = [-48, -34, 96, 68], piece = (on, at, w) => ({ box, on, at, z: -0.2, draw: p => rings(p, [-19, 0, 19], w) });
-    return { id: null, spot: '#fff', rig: 'beast', leg: 1, parts: {
-      torso: { box, on: 'root', at: [0, -212], z: 0, draw: p => rings(p, [-19, 0, 19]) },
-      thF: { ...piece('torso', [0, -29], 13), box: [-48, -62, 96, 68], draw: p => rings(p, [-47, -28, -9]) },
-      shF: { box: [-48, -98, 96, 104], on: 'thF', at: [0, -57], z: -0.4, draw(p) { for (const m of [-1, 1]) limb(p, [[4 * m, -48], [13 * m, -68], [17 * m, -88]], 3); rings(p, [-46, -28, -9], 11.5); } },
-      armF: { box: [-48, -6, 96, 68], on: 'torso', at: [0, 29], z: 0.2, draw: p => rings(p, [9, 28, 47]) },
-      head: { box: [-66, -8, 132, 116], on: 'armF', at: [0, 57], z: 0.4, draw(p) {
-        for (const m of [-1, 1]) limb(p, [[7 * m, 30], [24 * m, 54], [54 * m, 70]], 2.6); rings(p, [8], 13);
-        for (const m of [-1, 1]) limb(p, [[13 * m, 24], [22 * m, 38], [6 * m, 50]], 5);
-        const o = blob([[-15, 18], [-15, 32], [0, 42], [15, 32], [15, 18], [0, 13]]); p.piece(o, { tone: 0.02, dir: 0, edge: 0 }); p.line(o, 2.8, 1); for (const m of [-1, 1]) p.piece(oval(6.5 * m, 29, 3.2), { tone: 1, edge: 0 });
-      } },
-    } };
-  };
-  /* one wave through the five pieces: [second, 0, pose] */
-  KT.WRIGGLE = (t0, t1, step, k = 1) => { const o = []; for (let t = t0; t <= t1 + 1e-6; t += step) { const a = t / step * Math.PI / 2, f = i => Math.round(Math.sin(a - i * 0.95) * 10 * k) / 1; o.push([Math.round(t * 1000) / 1000, 0, { torso: f(2) * 0.6, armF: f(1) * 1.6, head: f(0) * 2, thF: -f(3) * 1.8, shF: -f(4) * 2.2, foreF: 0, thB: 0, armB: 0 }]); } return o; };
   /* the insect at rest, with its legs drawn in */
   KT.CURL = { armF: -70, thF: 70, thB: -46, armB: 46, skU: -10, shF: 10, foreF: -110, foreB: 110 };
 
@@ -80,7 +58,7 @@
   const shy = o => head({ female: 1, hair: 'bun', hairTone: 0.78, nose: 6, eye: 1.7, lid: 0.8, browW: 2.2, browTone: 0.4, browY: 65, smile: -0.5, ...o });
 
   Object.assign(CAST, {
-    centipede, insect: () => insect(), insectShade: () => insect({ k: 4.6, shade: true }),
+    insect: () => insect(), insectShade: () => insect({ k: 4.6, shade: true }),
     insectFy: () => insect({ fat: 1.36 }), insectDm: () => insect(), insectIv: () => insect(), insectAl: () => insect(),
     dmitriBlack: () => silhouette(CAST.dmitri()),
     /* the father and Ivan as Dmitri speaks of them: they are not here, so they have no string */
