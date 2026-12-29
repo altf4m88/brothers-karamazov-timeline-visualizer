@@ -74,11 +74,13 @@
     if (BITTEN.includes(who)) {
       const near = [], far = [0]; let last = 1;
       play.forEach(([T, p], i) => { if (p.turn === last) return; const at = i ? +((play[i - 1][0] + T) / 2).toFixed(2) : 0; (last > 0 ? near : far).push(at); (last > 0 ? far : near).push(at); last = p.turn; });
-      o = { ...o, when: { held: [99], wrapF: near.length ? near : [99], wrapB: far, ...o.when } };
+      const when = { held: [99], biteB: [99], wrapF: near.length ? near : [99], wrapB: far, ...o.when }, red = o.when && 'soak' in o.when; delete when.soak;
+      o = { ...o, when: { ...when, soakF: red ? later(when.wrapF, o.when.soak) : [99], soakB: red ? later(when.wrapB, o.when.soak) : [99] } }; // soak: the second from which the blood comes through
     }
     return { who, x: 0, z, ...o, size, play };
   }
-  const BITTEN = ['alyoshaWrap', 'alyoshaLetter', 'alyoshaSip'];
+  const BITTEN = ['alyoshaWrap', 'alyoshaLetter', 'alyoshaSip', 'alyoshaTaper', 'alyoshaIrons', 'alyoshaLantern'];
+  const later = (w, t) => { const on = w.filter(x => x <= t).length % 2 === 1; return [...(on ? [t] : []), ...w.filter(x => x > t)]; };
   /* for M: two poses in turn at one place, a step apart */
   const beat = (t0, t1, step, X, a, b) => { const o = []; for (let t = t0, i = 0; t <= t1 + 0.001; t += step, i++) o.push([+t.toFixed(3), X, ...(i % 2 ? b : a)]); return o; };
   /* the same keys, moving evenly into the depth of the stage from z0 to z1 */

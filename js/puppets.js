@@ -262,7 +262,7 @@
 
   const CAST = {
     fyodor: () => coatRig('fy', '#e66767', 'fyodor', { belly: 24, armW: 18, short: 0, headX: 10, leg: 0.88 }),
-    fyodorGown: () => coatRig('fy', '#e66767', 'fyodor', { belly: 24, armW: 19, short: 0, headX: 10, leg: 0.88, tone: 0.95, plain: true, head: { bandage: true }, props: { bandage: { ...bandage, on: 'head', at: [0, 0], z: 0.8, spot: 1 } },
+    fyodorGown: () => coatRig('fy', '#e66767', 'fyodor', { belly: 24, armW: 19, short: 0, headX: 10, leg: 0.88, tone: 0.95, plain: true, head: { bandage: true }, props: { bandage: { ...bandage, on: 'head', at: [0, 0], z: 0.8, spot: 1 }, bruise: KT.BLOOD.bruises([[30, 53, 32, 27, 0.36], [63, 36, 15, 15, 0.42], [7, 20, 22, 17, 0.32]], { eye: [[20, 55], [28, 60], [40, 57], [40, 51], [29, 48], [21, 51]] }) },
       torso: { lapel: false, dir: 100, extra: p => { stripes(p, 'torso'); p.piece(blob([[0, 134], [14, 128], [24, 100], [20, 60, 1], [6, 96]]), { tone: 1, dir: 4, edge: 2 }); for (const y of [104, 86]) p.cut(oval(16, y, 2.2), { tone: 0 }); p.piece(blob([[-8, 134], [4, 136], [10, 100], [22, 56], [30, 20], [20, 20], [8, 54], [-4, 96]]), { tone: 0.5, dir: 60, puff: 5, edge: 2 }); cord(p); } },
       tails: { dir: 100, extra: p => { stripes(p, 'tails'); p.line(open([[30, 8], [34, -30], [32, -46]]), 4, 1, 40); p.piece(blob([[28, -42], [36, -42], [40, -62], [26, -62]]), { tone: 1, dir: 90, edge: 1.5 }); } } }),
     dmitri: () => coatRig('dm', '#d95926', 'dmitri', { armW: 18, glove: true, tails: { pocket: true } }),
@@ -276,12 +276,12 @@
     zosima: () => robeRig('zo', '#c98500', 'zosima', { stoop: 14, tone: 0.42, leg: 0.8, neckX: 8, wide: 9, w: 1 }),
   };
 
-  const REST = { x: 0, y: 0, z: 0, lean: 0, torso: 0, head: 0, armF: 6, foreF: 12, armB: -4, foreB: 14, thF: 4, shF: -4, thB: -6, shB: 0, skU: 0, skL: 0, tails: 0, handF: 0, handB: 0, turn: 1 }; // turn: 1 as drawn, -1 facing the other way; between them the card swivels edge-on
-  const JOINT = { torso: 'torso', head: 'head', armF: 'armF', foreF: 'foreF', armB: 'armB', foreB: 'foreB', thF: 'thF', shF: 'shF', thB: 'thB', shB: 'shB', skU: 'skU', skL: 'skL', tails: 'tails', handF: 'handF', handB: 'handB' };
+  const REST = { x: 0, y: 0, z: 0, lean: 0, torso: 0, head: 0, armF: 6, foreF: 12, armB: -4, foreB: 14, thF: 4, shF: -4, thB: -6, shB: 0, skU: 0, skL: 0, tails: 0, handF: 0, handB: 0, poll: 0, turn: 1 }; // poll: a horse’s head on its neck. turn: 1 as drawn, -1 facing the other way; between them the card swivels edge-on
+  const JOINT = { torso: 'torso', head: 'head', armF: 'armF', foreF: 'foreF', armB: 'armB', foreB: 'foreB', thF: 'thF', shF: 'shF', thB: 'thB', shB: 'shB', skU: 'skU', skL: 'skL', tails: 'tails', handF: 'handF', handB: 'handB', poll: 'poll' };
 
   /* where one figure can be touched by another: [node, x, y] in that node's own measure */
   const SPOTS = { crown: ['head', 0.02, 0.95], hair: ['head', -0.1, 0.86], brow: ['head', 0.34, 0.66], eye: ['head', 0.28, 0.51], nose: ['head', 0.5, 0.33], cheek: ['head', 0.2, 0.25], ear: ['head', -0.08, 0.44], lips: ['head', 0.44, 0.18], chin: ['head', 0.36, -0.02], beard: ['head', 0.4, -0.12], throat: ['head', 0.18, -0.1], nape: ['head', -0.22, 0.05],
-    shoulder: ['torso', -0.05, 1.02], chest: ['torso', 0.24, 0.75], belly: ['torso', 0.3, 0.2], back: ['torso', -0.3, 0.7], waist: ['torso', -0.28, 0.15], upperF: ['armF', 0.05, -0.4], elbowF: ['foreF', 0, 0], elbowB: ['foreB', 0, 0], wristF: ['handF', 0, 0.02], wristB: ['handB', 0, 0.02], handF: ['handF', 0, -0.18], handB: ['handB', 0, -0.18], knee: ['shF', 0.05, 0.05], foot: ['shF', 0.3, -1.1], hem: ['skL', 0.36, -1.0], lap: ['torso', 0.5, 0.06] };
+    shoulder: ['torso', -0.05, 1.02], chest: ['torso', 0.24, 0.75], belly: ['torso', 0.3, 0.2], back: ['torso', -0.3, 0.7], waist: ['torso', -0.28, 0.15], upperF: ['armF', 0.05, -0.4], elbowF: ['foreF', 0, 0], elbowB: ['foreB', 0, 0], wristF: ['handF', 0, 0.02], wristB: ['handB', 0, 0.02], handF: ['handF', 0, -0.18], handB: ['handB', 0, -0.18], knee: ['shF', 0.05, 0.05], foot: ['shF', 0.3, -1.1], hem: ['skL', 0.36, -1.0], lap: ['torso', 0.5, 0.06], bridle: ['poll', 0.6, -0.55] };
 
   const plateCache = new Map();
   function build(THREE, lights, name, { freq = 21, ppu = 2.2, spotK = 0.8 } = {}) {
@@ -295,7 +295,7 @@
       const d = def.parts[k], key = name + ':' + k;
       let plate = plateCache.get(key);
       if (!plate) { plate = new Plate(...d.box, ppu); d.draw(plate); plateCache.set(key, plate); }
-      const mat = KT.plateMaterial(THREE, lights, plate, { unit: 0.01, freq: d.face ? freq * 1.12 : freq, bump: d.face ? 5.5 : 4.5, curve: d.face ? 3.2 : 2.4, rim: 0.9, spot: typeof d.spot === 'string' ? d.spot : def.spot, spotK: d.spot ? spotK : 0, self: d.glow, seed: k.length * 3.7 }); // glow: it shines by itself
+      const mat = KT.plateMaterial(THREE, lights, plate, { unit: 0.01, freq: d.face ? freq * 1.12 : freq, bump: d.face ? 5.5 : 4.5, curve: d.face ? 3.2 : 2.4, rim: 0.9, spot: typeof d.spot === 'string' ? d.spot : def.spot, spotK: d.spot ? d.spotK ?? spotK : 0, self: d.glow, seed: k.length * 3.7 }); // glow: it shines by itself
       const geo = new THREE.PlaneGeometry(d.box[2] / 100, d.box[3] / 100);
       geo.translate((d.box[0] + d.box[2] / 2) / 100, (d.box[1] + d.box[3] / 2) / 100, 0);
       const m = new THREE.Mesh(geo, mat);

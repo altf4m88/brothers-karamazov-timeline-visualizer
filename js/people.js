@@ -202,17 +202,16 @@
     bear: () => { const r = coatRig(null, '#fff', head({ hair: 'none', nose: 6, after: bearHead }), { plain: true, tone: 0.34, belly: 16, armW: 22, torso: { shirt: false, lapel: false, extra: fur }, tails: { len: 74, extra: (p) => { for (let i = 0; i < 40; i++) tuft(p, -40 + (i * 37 % 84), -6 - (i * 23 % 66), i); } }, glove: true }); r.parts.head.box = BIGHEAD; return r; },
   });
   /* Mitya through one night: gloves off, blood on him, notes, a shirt and a quilt, the rag from his neck */
-  const RED = '#b8262c', dm = (o = {}) => coatRig('dm', '#d95926', 'dmitri', { armW: 18, tails: { pocket: true }, ...o });
-  const bloodFace = { box: [-20, -20, 90, 110], draw(p) { p.piece(blob([[8, 58], [2, 44], [10, 30], [6, 12], [18, 4], [24, 22], [32, 28], [26, 40], [30, 54], [18, 66]]), { tone: 1, dir: 60, edge: 1 }); for (const [x, y] of [[34, 62], [38, 16], [2, 70]]) p.piece(oval(x, y, 3.4, 2.4), { tone: 1, dir: 40, edge: 0.8 }); }, on: 'head', at: [0, 0], z: 0.9, spot: RED };
-  const bloody = r => { r.parts.handF.spot = r.parts.handB.spot = RED; r.parts.bloodFace = bloodFace; return r; };
+  const dm = (o = {}) => coatRig('dm', '#d95926', 'dmitri', { armW: 18, tails: { pocket: true }, ...o });
+  const bloody = r => Object.assign(r, { parts: { ...r.parts, redF: KT.BLOOD.redHand(r, 'F', 3.26), redB: KT.BLOOD.redHand(r, 'B', -4.74), bloodFace: KT.BLOOD.smeared() } }); // from blood.js
   const quilt = { box: [-74, -150, 160, 290], draw(p) {
     p.piece(blob([[-30, 132], [6, 138], [30, 118], [44, 70], [50, 10], [66, -40], [78, -120, 1], [30, -138], [-20, -130], [-60, -140, 1], [-66, -60], [-56, 20], [-46, 90]]), { tone: 0.95, dir: 80, puff: 26, edge: 2.4, folds: g => { for (const [a, b, c] of [[-20, -44, '#000'], [0, -8, '#fff'], [16, 24, '#000'], [30, 52, '#fff']]) { g.strokeStyle = c; g.lineWidth = 7; g.stroke(open([[a, 122], [(a + b) / 2, 20], [b, -124]])); } } });
     for (let i = 0; i < 6; i++) for (let j = 0; j < 9; j++) { const x = -46 + i * 20 + (j % 2) * 10, y = 112 - j * 27; if (x > -50 - j * 2 && x < 34 + j * 5) p.cut(blob([[x, y + 6, 1], [x + 5, y], [x, y - 6, 1], [x - 5, y]]), { tone: 0.05 }); }
   }, on: 'torso', at: [0, 0], z: 3.3 };
   Object.assign(CAST, {
-    dmitriBlood: () => bloody(dm({ props: held('notes', { at: [4, -34], z: 4, rot: 90, scale: 1.3 }) })),
+    dmitriBlood: () => { const { kerchief, pocket, DRY } = KT.BLOOD; const r = bloody(dm({ props: held('notes', { at: [4, -34], z: 4, rot: 90, scale: 1.3 }) })); Object.assign(r.parts, { notesB: { ...held('notes', { at: [4, -34], z: -4.2, rot: 90, scale: 1.3 }).held, on: 'handB' }, ball: kerchief('dry', { at: [8, -18], rot: -104, scale: 1.4 }), ballRed: kerchief('dry', { at: [8, -18], rot: -104, scale: 1.4, part: 4, spot: DRY }), pocket: pocket() }); return r; }, // the handkerchief: "scarcely a white spot on it", "stiffened into a crumpled ball"
     dmitriNotes: () => dm({ props: held('notes', { at: [4, -30], z: 4, rot: 90 }) }),
-    dmitriBare: () => dm({}),
+    dmitriBare: () => dm({ props: { pocket: KT.BLOOD.pocket() } }), // on the way to Mokroye
     dmitriQuilt: () => { const r = dm({ tone: 0.95, plain: true, torso: { lapel: false }, props: { quilt } }); for (const k of ['shF', 'shB']) r.parts[k] = { ...r.parts[k], box: [-22, -110, 62, 124], draw: bareLeg }; r.parts.quilt.spot = '#d95926'; return r; },
     driver: () => peasant(head({ hair: 'none', hat: 'cap', beard: 'full', beardTone: 0.45, nose: 13 }), { tone: 0.6, props: held('lantern', { spot: '#ffc766', z: 4 }) }),
     khokhlakovaIkon: () => { const r = CAST.khokhlakova(); r.parts.held = { ...PROPS.neckIkon, on: 'handF', at: [2, -18], z: 4 }; return r; },

@@ -39,7 +39,7 @@
   Object.assign(CAST, {
     /* ---------- Book IX ---------- */
     /* "His light-colored dressing-gown and white shirt were soaked with blood." (IX.2) */
-    fyodorDead: () => give(CAST.fyodorGown(), { stain: { box: [-60, 10, 110, 130], on: 'torso', at: [0, 0], z: 1.5, spot: RED, draw(p) { p.piece(blob([[-12, 126], [16, 128], [30, 104], [24, 80], [32, 62], [14, 44], [2, 62], [-16, 56], [-22, 84], [-28, 104]]), { tone: 0.95, dir: 60, puff: 4, edge: 1.6 }); for (const [x, y, r] of [[34, 40, 4], [-30, 62, 5], [6, 26, 3.4]]) p.piece(oval(x, y, r), { tone: 0.9, dir: 40, edge: 1 }); } }, redFace: CAST.dmitriBlood().parts.bloodFace }),
+    fyodorDead: () => { const { soaked, struck } = KT.BLOOD; const r = CAST.fyodorGown(); delete r.parts.bruise; return give(r, { stain: soaked('torso', 1.5, [[[-2, 98], [70, 62], 1.2], [[6, 60], [48, 56], 1.4]], { runs: [[-24, 74, 40, 7], [16, 44, 26, 6], [30, 80, 34, 5]], folds: [[[-22, 122], [-10, 96], [-16, 70]], [[2, 124], [6, 92], [0, 56]], [[22, 116], [20, 90], [26, 66]]] }), sleeve: soaked('armF', 3.2, [[[0, -20], [30, 46], 1.3]], { seed: 9, box: [-40, -104, 80, 130] }), redFace: struck(7) }); },
     /* "There’s a man called Foma ... an old soldier" (III.3); "Foma had come back from his wanderings and was staying the night with them" (IX.2) */
     foma: () => peasant(head({ hair: 'short', hairTone: 0.5, beard: 'droop', beardTone: 0.4, nose: 13, chin: 3, browW: 5, hat: 'cap', hatTone: 0.25 }), { tone: 0.62, leg: 1.04, len: 108 }),
     /* "Varvinsky, our district doctor, a young man, who had only just come to us from Petersburg" (IX.2) */
@@ -49,14 +49,14 @@
     prosecutorFinds: () => { const at = { on: 'handF', at: [4, -34], z: 4.2, rot: 90, scale: 1.05 }; return give(CAST.prosecutor(), { envelope: { ...PROPS.envelopeTorn, ...at }, seals: { ...PROPS.seals, ...at, z: 4.3, spot: RED } }); },
     witnessA: () => peasant(head({ hair: 'parted', hairTone: 0.3, beard: 'full', beardTone: 0.26, nose: 12, fat: 8 }), { tone: 0.4, len: 120, belly: 12 }),
     witnessB: () => peasant(head({ old: 1, hair: 'short', hairTone: 0.85, beard: 'goatee', beardTone: 0.85, nose: 12, hook: 0.3, hat: 'cap', hatTone: 0.4 }), { tone: 0.58, len: 96, props: { lantern: { ...PROPS.lantern, on: 'handB', at: [2, -20], z: -4.4, spot: '#ffc766' }, pestle: { ...PROPS.pestle, on: 'handF', at: [2, -18], z: 4, rot: 78, spot: '#e2b04c' } } }),
-    marfaCloth: () => { const r = CAST.marfaTowel(); return give(r, { candle: { ...PROPS.candle, on: 'handF', at: [2, -20], z: 4 } }); },
+    marfaCloth: () => { const r = CAST.marfaTowel(), { spread, seeded: S, WORN } = { ...KT.BLOOD, seeded: KT.seeded }; return give(r, { candle: { ...PROPS.candle, on: 'handF', at: [2, -20], z: 4 }, heldRed: { ...r.parts.held, ...WORN, z: 4.05, draw(p) { const q = S(6); p.piece(blob(spread(q, [0, -32], [27, 38], { rough: 1.3 })), { tone: 1, dir: 88 }); for (const x of [-6, 3, 10]) p.line(blob([[x, -14], [x + 1, -46]], true), 1.8, 0); } } }); },
     smerdyakovFit: () => give(CAST.smerdyakovBed(), { foam: foam() }),
     /* "She was in her dressing-gown and slippers, but she flung a black shawl over her shoulders." (IX.1) */
     khokhlakovaShawl: () => womanRig(null, null, head({ female: 1, hair: 'ringlets', nose: 9, eye: 1.6, browY: 66, smile: 0.1 }), { tone: 0.97, w: 1.18, wide: 9, buttons: false, flounce: false, shawl: { pattern: false, tone: 0.07 }, props: { letter: { ...PROPS.letter, on: 'handF', at: [4, -26], z: 4 }, quill: { ...PROPS.quill, on: 'handF', at: [2, -24], z: 4 } } }),
     perkhotinNote: () => give(CAST.perkhotin(), { letter: { ...PROPS.letter, on: 'handF', at: [4, -26], z: 4 }, hat: { ...PROPS.hat, on: 'handB', at: [4, -36], z: -4.6, rot: 172 } }),
     /* ---------- the inquest (IX.3-9) ---------- */
     /* his own coat; what he turns out of his pockets, and the farewell letter he "flung ... on the table" (IX.5) */
-    dmitriAsked: () => dm({ props: { notes: { ...PROPS.notes, on: 'handF', at: [4, -32], z: 4, rot: 90, scale: 1.2 }, letter: { ...PROPS.letter, on: 'handF', at: [4, -26], z: 4 } } }),
+    dmitriAsked: () => dm({ props: { notes: { ...PROPS.notes, on: 'handF', at: [4, -32], z: 4, rot: 90, scale: 1.2 }, letter: { ...PROPS.letter, on: 'handF', at: [4, -26], z: 4 }, pocket: KT.BLOOD.pocket() } }),
     /* behind the curtains: a shirt with one cuff turned in and stained, drawers and socks; then the shirt and the socks go too (IX.6) */
     dmitriSearch: () => {
       const r = dm({ plain: true }), P = r.parts, on = (k, z, d, spot) => ({ ...d, on: k, at: [0, 0], z, spot }); delete P.tails;
@@ -65,7 +65,7 @@
       return give(r, {
         shirtT: on('torso', 1.3, { box: [-60, -56, 124, 200], draw(p) { p.piece(blob([[-34, -44, 1], [-38, 20], [-41, 76], [-36, 106], [-19, 126], [-4, 134], [12, 130], [25, 116], [36, 94], [36, 50], [34, 10], [36, -46, 1], [2, -52]]), { tone: 1, dir: 84, puff: 22, edge: 2, folds: g => { g.lineWidth = 6; for (const [a, b, c] of [[-24, -26, '#000'], [-8, -10, '#fff'], [10, 6, '#000'], [24, 22, '#fff']]) { g.strokeStyle = c; g.stroke(open([[a, 104], [(a + b) / 2, 40], [b, -44]])); } } }); p.line(open([[17, 124], [18, 84]]), 2); for (const y of [112, 98]) p.piece(oval(20, y, 2.4), { tone: 0.1, edge: 1 }); } }),
         shirtA: on('armF', 3.1, armPart({ tone: 1, w: 18 })), shirtFo: on('foreF', 3.5, forePart({ tone: 1, w: 15 })), shirtAb: on('armB', -3.9, armPart({ tone: 0.72, w: 18 })), shirtFb: on('foreB', -4.3, forePart({ tone: 0.72, w: 15 })),
-        cuff: on('foreF', 3.6, { box: [-20, -80, 40, 34], draw: p => p.piece(blob([[-12, -52], [-14, -66], [-4, -73], [10, -72], [14, -60], [6, -50], [-2, -58]]), { tone: 1, dir: 20, puff: 4, edge: 1.4 }) }, RED),
+        cuff: KT.BLOOD.redCuff('F', 3.6, 14, { spot: KT.BLOOD.DRY }), cuffHand: KT.BLOOD.soaked('foreF', 3.62, [[[1, -61], [23, 16]]], { seed: 9, box: [-34, -112, 68, 132], spot: KT.BLOOD.DRY }),
         sockF: on('shF', -2.1, sock(0.35)), sockB: on('shB', -3.1, sock(0.22)),
         wornF: { ...PROPS.sockOff, on: 'handF', at: [2, -16], z: 4 },
       });
@@ -78,11 +78,12 @@
       return give(r, { glass: { ...PROPS.glass, on: 'handF', at: [4, -24], z: 4, scale: 1.3 }, quill: { ...PROPS.quill, on: 'handF', at: [2, -24], z: 4 } });
     },
     /* on the way from Fenya's to Perkhotin's: blood on his face, the little bag on its cord, then the notes (IX.7) */
-    dmitriBag: () => give(CAST.dmitriBlood(), { amulet: { ...PROPS.amulet, on: 'torso', at: [22, 112], z: 1.6, scale: 1.7 }, pouch: { ...PROPS.amulet, on: 'handF', at: [2, -10], z: 4, scale: 1.7 }, rag: { ...PROPS.rag, on: 'handB', at: [2, -16], z: -4.2 } }),
+    dmitriBag: () => { const r = CAST.dmitriBlood(); for (const k of ['notesB', 'ball', 'ballRed']) delete r.parts[k]; return give(r, { amulet: { ...PROPS.amulet, on: 'torso', at: [22, 112], z: 1.6, scale: 1.7 }, pouch: { ...PROPS.amulet, on: 'handF', at: [2, -10], z: 4, scale: 1.7 }, rag: { ...PROPS.rag, on: 'handB', at: [2, -16], z: -4.2 } }); },
     /* the young lawyer with everything he lays on the table: the portfolio, the pestle, the envelope, a glass of tea; three rings */
-    nelyudovLaw: () => { const at = { on: 'handF', at: [4, -34], z: 4.2, rot: 90, scale: 1.05 }; return give(CAST.nelyudovGlass(), { portfolio: { ...PROPS.portfolio, on: 'handB', at: [2, -24], z: -4.4 }, pestle: { ...PROPS.pestle, on: 'handF', at: [2, -18], z: 4, rot: 78, spot: '#e2b04c' }, envelope: { ...PROPS.envelopeTorn, ...at }, seals: { ...PROPS.seals, ...at, z: 4.3, spot: RED }, coat: { ...PROPS.trousers, on: 'handF', at: [2, -12], z: 4 } }); },
+    nelyudovLaw: () => { const at = { on: 'handF', at: [4, -34], z: 4.2, rot: 90, scale: 1.05 }; return give(CAST.nelyudovGlass(), { portfolio: { ...PROPS.portfolio, on: 'handB', at: [2, -24], z: -4.4 }, pestle: { ...PROPS.pestle, on: 'handF', at: [2, -18], z: 4, rot: 78, spot: '#e2b04c' }, envelope: { ...PROPS.envelopeTorn, ...at }, seals: { ...PROPS.seals, ...at, z: 4.3, spot: RED }, coat: { ...PROPS.trousers, on: 'handF', at: [2, -12], z: 4 }, coatRed: KT.BLOOD.soaked('handF', 4.1, [[[13, -44], [11, 17]], [[-12, -70], [9, 14]], [[16, -92], [8, 11]]], { at: [2, -12], seed: 17, box: [-40, -140, 80, 156], spot: KT.BLOOD.DRY }), // "There were bloodstains on the trousers, too."
+      hk: KT.BLOOD.kerchief('dry', { at: [8, -18], rot: -104, scale: 1.5 }), hkRed: KT.BLOOD.kerchief('dry', { at: [8, -18], rot: -104, scale: 1.5, part: 4, spot: KT.BLOOD.DRY }) }); }, // "We have seen your handkerchief."
     /* "on the coat, especially on the left side at the back, a huge patch of blood" (IX.6) */
-    prosecutorLaw: () => give(CAST.prosecutorCoat(), { patch: { box: [-52, -150, 104, 170], on: 'handF', at: [2, -12], z: 4.2, spot: RED, draw: p => { p.piece(blob([[-18, -30], [-26, -56], [-20, -84], [-2, -92], [10, -74], [6, -48], [-4, -30]]), { tone: 0.95, dir: 40, puff: 5, edge: 1.6 }); } }, glass: { ...PROPS.glass, on: 'handF', at: [4, -24], z: 4, scale: 1.3 } }),
+    prosecutorLaw: () => give(CAST.prosecutorCoat(), { patch: KT.BLOOD.coatPatch({ on: 'handF', at: [2, -12] }), glass: { ...PROPS.glass, on: 'handF', at: [4, -24], z: 4, scale: 1.3 } }),
     secretaryCap: () => give(CAST.secretary(), { cap: { ...PROPS.cap, on: 'handB', at: [6, -26], z: -4.2 } }),
     /* "quite different clothes, brought in behind him by a peasant" */
     peasantClothes: () => give(CAST.peasantA(), { clothes: { ...PROPS.clothes, on: 'foreF', at: [6, -40], z: 3.7, rot: -90 } }),

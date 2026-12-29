@@ -22,7 +22,7 @@
     handF: { ...handPart(), on: 'torso', at: [4, 8], z: 2, scale: 0.6 },
   } });
 
-  const bound = { box: [-26, -46, 62, 52], draw: p => { p.piece(blob([[-9, -6], [10, -8], [11, -28], [3, -37], [-8, -32]]), { tone: 1, dir: 10, puff: 6, edge: 2.2 }); for (const y of [-14, -21, -28]) p.line(open([[-8, y], [2, y - 3], [10, y]]), 1.6); p.piece(blob([[8, -12], [26, -2, 1], [18, -13], [30, -20, 1], [9, -20]]), { tone: 1, dir: 60, puff: 2, edge: 2 }); } };
+  const bound = { box: [-26, -56, 74, 72], draw: p => { p.piece(blob([[9, -10], [33, 8, 1], [26, -9], [43, -17, 1], [12, -24]]), { tone: 1, dir: 60, puff: 3, edge: 2.4 }); p.piece(blob([[-15, -3], [0, 3], [14, -4], [17, -20], [14, -36], [2, -44], [-12, -39], [-17, -21]]), { tone: 1, dir: 10, puff: 9, edge: 2.6 }); for (const y of [-9, -19, -29]) p.line(open([[-15, y], [0, y - 5], [16, y + 1]]), 1.8); p.line(open([[9, -10], [15, -17], [12, -25]]), 2); } };
 
   Object.assign(PROPS, {
     /* "She once pulled up an onion in her garden ... and gave it to a beggar woman" (VII.3) */
@@ -135,7 +135,8 @@
     canaWoman: () => womanRig(null, null, head({ female: 1, hat: 'kerchief', hatTone: 0.62, hair: 'none', nose: 9, smile: 1.4 }), { tone: 0.7, w: 0.9, buttons: false, flounce: false }),
     zosimaDream: () => { const r = CAST.zosima(); r.id = null; return r; }, // his own string is broken
     jarman: () => { const r = monk(head({ hair: 'curls', hairTone: 0.12, nose: 11, smile: 1.2, eye: 1.4 }), { tone: 0.86, leg: 0.94 }); Object.assign(r.parts, held('jar', { at: [2, -16], z: 4 })); return r; },
-    alyoshaWrap: () => robeRig('al', '#199e70', 'alyosha', { torsoSpot: 0, w: 0.94, props: { wrapF: { ...bound, on: 'handF', at: [0, 0], z: 3.5 }, wrapB: { ...bound, on: 'handB', at: [0, 0], z: -3.7 }, ...held('notes', { at: [4, -28], z: 4, rot: 90, spot: '#f2c8d4' }) } }),
+    alyoshaWrap: () => { const { bitten, seeping } = KT.BLOOD, r = robeRig('al', '#199e70', 'alyosha', { torsoSpot: 0, w: 0.94, props: { wrapF: { ...bound, on: 'handF', at: [0, 0], z: 3.5 }, wrapB: { ...bound, on: 'handB', at: [0, 0], z: -3.7 }, ...held('notes', { at: [4, -28], z: 4, rot: 90, spot: '#f2c8d4' }) } });
+      Object.assign(r.parts, { biteB: bitten('B', -3.75), soakF: seeping('F', 3.55), soakB: seeping('B', -3.65) }); return r; },
     /* V.1: "Alyosha pulled the letter out laughing, and showed it her at a distance" */
     alyoshaLetter: () => { const r = CAST.alyoshaWrap(); Object.assign(r.parts, held('letter', { at: [4, -26], z: 4, rot: 180, spot: '#f2c8d4' })); return r; },
     /* V.3: a waiter, one of those who "were continually darting to and fro in the room" */
@@ -147,7 +148,12 @@
     sevBearer: () => gentleman(head({ hair: 'fringe', hairTone: 0.15, beard: 'full', beardTone: 0.1, nose: 13 }), { tone: 0.4, torso: { lapel: false, shirt: false, extra: ruff }, tails: { len: 56 } }),
     alyoshaRoll: () => robeRig('al', '#199e70', 'alyosha', { torsoSpot: 0, w: 0.94, props: held('bread', { at: [2, -20], z: 4, scale: 0.8 }) }),
     /* "wearing slippers and a little old overcoat", "loose greasy overcoat made of yellow cotton material", and a red handkerchief round his forehead (IV.2) */
-    fyodorMorning: () => coatRig('fy', FY, 'fyodor', { belly: 24, armW: 19, headX: 10, leg: 0.88, tone: 0.9, head: { bandage: true }, torso: { lapel: false }, tails: { len: 104 }, props: { bandage: { ...CAST.fyodorGown().parts.bandage, spot: '#c23a3f' }, ...held('glass', { at: [6, -24], z: 4, scale: 1.3 }), accounts: heldB('paper', { at: [2, -26], z: -4.9, rot: 170 }).held } }),
+    fyodorBefore: () => { const r = CAST.fyodorGown(); delete r.parts.bandage; delete r.parts.bruise; r.parts.head = CAST.fyodor().parts.head; return r; }, // the same dressing-gown, before anybody has struck him
+    fyodorMorning: () => { const r = coatRig('fy', FY, 'fyodor', { belly: 24, armW: 19, headX: 10, leg: 0.88, tone: 0.9, head: { bandage: true }, torso: { lapel: false }, tails: { len: 104 }, props: { bandage: { ...CAST.fyodorGown().parts.bandage, spot: '#c23a3f' }, ...held('glass', { at: [6, -24], z: 4, scale: 1.3 }), accounts: heldB('paper', { at: [2, -26], z: -4.9, rot: 170 }).held } });
+      r.parts.swelling = { on: 'head', at: [0, 0], z: 0.95, spot: 0, box: [24, 4, 64, 60], draw(p) { p.piece(blob([[41, 46], [51, 51], [64, 46], [72, 33], [68, 20], [57, 14], [45, 17], [38, 28]]), { tone: 0.95, dir: 34, puff: 13, edge: 2.2 }); p.cut(oval(55, 20, 4, 2.4), { tone: 0 }); p.line(open([[42, 24], [38, 33], [41, 44]]), 1.8); } };
+      r.parts.bruises = KT.BLOOD.bruises([[30, 53, 34, 29, 0.5], [63, 36, 17, 17, 0.55], [7, 20, 24, 18, 0.45]], { eye: [[20, 55], [28, 60], [40, 57], [40, 51], [29, 48], [21, 51]] }); return r; },
+    /* "His face was covered with blood, but he was conscious" (III.9) */
+    fyodorHurt: () => { const r = CAST.fyodor(), { beaten } = KT.BLOOD; r.parts.nosebleed = beaten(14, { dx: 6, first: true }); r.parts.bloodyFace = beaten(15, { dx: 6 }); return r; },
     ivanHat: () => { const r = coatRig('iv', IV, 'ivan', { armW: 16, low: 12, lowB: -4 }); Object.assign(r.parts, heldB('hat', { at: [2, -26], z: -4.9 })); return r; },
     /* "wouldn’t you like me to show you a little trick I know?" (IV.7) */
     snegiryovTrick: () => { const r = CAST.snegiryov(); r.parts.ball = held('crumple', { at: [3, -14], z: 4, scale: 1.1, spot: '#f2c8d4' }).held; r.parts.corner = held('notes', { at: [10, -44], z: 4, rot: 60, spot: '#f2c8d4' }).held; return r; },
@@ -180,11 +186,13 @@
     secondCase: () => { const r = CAST.second(); r.parts.held = { box: [-48, -34, 96, 60], on: 'handF', at: [0, -12], z: 4, draw(p) { p.piece(rect(-40, -26, 80, 32), { tone: 0.5, dir: 0, puff: 4, edge: 2 }); p.line(open([[-40, -8], [40, -8]]), 2, 1, 0); p.piece(rect(-6, -13, 12, 10), { tone: 1, edge: 1.6 }); } }; return r; }, // the pistols in their case
     zosimaBoy: () => child('zo', ZO, kid({ hair: 'short', hairTone: 0.55, eye: 1.8 }), { tone: 0.8, leg: 0.58, len: 40, headScale: 1.16 }),
     markelMother: () => womanRig(null, null, head({ female: 1, hat: 'lace', hair: 'bun', hairTone: 0.4, nose: 9, gaunt: 1, smile: -0.8, lid: 1 }), { tone: 0.3, w: 0.92 }),
-    zosimaOfficer: () => { const r = uniform('zo', ZO, head({ hair: 'parted', hairTone: 0.4, beard: 'droop', beardTone: 0.3, nose: 10, smile: 1.2, eye: 1.2 }), { leg: 1.02, tone: 0.8 }); Object.assign(r.parts, held('pistol', { at: [2, -18], z: 4 })); r.parts.head.box = [-76, -96, 158, 244]; return r; },
+    zosimaOfficer: () => { const r = uniform('zo', ZO, head({ hair: 'parted', hairTone: 0.4, beard: 'droop', beardTone: 0.3, nose: 10, smile: 1.2, eye: 1.2 }), { leg: 1.02, tone: 0.8 }); Object.assign(r.parts, held('pistol', { at: [2, -18], z: 4 }), { graze: KT.BLOOD.grazed() }); r.parts.head.box = [-76, -96, 158, 244]; return r; }, // "His shot just grazed my cheek and ear."
     rival: () => { const r = gentleman(head({ hair: 'short', hairTone: 0.15, beard: 'whiskers', beardTone: 0.15, nose: 13, frown: 1, hat: 'top' }), { tone: 0.35, leg: 1.04 }); Object.assign(r.parts, held('pistol', { at: [2, -18], z: 4 })); return r; },
     secondB: () => uniform(null, null, head({ hair: 'fringe', hairTone: 0.9, beard: 'whiskers', beardTone: 0.9, nose: 8, smile: 0.3 }), { tone: 0.3 }),
     second: () => uniform(null, null, head({ hair: 'short', hairTone: 0.5, hat: 'cap', beard: 'droop', nose: 12, fat: 6 }), { tone: 0.55 }),
-    afanasy: () => { const r = peasant(head({ hair: 'short', hairTone: 0.7, nose: 8, eye: 1.4, browY: 67 }), { tone: 0.75, len: 70 }); Object.assign(r.parts, held('coat', { at: [4, -10], z: 4, scale: 0.9 })); r.parts.blood = { box: [-40, -30, 100, 100], on: 'head', at: [0, 0], z: 1.4, draw(p) { p.piece(blob([[14, 34], [24, 38], [31, 30], [24, 22], [15, 26]]), { tone: 0.12, dir: 60, edge: 0 }); p.line(open([[45, 27], [42, 14], [40, 2], [38, -12]]), 4); p.line(open([[47, 28], [47, 18]]), 3); } }; return r; },
+    afanasy: () => { const r = peasant(head({ hair: 'short', hairTone: 0.7, nose: 8, eye: 1.4, browY: 67 }), { tone: 0.75, len: 70 }); Object.assign(r.parts, held('coat', { at: [4, -10], z: 4, scale: 0.9 })); const { beaten, bruises, soaked, WORN, DRY, paint } = KT.BLOOD; r.parts.head.box = [-76, -96, 158, 244];
+      Object.assign(r.parts, { first: beaten(15, { first: true }), blood: beaten(15), front: soaked('torso', 1.4, [[[20, 98], [30, 30], 1.4]], { runs: [[24, 88, 22, 5], [12, 92, 16, 4]] }), // "two blows in the face with all my might, so that it was covered with blood"
+        bruise: bruises([[30, 52, 33, 27, 0.55], [20, 30, 26, 20, 0.5]], { eye: [[19, 54], [27, 59], [39, 56], [39, 50], [28, 47], [20, 50]] }), crust: { on: 'head', at: [0, 0], z: 1.15, ...WORN, spot: DRY, box: [-20, -20, 90, 100], draw(p) { const q = KT.seeded(17); paint(p, q, [[[[47, 31], [46, 22], [43, 15]], 7, 0.9], [[[50, 21], [44, 17], [37, 17]], 5, 1], [[[17, 65], [27, 69], [36, 65]], 5, 1]]); } } }); return r; },
     /* "a man of about fifty, almost stern in appearance" (VI.2) */
     mikhail: () => { const r = gentleman(head({ hair: 'parted', hairTone: 0.8, beard: 'whiskers', beardTone: 0.85, nose: 12, frown: 1, gaunt: 1, old: 1 }), { tone: 0.22, leg: 1.06 }); Object.assign(r.parts, held('sheet', { at: [4, -26], z: 4, rot: 180, scale: 1.15 })); return r; },
     guestLady: () => womanRig(null, null, head({ female: 1, hair: 'ringlets', hairTone: 0.5, nose: 8, eye: 1.7, browY: 68 }), { tone: 1, w: 1.16, sash: 0.2 }),

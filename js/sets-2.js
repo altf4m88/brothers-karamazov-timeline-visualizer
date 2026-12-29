@@ -104,7 +104,45 @@
   }
   /* Fyodor's drawing-room: white furniture "upholstered in old, red, silky material", mirrors "in elaborate white and gilt frames",
      white paper "torn in many places", a prince, a bishop (III.6). `side` turns to the corner with the ikons and their lamp. */
-  function dining({ state = 'dinner', night = true, side = false } = {}) {
+  /* What Grigory tells at table: "He refused to deny his faith, and was tortured, flayed alive, and died, praising and glorifying Christ" (III.7) */
+  function flayed(f) {
+    const X = -3.75, Y = 5.2, q = l => l.map(([a, b, c]) => [X + a, Y + b, c]), S = [1.6, 2.26];
+    f.push(card(X, Y, 3.2, 3.0, 'flay', (p, x, y, w, h) => {
+      const L = (l, k, tone = 0, dir) => p.line(open(q(l)), k, tone, dir), B = (l, o) => p.piece(blob(q(l)), o), skin = { tone: 1, edge: 0.04 };
+      p.piece(rect(x, y, w, h), { tone: 0.93, dir: 0, edge: 0.04 });
+      B([[0, 0.62, 1], [0.5, 0.94], [1.1, 0.7], [1.9, 0.66], [2.6, 1.0], [3.2, 0.74, 1], [3.2, 0.2, 1], [0, 0.2, 1]], { tone: 0.62, dir: 14, edge: 0.035 }); p.piece(poly(q([[0, 0], [3.2, 0], [3.2, 0.44], [0, 0.38]])), { tone: 0.24, dir: 3, edge: 0.035 });
+      /* the post, and a rope round his wrists */
+      p.piece(rect(x + 1.47, y + 0.3, 0.26, 2.6), { tone: 0.4, dir: 90, puff: 0.05, edge: 0.04 });
+      for (const m of [-1, 1]) { const a = [[1.6 + 0.3 * m, 1.98], [1.6 + 0.46 * m, 2.34], [1.6 + 0.12 * m, 2.7]]; L(a, 0.25); L(a, 0.17, 1, 80); B([[1.6 + 0.02 * m, 2.68], [1.6 + 0.17 * m, 2.7], [1.6 + 0.18 * m, 2.82], [1.6 + 0.06 * m, 2.92]], skin); }
+      p.piece(rect(x + 1.4, y + 2.6, 0.4, 0.11), { tone: 0.1, dir: 0, edge: 0.02 }); L([[1.42, 2.65], [1.78, 2.67]], 0.02, 1);
+      /* his trousers and boots; his cap lies on the ground */
+      B([[1.34, 1.26], [1.86, 1.26], [1.88, 0.8], [1.82, 0.42], [1.65, 0.42], [1.61, 0.94], [1.57, 0.42], [1.4, 0.42], [1.32, 0.8]], { tone: 0.3, dir: 88, puff: 0.06, edge: 0.04 });
+      for (const m of [-1, 1]) B([[1.6 + 0.03 * m, 0.46], [1.6 + 0.24 * m, 0.48], [1.6 + 0.26 * m, 0.3], [1.6 + 0.36 * m, 0.2, 1], [1.6 + 0.02 * m, 0.2, 1]], { tone: 0.04, edge: 0.03 });
+      p.piece(oval(x + 1.02, y + 0.26, 0.19, 0.09, 0.15), { tone: 0.05, edge: 0.03 }); L([[0.84, 0.22], [1.04, 0.2], [1.2, 0.27]], 0.035, 1);
+      B([[1.34, 1.24], [1.27, 1.6], [1.24, 1.96], [1.4, 2.06], [1.6, 2.02], [1.8, 2.06], [1.96, 1.96], [1.93, 1.6], [1.86, 1.24]], { ...skin, puff: 0.08 });
+      /* his face, turned up to heaven, and his mouth open */
+      p.g.save(); p.g.translate(x + S[0], y + S[1]); p.g.rotate(0.62); const H = l => blob(l);
+      p.piece(H([[-0.17, -0.2], [-0.24, 0.02], [-0.16, 0.22], [0.04, 0.26], [0.17, 0.18], [0.17, 0.08], [0.3, 0.0, 1], [0.19, -0.05], [0.2, -0.12, 1], [0.13, -0.14, 1], [0.19, -0.19, 1], [0.1, -0.28], [-0.04, -0.26]]), skin); p.piece(H([[-0.14, -0.22], [-0.28, 0.0], [-0.2, 0.26], [0.04, 0.31], [0.15, 0.22, 1], [-0.02, 0.18], [-0.07, 0.04], [-0.05, -0.08], [-0.12, -0.12]]), { tone: 0.05, dir: 60, edge: 0.02 }); p.piece(H([[0.23, -0.04], [0.1, -0.03], [0.03, -0.14], [0.13, -0.1]]), { tone: 0.03, edge: 0.02 }); p.line(blob([[0.05, 0.1], [0.12, 0.11]], true), 0.045); p.g.restore();
+      /* two men without faces */
+      const D = { tone: 0.03, edge: 0.05 };
+      B([[0.26, 0.24, 1], [0.34, 1.1], [0.36, 1.68], [0.52, 1.88], [0.72, 1.82], [0.82, 1.3], [0.92, 0.24, 1]], D); p.piece(oval(x + 0.66, y + 2.06, 0.16, 0.19, -0.2), D); L([[0.62, 1.74], [0.9, 1.5], [1.08, 1.64]], 0.15); L([[1.04, 1.6], [1.31, 1.92]], 0.1); L([[1.07, 1.63], [1.3, 1.9]], 0.05, 1);
+      B([[2.98, 0.24, 1], [3.0, 1.0], [2.92, 1.5], [2.66, 1.72], [2.46, 1.56], [2.56, 1.0], [2.44, 0.24, 1]], D); p.piece(oval(x + 2.44, y + 1.86, 0.19, 0.16, 0.5), D);
+      /* the skin, pulled down from his shoulders like a shirt; one of them drags at it */
+      for (const [a, b, c, d] of [[1.3, 1.45, 0.66, -0.2], [1.43, 1.57, 0.8, -0.04], [1.56, 1.7, 0.62, 0.04]]) p.piece(blob(q([[a, 1.28], [b, 1.28], [b + d * 0.5, 0.98], [b + d + 0.02, c], [a + d - 0.01, c + 0.05, 1], [a + d * 0.5, 0.99]])), { tone: 0.96, dir: 86, puff: 0.03, edge: 0.04 });
+      B([[1.9, 1.78, 1], [1.96, 1.56], [2.16, 1.36], [2.36, 1.3], [2.38, 1.12], [2.1, 1.1], [1.84, 1.2, 1]], { tone: 0.97, dir: 40, puff: 0.05, edge: 0.045 }); L([[2.02, 1.44], [2.2, 1.24]], 0.03); L([[1.98, 1.26], [2.2, 1.18]], 0.03); L([[2.72, 1.54], [2.6, 1.24], [2.34, 1.2]], 0.15);
+    }, -2.6));
+    f.push(put(-2.58, [X, Y, 3.2, 3.0], p => {
+      const { spread, bead, paint } = KT.BLOOD, r = seeded(37), L = (l, k, tone = 1) => p.line(open(q(l)), k, tone), B = (l, o) => p.piece(blob(q(l)), { tone: 1, dir: 0, edge: 0.03, ...o });
+      for (const m of [-1, 1]) { const M = l => l.map(([a, b, c]) => [1.6 + a * m, b, c]);
+        B(M([[0.24, 1.88], [0.38, 1.96], [0.5, 2.28], [0.4, 2.36], [0.28, 2.08]]), { tone: 0.72, dir: 90 - 24 * m, puff: 0.06 }); B(M([[0.01, 1.98], [0.2, 2.03], [0.34, 1.94], [0.3, 1.74], [0.14, 1.66], [0.01, 1.7]]), { tone: 0.7, dir: 24 * m, puff: 0.07 });
+        for (const [a, b] of [[1.68, 0.31], [1.57, 0.3], [1.46, 0.28]]) B(M([[0.1, a - 0.02], [b, a + 0.05], [b, a - 0.05], [0.1, a - 0.11]]), { tone: 0.8, dir: 30 * m, puff: 0.03 }); B(M([[0.12, 1.4], [0.27, 1.42], [0.26, 1.22], [0.12, 1.22]]), { tone: 0.62, dir: 90, puff: 0.04 });
+        for (const y of [1.6, 1.48, 1.36, 1.24]) B(M([[0.01, y], [0.11, y], [0.11, y - 0.09], [0.01, y - 0.09]]), { tone: 0.85, dir: 0, puff: 0.03, edge: 0.025 }); }
+      paint(p, r, [[q([[1.4, 1.26], [1.33, 1.02], [1.24, 0.76]]), 0.07], [q([[1.62, 1.26], [1.64, 1.0], [1.68, 0.74]]), 0.06], [q([[1.9, 1.74], [2.0, 1.52], [2.18, 1.35], [2.34, 1.29]]), 0.07]]); p.piece(blob(spread(r, q([[1.62, 0.2]])[0], [0.72, 0.12], { rough: 1.2, n: 26 })), { tone: 1, dir: 0 });
+      for (const [a, b, k] of [[1.24, 0.58, 0.05], [1.72, 0.54, 0.045], [2.1, 0.98, 0.05], [2.16, 0.78, 0.04]]) bead(p, X + a, Y + b, k); L([[1.2, 1.78], [1.3, 1.9]], 0.055);
+    }, { id: 'flayR', from: 'up', ...KT.BLOOD.INK }));
+    f.push(put(-2.56, [X + S[0] - 0.9, Y + S[1] - 0.9, 1.8, 1.8], p => { const [a, b] = [X + S[0], Y + S[1]]; p.line(oval(a, b, 0.46), 0.05, 1); for (let i = 0; i <= 14; i++) { const u = -0.35 + i / 14 * 3.84, k = i % 2 ? 0.66 : 0.8; p.line(open([[a + Math.cos(u) * 0.53, b + Math.sin(u) * 0.53], [a + Math.cos(u) * k, b + Math.sin(u) * k]]), 0.05, 1); } }, { id: 'flayS', from: 'up', spot: '#d8920f', spotK: 1, self: 0.6, grows: true })); // "they ought to make a saint of a soldier like that"
+  }
+  function dining({ state = 'dinner', night = true, side = false, tale = false } = {}) {
     const f = [], r = seeded(17), doors = state === 'doors';
     f.push(put(-6.8, FULL, p => {
       p.piece(rect(-13, 0, 26, 12.4), { tone: 0.92, dir: 90 }); for (let i = 0; i < 21; i++) p.line(open([[-13 + i * 1.3, 1.5], [-13 + i * 1.3, 12.4]]), 0.03);
@@ -149,6 +187,8 @@
       }
       if (state !== 'coffee' && night) f.push(flames(side ? [[X - 1.0, 3.29, 1.1]] : [[X - 1.0, 3.29, 1.1], [X + 2.1, 3.29, 1.1]], -3.25));
     }
+    if (doors) f.push(KT.BLOOD.pool('kpool', 0.75, -2.72, [1.7, 0.86], 51, { shine: 0.26, drops: 6 }), KT.BLOOD.drops('kdrops', [[1.7, -2.6, 0.13], [2.05, -3.0, 0.1], [0.1, -2.3, 0.12]], 52)); // where he has been kicked in the face
+    if (tale) flayed(f);
     f.push(beamTop(9.0, 0.7));
     return { flats: f, floor: FL.wood(47, 0.6) };
   }
@@ -234,7 +274,9 @@
     f.push(put(-4.7, [-2.8, 0, 6, 2.4], p => { for (const x of [-2.1, -0.6, 0.9, 2.3]) p.piece(rect(x, 0.1, 0.17, 1.6), { tone: 0.75, dir: 90, edge: 0.04 }); p.piece(rect(-2.4, 1.6, 5.2, 0.2), { tone: 0.95, dir: 0, edge: 0.05 }); p.piece(rect(-2.2, 0.85, 4.8, 0.12), { tone: 0.8, dir: 0, edge: 0.04 }); }, { from: 'down' }));
     f.push({ p: (() => { const p = new Plate(-2.5, 0, 5.4, 2.2, 90); for (let i = 0; i < 13; i++) p.piece(rect(-2.4 + i * 0.4, 0.04, 0.38, 2.1), { tone: 0.72 + (i % 3) * 0.12, dir: 90, puff: 0.05, edge: 0.045 }); return p; })(), z: -4.7, floor: 0.24, from: 'down' });
     f.push(put(-2.48, [-2.6, 0, 5.8, 0.6], p => { p.piece(poly([[-2.4, 0.03], [2.8, 0.03], [2.8, 0.26], [-2.4, 0.26]]), { tone: 0.85, dir: 0, edge: 0.05 }); }, { from: 'down' }));
-    for (let i = 1; i < 8; i++) f.push(put(-3.0 + i * 0.01, [-0.4, -0.4, 0.8, 0.8], p => p.piece(blob([[-0.2, -0.1], [-0.1, 0.16], [0.14, 0.2], [0.24, -0.06], [0.04, -0.2]]), { tone: 1, dir: 30, puff: 0.12, edge: 0.05 }), { id: 's' + i, self: 0.4, from: 'down' }));
+    for (let i = 1; i < 8; i++) f.push(put(-3.0 + i * 0.01, [-0.4, -0.4, 0.8, 0.8], p => p.piece(blob([[-0.17, -0.08], [-0.09, 0.13], [0.12, 0.16], [0.2, -0.05], [0.03, -0.16]]), { tone: 0.5, dir: 30, puff: 0.12, edge: 0.05 }), { id: 's' + i, self: 0.1, from: 'down' }));
+    { const { drops, bead, INK } = KT.BLOOD; f.push(drops('bdrops', [[5.95, -4.35, 0.2], [6.2, -4.05, 0.15], [5.7, -3.95, 0.17], [6.05, -3.5, 0.13]], 61)); // from Alyosha's finger
+      for (let i = 1; i < 4; i++) f.push(put(-4.35 + i * 0.01, [-0.2, -0.3, 0.4, 0.6], p => bead(p, 0, 0, 0.085), { id: 'bd' + i, from: 'down', ...INK })); }
     f.push(put(-1.0, [-12, -0.4, 24, 1.4], p => { const r = seeded(6); for (let i = 0; i < 34; i++) { const x = -12 + r() * 24; if (x > -2.4 && x < 2.6) continue; for (let k = 0; k < 7; k++) { const h = 0.3 + r() * 0.36, b = (r() - 0.5) * 0.5; p.line(open([[x + k * 0.05, -0.12], [x + k * 0.05 + b * 0.3, -0.12 + h * 0.6], [x + k * 0.05 + b, -0.12 + h]]), 0.045, 0.5 + r() * 0.4, 90); } } }, { from: 'down' }));
     return { flats: f, floor: FL.road(27) };
   }

@@ -10,6 +10,9 @@
 
   Object.assign(PROPS, {
     rifle: prop([-22, -170, 60, 400], p => { p.piece(poly([[-7, -150], [10, -156], [8, -84], [6, -40], [-5, -40]]), { tone: 0.4, dir: 90, puff: 4, edge: 2.2 }); p.piece(rect(-4, -44, 8, 190), { tone: 0.75, dir: 90, puff: 3, edge: 2 }); p.line(open([[5, -30], [15, -22], [12, -8], [5, -6]]), 2.6); p.piece(poly([[4, 128], [10, 134], [6, 222], [1, 134]]), { tone: 1, dir: 90, edge: 1.8 }); }),
+    hammer: prop([-34, -88, 68, 116], p => { p.piece(poly([[-3.6, 16], [3.6, 16], [3, -62], [-3, -62]]), { tone: 0.85, dir: 90, puff: 2, edge: 1.8 }); p.piece(blob([[-24, -60, 1], [18, -60, 1], [24, -64], [24, -74], [18, -78, 1], [-10, -78], [-26, -70, 1]]), { tone: 0.35, dir: 0, puff: 4, edge: 2.2 }); }),
+    /* the same whip as PROPS.whipLong in the instant in which it lands: the thong bends round what it hits */
+    whipCrack: prop([-100, -210, 130, 240], p => { p.piece(poly([[-3.4, 18], [3.4, 18], [2, -112], [-2, -112]]), { tone: 1, dir: 90, puff: 2, edge: 1.6 }); const a = [[0, -110], [1, -134], [-14, -160], [-42, -178], [-80, -186]]; p.line(open(a), 6, 0); p.line(open(a), 3.4, 1, 0); }),
     /* "Turks are particularly fond of sweet things, they say" */
     sweets: prop([-34, -34, 68, 72], p => { p.piece(blob([[-20, 20, 1], [22, 22, 1], [6, -28, 1], [-4, -28, 1]]), { tone: 1, dir: 80, puff: 6, edge: 2.2 }); for (const [x, y] of [[-10, 22], [2, 27], [13, 23], [4, 18]]) p.piece(oval(x, y, 7), { tone: 0.5, puff: 5, edge: 2 }); }),
     /* "The papa was glad that the birch was covered with twigs." */
@@ -39,7 +42,9 @@
   Object.assign(CAST, {
     /* "John the Merciful, a saint", and the "hungry, frozen beggar" */
     saint: () => give(monk(head({ hair: 'long', hairTone: 0.95, beard: 'long', beardTone: 0.98, old: 1, nose: 12, lid: 1, browW: 3 }), { tone: 0.5, leg: 1.02 }), { halo }),
-    beggar: () => peasant(head({ hair: 'wild', hairTone: 0.85, beard: 'full', beardTone: 0.8, nose: 12, gaunt: 1, old: 1, eye: 1.3, smile: -2, after: p => { for (const [x, y, r] of [[22, 30, 5], [30, 40, 3.4], [16, 44, 3.6], [28, 20, 3]]) { p.piece(oval(x, y, r), { tone: 0.25, edge: 1.6 }); } } }), { tone: 0.9, len: 66, more: rags([-14, 66, 10], [16, 36, 9], [-4, 92, 7]) }),
+    beggar: () => { const { sores } = KT.BLOOD; return give(peasant(head({ hair: 'wild', hairTone: 0.85, beard: 'goatee', beardTone: 0.8, nose: 12, gaunt: 1, old: 1, eye: 1.3, smile: -2 }), { tone: 0.9, len: 66, more: rags([-14, 66, 10], [16, 36, 9], [-4, 92, 7]) }), {
+      mouth: sores('head', 1.15, [[43, 14, 8.4], [29, 20, 6.4], [35, 1, 5.4], [13, 30, 4.4], [25, 67, 3.6]], { seed: 41 }), // "putrid and loathsome from some awful disease"
+      armsF: sores('foreF', 3.5, [[1, -34, 6.4], [-5, -60, 4.6], [6, -78, 5.6]], { seed: 42 }), chest: sores('torso', 1.2, [[20, 104, 6.4], [4, 116, 4]], { seed: 43 }) }); },
     /* "a criminal in prison who had, in the course of his career as a burglar, murdered whole families" */
     convict: () => peasant(head({ hair: 'short', hairTone: 0.12, beard: 'full', beardTone: 0.1, nose: 14, fat: 6, frown: 0.4, smile: 1.4, browW: 5 }), { tone: 0.62, len: 70, torso: { extra: q => { q.piece(poly([[-14, 86], [14, 90], [14, 58], [-14, 56]]), { tone: 0.15, dir: 45, edge: 2 }); } } }),
     boyYard: () => child(null, null, kid({ hair: 'fringe', hairTone: 0.85, nose: 4, eye: 1.8, browY: 67, smile: 1.4 }), { tone: 0.95, leg: 0.62, len: 40, headScale: 1.18, extra: q => patch(12, 50, 8)(q) }),
@@ -48,14 +53,15 @@
 
     /* Bulgaria: "a trembling mother with her baby in her arms, a circle of invading Turks around her" */
     bulgarMother: () => womanRig(null, null, head({ female: 1, hat: 'kerchief', hatTone: 0.9, hair: 'none', nose: 9, gaunt: 1, eye: 1.9, browY: 69, smile: -1.4 }), { tone: 0.62, w: 0.84, flounce: false, buttons: false, apron: 1, props: BABY }),
-    trooperA: () => give(trooper({}, { tone: 0.5 }), { held: B('pistolLow', { at: [0, -22], rot: 100 }), aim: F('pistol', { at: [2, -24], scale: 1.4 }), sweets: F('sweets', { at: [4, -26] }) }),
+    trooperA: () => give(trooper({}, { tone: 0.5 }), { held: B('pistolLow', { at: [0, -22], rot: 100 }), aim: F('pistol', { at: [2, -24], scale: 1.4 }), sweets: F('sweets', { at: [4, -26] }), hammer: F('hammer', { at: [2, -14], scale: 1.1 }) }),
     trooperB: () => give(trooper({ beard: 'full', beardTone: 0.08, fat: 7, nose: 13 }, { tone: 0.28, belly: 14 }), { rifle: F('rifle', { at: [2, -10], rot: -20 }) }),
     trooperC: () => give(trooper({ gaunt: 1, nose: 17, hook: 1 }, { tone: 0.66, leg: 1.04 }), { rifle: F('rifle', { at: [2, -10], rot: -20 }) }),
 
     /* Richard: six, then twelve, then three and twenty */
     richardTot: () => child(null, null, kid({ hair: 'wild', hairTone: 0.75, nose: 5, gaunt: 1, eye: 1.9, browY: 68, smile: -1 }), { tone: 1, leg: 0.6, len: 52, headScale: 1.16, extra: rags([-12, 60, 9], [14, 34, 8]) }),
     richardLad: () => child(null, null, kid({ hair: 'wild', hairTone: 0.6, nose: 8, gaunt: 1, eye: 1.7, browY: 66, frown: 1, smile: -1 }), { tone: 0.95, leg: 0.96, len: 44, headScale: 1.04, extra: rags([-12, 60, 9], [14, 34, 8], [2, 88, 7]) }),
-    richardWild: () => give(peasant(head({ hair: 'wild', hairTone: 0.4, beard: 'full', beardTone: 0.35, nose: 11, gaunt: 1, eye: 1.5, frown: 1 }), { tone: 0.9, len: 60, more: rags([-14, 62, 9], [14, 36, 8]) }), { club: F('stick', { at: [2, -14] }) }),
+    richardWild: () => { const { redHand, redCuff, soaked } = KT.BLOOD, r = peasant(head({ hair: 'wild', hairTone: 0.4, beard: 'full', beardTone: 0.35, nose: 11, gaunt: 1, eye: 1.5, frown: 1 }), { tone: 0.9, len: 60, more: rags([-14, 62, 9], [14, 36, 8]) });
+      return give(r, { club: F('stick', { at: [2, -14] }), redF: redHand(r, 'F', 3.6), redB: redHand(r, 'B', -3.9), cuffF: redCuff('F', 3.5, 14), shirt: soaked('torso', 1.3, [[[16, 74], [26, 40], 1.4], [[4, 44], [18, 20], 1.3], [[-8, 92], [9, 12]]], { seed: 9, folds: [[[10, 58], [14, 88]], [[20, 60], [22, 84]]] }) }); },
     shepherd: () => give(peasant(head({ hair: 'short', hairTone: 0.7, hat: 'cap', hatTone: 0.2, beard: 'full', beardTone: 0.75, nose: 13, fat: 8, frown: 1 }), { tone: 0.3, len: 88 }), { held: F('stick', { at: [2, -14] }), pail: F('dungPail', { at: [2, -22] }) }),
     shepherdB: () => peasant(head({ hair: 'short', hairTone: 0.3, hat: 'cap', hatTone: 0.6, beard: 'whiskers', beardTone: 0.4, nose: 12, fat: 9 }), { tone: 0.55, len: 84 }),
     alpFather: () => peasant(head({ hair: 'fringe', hairTone: 0.4, hat: 'cap', hatTone: 0.5, nose: 12, gaunt: 1, beard: 'goatee', beardTone: 0.3 }), { tone: 0.45, len: 74 }),
@@ -67,7 +73,7 @@
     genevaPastor: () => give(monk(head({ hair: 'parted', hairTone: 0.95, beard: 'whiskers', beardTone: 0.95, nose: 11, smile: 1.6, lid: 1, fat: 6 }), { tone: 0.34, leg: 1.0, belt: false, extra: q => q.piece(poly([[2, 124], [16, 120], [20, 88], [10, 92], [4, 88], [-4, 92]]), { tone: 1, dir: 90, edge: 2 }) }), { held: F('gospel', { at: [4, -24] }) }),
 
     /* "a peasant lashes a horse on the eyes" */
-    carterWhip: () => give(peasant(head({ hair: 'fringe', hairTone: 0.3, hat: 'cap', hatTone: 0.4, beard: 'full', beardTone: 0.3, nose: 12, frown: 1, fat: 5 }), { tone: 0.62, len: 80 }), { held: F('whipLong', { at: [2, -14], scale: 1.15 }) }),
+    carterWhip: () => give(peasant(head({ hair: 'fringe', hairTone: 0.3, hat: 'cap', hatTone: 0.4, beard: 'full', beardTone: 0.3, nose: 12, frown: 1, fat: 5 }), { tone: 0.62, len: 80 }), { held: F('whipLong', { at: [2, -14], scale: 1.15 }), crack: F('whipCrack', { at: [2, -14], scale: 1.15 }) }),
 
     /* "A well-educated, cultured gentleman and his wife", and a girl of seven */
     papa: () => give(gentleman(head({ hair: 'pomade', hairTone: 0.3, beard: 'whiskers', beardTone: 0.35, nose: 11, fat: 6, smile: 1.6, lid: 0.8 }), { tone: 0.25, belly: 10 }), { rod: F('birchRod', { at: [2, -16], scale: 0.9, rot: 180 }) }),

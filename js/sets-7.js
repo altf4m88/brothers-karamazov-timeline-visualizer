@@ -19,9 +19,10 @@
       icon(p, 4.6, 5.4, 1.9, 2.6); icon(p, 6.8, 6.1, 1.0, 1.4, { child: false }); mirror(p, -9.9, 4.1, 1.3, 2.0);
     }));
     f.push(put(-6.7, [-1.25, 0, 2.3, 5.6], p => { door(p, -1.25, 0, 2.3, 5.6, { tone: 0.5 }); p.piece(rect(-1.1, 2.9, 0.12, 0.5), { tone: 1, dir: 90, edge: 0.03 }); }, { id: 'ndoor', hinge: 1.05 }));
-    f.push(put(-5.4, [2.4, 0, 8.6, 5.4], p => { const r = seeded(7); for (let i = 0; i < 6; i++) { const x = 2.8 + i * 1.3, o = i % 2 ? 0.2 : 0; p.piece(poly([[x, 0], [x + 1.27, 0], [x + 1.27, 4.7 + 0.2 - o], [x, 4.7 + o]]), { tone: i % 2 ? 0.55 : 0.9, dir: i % 2 ? 70 : 100, puff: 0.1, edge: 0.05 }); for (let k = 0; k < 3; k++) leaf(p, x + 0.3 + r() * 0.4, 1.0 + k * 1.3, 0.6, 0.6 + r() * 1.8, { tone: 0.12 }); } }, { spot: '#e0473c', spotK: 0.9, from: 'right' }));
+    f.push(put(-5.4, [2.4, 0, 8.6, 5.4], p => { const r = seeded(7); for (let i = 0; i < 6; i++) { const x = 2.8 + i * 1.3, o = i % 2 ? 0.2 : 0; p.piece(poly([[x, 0], [x + 1.27, 0], [x + 1.27, 4.7 + 0.2 - o], [x, 4.7 + o]]), { tone: i % 2 ? 0.55 : 0.9, dir: i % 2 ? 70 : 100, puff: 0.1, edge: 0.05 }); for (let k = 0; k < 3; k++) leaf(p, x + 0.3 + r() * 0.4, 1.0 + k * 1.3, 0.6, 0.6 + r() * 1.8, { tone: 0.12 }); } }, { spot: '#8d3029', spotK: 0.9, from: 'right' }));
     f.push(put(-4.5, [3.2, 0, 4.0, 4.0], p => { table(p, 5.1, 0, 2.7, 2.05, { tone: 0.9 }); candlestick(p, 4.6, 2.12, 0.85); p.piece(blob([[5.45, 2.1, 1], [5.4, 2.5], [5.54, 2.75], [5.54, 3.1, 1], [5.72, 3.1, 1], [5.72, 2.75], [5.86, 2.5], [5.8, 2.1, 1]]), { tone: 0.55, dir: 90, puff: 0.12, edge: 0.04 }); }));
     f.push(flames([[4.6, 2.98, 1.1]], -4.45));
+    f.push(KT.BLOOD.pool('fpool', -1.5, -1.7, [4.0, 1.7], 41, { shine: 0.34, drops: 7 }), KT.BLOOD.drops('fdrops', [[-3.9, -2.3, 0.18], [-4.4, -2.9, 0.14], [-4.1, -1.7, 0.12], [0.9, -1.3, 0.16], [1.5, -1.7, 0.12]], 19)); // "The candle on the table brightly lighted up the blood"
     f.push(beamTop(8.6, 0.5));
     return { flats: f, floor: FL.wood(12, 0.6) };
   }

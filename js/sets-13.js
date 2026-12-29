@@ -94,6 +94,18 @@
     light([[0.12, 1.6], [0.1, 0.98]], 0.05); light([[1.62, 2.52], [1.42, 2.2]], 0.035); light([[1.8, 2.28], [1.62, 2.0]], 0.035); light([[1.34, 2.66], [1.5, 2.36], [1.72, 2.14]], 0.03); p.piece(oval(...q([[1.7, 2.12]])[0].slice(0, 2), 0.045 * s), { tone: 1, edge: 0.03 });
     light([[1.7, 2.12], [1.3, 1.9], [0.9, 1.92], [0.56, 2.06]], 0.03);
   }, { id, from: 'left' });
+  /* one that comes back, its head low; red: only what is on it */
+  const comesBack = (p, s, { tone = 0.95, red = false } = {}) => {
+    const q = (u, v, c) => [-u * s, v * s, c], B = a => blob(a.map(z => q(...z))), o = { tone, dir: 10, edge: 0.05 }, N = a => a.map(z => q(...z).slice(0, 2)), legs = { near: [[[0.6, 0.8], [0.78, 0.42], [1.04, 0.03]], [[-0.72, 0.86], [-0.6, 0.46], [-0.3, 0.03]]], far: [[[0.5, 0.8], [0.44, 0.42], [0.2, 0.08]], [[-0.84, 0.86], [-1.08, 0.46], [-1.36, 0.1]]] };
+    if (red) { const { ribbon, bead } = KT.BLOOD, r = seeded(44), T = { tone: 1, dir: 0 };
+      p.piece(B([[1.36, 0.93], [1.5, 0.89], [1.65, 0.79, 1], [1.56, 0.65], [1.4, 0.67], [1.24, 0.69], [1.16, 0.6, 1], [1.1, 0.71], [1.18, 0.78], [1.3, 0.8]]), T); p.piece(B([[0.94, 0.72], [0.88, 0.5, 1], [0.8, 0.62], [0.7, 0.46, 1], [0.66, 0.62], [0.74, 0.74]]), T);
+      for (const [a, b, c] of legs.near.concat([legs.far[0]])) p.piece(blob(ribbon(r, N([[b[0] * 0.8 + a[0] * 0.2, b[1] * 0.8 + a[1] * 0.2], b, [c[0], c[1] - 0.04]]), 0.15 * s, { rag: 0.7 })), T); for (const [x, y, k] of [[1.54, 0.5, 0.055], [1.42, 0.34, 0.045], [1.6, 0.2, 0.05]]) bead(p, ...q(x, y).slice(0, 2), k * s); p.line(open(N([[1.6, 0.74], [1.36, 0.75]])), 0.03 * s, 0); return; }
+    for (const l of legs.far) branch(p, N(l), 0.09 * s, 0.04 * s, { ...o, tone: tone * 0.8 }); p.line(open(N([[-0.9, 0.98], [-1.28, 0.86], [-1.56, 0.56]])), 0.075 * s, tone);
+    p.piece(B([[-1.02, 0.92], [-0.8, 1.16], [-0.2, 1.12], [0.4, 1.24], [0.78, 1.22], [1.08, 1.12], [1.34, 0.98], [1.64, 0.8, 1], [1.56, 0.67], [1.24, 0.72], [1.0, 0.78], [0.84, 0.7], [0.5, 0.6], [0, 0.8], [-0.5, 0.82], [-0.86, 0.66]]), { ...o, puff: 0.16 * s }); for (const l of legs.near) branch(p, N(l), 0.1 * s, 0.045 * s, o);
+    p.piece(B([[1.0, 1.14], [0.8, 0.98], [0.78, 0.74], [0.98, 0.84], [1.08, 1.0]]), { ...o, tone: tone * 0.45 }); p.cut(oval(...q(1.22, 0.98).slice(0, 2), 0.04 * s), { tone: 0 }); for (const x of [-0.5, -0.2, 0.1]) p.line(open(N([[x, 1.02], [x + 0.08, 0.86]])), 0.022 * s, 0.1); // its ribs
+  };
+  /* its paws have been in it: two or three prints on the ground, the toes towards its master */
+  const prints = (id, x, seed) => { const r = seeded(seed), p = new KT.Plate(x - 1, 0, 2, 1.5, 70); for (const [a, b] of [[-0.46, 1.06], [0.02, 0.4], [0.48, 1.0]]) { const c = x + a + (r() - 0.5) * 0.08; p.piece(blob(KT.BLOOD.spread(r, [c + 0.05, b], [0.24, 0.46], { rough: 0.9, n: 12 })), { tone: 1, dir: 90 }); for (const [u, v] of [[-0.12, 0.27], [-0.2, 0.1], [-0.2, -0.1], [-0.12, -0.27]]) p.piece(oval(c + u, b + v, 0.055, 0.085), { tone: 1, dir: 90 }); } return { p, z: -4.0, floor: 0.055, id, from: 'down', ...KT.BLOOD.INK, self: 0.7 }; };
   function hunt() {
     const f = [skyFlat('grey', { seed: 61 })], r = seeded(23);
     f.push(put(-11, [-14, 0, 28, 9], p => { hill(p, [[-14, 2.4], [-6, 3.0], [2, 2.2], [9, 2.8], [14, 2.2]], 0, { tone: 0.62 }); for (const [x, h] of [[1.4, 4.6], [3.8, 5.6], [5.6, 4.2], [8.4, 5.4], [10.6, 4.8]]) tree(p, x, h + 1.4, { lean: 0.2, tone: 0.5, r }); }, { self: 0.2 }));
@@ -108,6 +120,9 @@
     f.push(put(-4.2, [-1.8, -0.2, 3.6, 2.2], p => hound(p, 0, 0, 0.88, { tone: 0.95, run: false }), { id: 'fav', from: 'left' }));
     f.push(put(-3.3, [-0.5, -0.2, 1, 0.7], p => p.piece(blob([[-0.28, 0], [-0.22, 0.24], [0.04, 0.32], [0.28, 0.2], [0.3, 0]]), { tone: 1, dir: 20, puff: 0.12, edge: 0.05 }), { id: 'hstone', from: 'down' }));
     f.push(put(-6.4, [-16, 0, 32, 5], p => { const q = seeded(8); for (let i = 0; i < 26; i++) { const x = -15 + q() * 30, y = 0.3 + q() * 2.7, w = 2 + q() * 3; L(p, [[x - w, y], [x, y + 0.12], [x + w, y - 0.04]], 0.05 + q() * 0.07); } }, { id: 'fogA', self: 0.6, from: 'down' }), put(-2.8, [-16, 0, 32, 3.4], p => { const q = seeded(18); for (let i = 0; i < 13; i++) { const x = -15 + q() * 30, y = 0.1 + q() * 0.6, w = 1.6 + q() * 2.4; L(p, [[x - w, y], [x, y + 0.1], [x + w, y - 0.03]], 0.04 + q() * 0.05); } }, { id: 'fogB', self: 0.6, from: 'down' }));
+    /* what comes back out of the fog (V.4: "The hounds catch him") */
+    for (const [id, z, k, tone] of [['hbA', -3.16, 0.98, 0.96], ['hbB', -4.76, 0.92, 0.5]]) { const jog = { rate: 9, up: 0.07, phase: z, tip: 0.025 }; f.push(put(z, [-1.9, -0.2, 3.8, 1.8], p => comesBack(p, k, { tone }), { id, from: 'right', jog }), put(z + 0.02, [-1.9, -0.2, 3.8, 1.8], p => comesBack(p, k, { red: true }), { id: id + 'r', from: 'right', jog, ...KT.BLOOD.INK })); }
+    for (let i = 0; i < 6; i++) f.push(prints('paw' + i, 7.6 - i * 1.5, 70 + i));
     /* and then the table again */
     f.push(put(-3.0, [-17, -0.2, 34, 13], p => p.piece(rect(-17, -0.2, 34, 13), { tone: 0.03, dir: 0 }), { id: 'hblack', from: 'up' })); tea(f, 0, { z: -1.5, s: 1.08, from: 'down' });
     return { flats: f, floor: FL.grass(47) };
@@ -131,6 +146,12 @@
     f.push(put(-4.5, [-3.6, 0, 4.4, 2.2], p => { p.piece(rect(-3.6, 0, 4.4, 2.2), { tone: 0.03, dir: 0 }); for (let i = 0; i < 9; i++) L(p, [[-3.4 + i * 0.5, 0.1], [-3.4 + i * 0.5, 2.1]], 0.03, 0.25, 90); }, { id: 'plinthdark', from: 'down' }));
     f.push(put(-3.55, [-3.3, 0, 3.8, 2.3], p => { p.piece(rect(-3.12, 0.08, 3.44, 2.04), { tone: 0.92, dir: 45, puff: 0.12, edge: 0.07 }); p.line(rect(-2.8, 0.36, 2.8, 1.46), 0.06, 0); for (const [x, y] of [[-2.6, 0.55], [-0.2, 0.55], [-2.6, 1.64], [-0.2, 1.64]]) p.cut(oval(x, y, 0.08), { tone: 0 }); }, { id: 'slab', hinge: -3.12, from: 'down' }));
     f.push(put(-2.9, [-0.5, -0.4, 1, 11], p => { L(p, [[0, 0.1], [0, 10.6]], 0.07, 0.02, 90); L(p, [[0, 0.1], [0, 10.6]], 0.035, 1, 90); p.g.save(); p.g.scale(0.017, 0.017); KT.PROPS.ticket.draw(p); p.g.restore(); }, { id: 'tkt', self: 0.9 }));
+    /* "on the foundation of the unexpiated blood of a little victim": it comes out of the joints, and runs down (moves: s) */
+    [[-3.24, 1], [0.44, -1], [-5.2, 1], [2.2, -1], [-7.2, 1]].forEach(([x, m], i) => f.push(put(-3.57, [x - 0.8, -0.1, 1.6, 4.4], p => { const { spread, run } = KT.BLOOD, r = seeded(101 + i), T = { tone: 1, dir: 0 };
+      p.piece(blob(spread(r, [x + 0.03 * m, 2.09], [0.3 + r() * 0.16, 0.15], { rough: 1.4 })), T); p.piece(blob(spread(r, [x, 1.34 + r() * 0.2], [0.13, 0.36], { rough: 1.2 })), T);
+      for (const [u, y, l, w] of [[0.0, 2.14, 1.98, 0.17], [0.13, 2.08, 0.75 + r() * 0.5, 0.12], [-0.1, 2.08, 0.42 + r() * 0.3, 0.1], [0.07, 1.36, 1.22, 0.12], [-0.07, 1.3, 0.55 + r() * 0.4, 0.1]]) run(p, x + u * m, y, l, w, { sway: (r() - 0.5) * 0.8 });
+      p.piece(blob(spread(r, [x + 0.04 * m, 0.05], [0.56, 0.11], { rough: 1 })), T);
+    }, { id: 'drip' + i, from: 'down', grows: true, ...KT.BLOOD.INK }))); f.push(KT.BLOOD.pool('dpool', -1.4, -2.96, [7.0, 1.06], 107, { drops: 7 }));
     tea(f, 6.7); return { flats: f, floor: FL.road(41) };
   }
 
@@ -180,6 +201,7 @@
     f.push(put(-9.6, [-11.4, 2, 8, 6], p => { // the hill of the crosses, far off
       hill(p, [[-11.2, 2.4], [-9.2, 3.6], [-7.4, 4.1], [-5.6, 3.5], [-3.6, 2.4]], 2, { tone: 0.14, dir: 0 }); for (const [x, y, s] of [[-7.4, 3.9, 1.25], [-9.0, 3.5, 0.95], [-5.8, 3.4, 0.95]]) { p.piece(rect(x - 0.08 * s, y, 0.16 * s, 2.5 * s), { tone: 0.03, edge: 0.05 }); p.piece(rect(x - 0.72 * s, y + 1.8 * s, 1.44 * s, 0.15 * s), { tone: 0.03, edge: 0.05 }); } const x = -7.4, y = 4.35; p.piece(blob([[x - 0.12, y], [x - 0.15, y + 0.9], [x - 0.2, y + 1.5], [x + 0.2, y + 1.5], [x + 0.15, y + 0.9], [x + 0.12, y]]), { tone: 1, dir: 90, edge: 0.04 }); L(p, [[x - 0.86, y + 1.92], [x, y + 1.5], [x + 0.86, y + 1.92]], 0.13, 1); p.piece(oval(x + 0.07, y + 1.82, 0.17, 0.2), { tone: 1, edge: 0.04 });
     }, { id: 'crosses', self: 0.1, from: 'down' }));
+    f.push(put(-9.56, [-8.8, 3.9, 2.8, 2.8], p => { const { spread, paint } = KT.BLOOD, r = seeded(91), x = -7.4, y = 4.35; for (const m of [-1, 1]) paint(p, r, [[[[x + 0.84 * m, y + 1.96], [x + 0.8 * m, y + 1.8], [x + 0.81 * m, y + 1.56]], 0.13, 0.7]]); p.piece(blob(spread(r, [x + 0.1, y + 1.06], [0.14, 0.12], { rough: 1 })), { tone: 1 }); paint(p, r, [[[[x + 0.1, y + 1.06], [x + 0.08, y + 0.7], [x + 0.09, y + 0.34]], 0.11, 0.7], [[[x, y + 0.08], [x + 0.02, y - 0.1], [x, y - 0.34]], 0.16, 0.7], [[[x - 0.04, y + 1.98], [x + 0.08, y + 1.94], [x + 0.18, y + 1.96]], 0.07, 1]]); }, { id: 'wounds', from: 'down', ...KT.BLOOD.INK }));
     f.push(put(-9.55, [-10.4, 1.6, 6.4, 2.2], p => backs(p, -10, -4.6, 1.7, 13, seeded(5), { tone: 0.3, s: 0.52, up: 0.5 }), { id: 'jeer', from: 'down', jog: { rate: 3, up: 0.05 } }));
     f.push(put(-7.0, [-3.2, 0, 11, 9], p => { // the temple: the pinnacle stands out over the drop
       p.piece(poly([[0.4, 0], [7.6, 0], [7.6, 5.6], [0.4, 5.6]]), { tone: 0.9, dir: 0, edge: 0.07 }); const r = seeded(2); for (let i = 0; i < 10; i++) for (let j = 0; j < 7; j++) p.line(rect(0.4 + j * 1.04 - (i % 2) * 0.5, i * 0.56, 1.04, 0.56), 0.035, 0.15); for (let j = 0; j < 4; j++) p.piece(rect(1.0 + j * 1.7, 0.4, 0.62, 4.6), { tone: 1, dir: 90, puff: 0.2, edge: 0.06 }); p.piece(rect(-0.4, 5.4, 8.2, 0.5), { tone: 1, dir: 0, puff: 0.12, edge: 0.07 });

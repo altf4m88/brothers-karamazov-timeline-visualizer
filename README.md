@@ -33,6 +33,7 @@ Three.js and the typeface load from a CDN, so it needs a connection.
 | `js/engrave.js` | The engraving renderer |
 | `js/puppets.js`, `js/people*.js`, `js/poses.js` | The puppets, the cast and the poses |
 | `js/sets*.js` | The scenery (`sets-5.js`: the introductions) |
+| `js/blood.js` | Blood and wounds: the few cuts that every scene shares, for floors and for figures |
 | `js/cues*.js` | What happens in each scene, and the passages behind it (`cues-5.js`: the introductions, `cues-6.js`: the trial, `cues-7.js`: the Epilogue, `cues-8.js`: the author's own years, `cues-9.js`: Ivan's argument about God and his poem of the Grand Inquisitor, `cues-10.js`: the true stories that Ivan collects, `cues-11.js`: the women at the porch, love in action, and the stories Zosima tells from his life, `cues-12.js`: what he teaches) |
 | `js/stage.js` | Set changes, light, strings, camera, and the running of a scene. Also what happens when people touch: a cue lists each hold, kiss, blow and hand-over with its seconds and its exact place, and any other hand stops just before a neighbour |
 | `js/sound-paper.js`, `js/sound-score.js`, `js/sound.js` | The noises, drawn in code; when each one is heard, mostly read from the movements; and how they are mixed |

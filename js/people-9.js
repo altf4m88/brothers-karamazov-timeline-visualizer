@@ -33,6 +33,9 @@
   Object.assign(CAST, {
     /* as the prosecution tells it: a man with a pestle under the lighted window */
     dmitriShade: () => shadow(dmitriRig({ grip: true, props: { pestle: { ...PROPS.pestle, on: 'handF', at: [2, -18], z: 3.1, rot: 78 } } })),
+    /* and what he did at the fence, which both of the speakers show: two shadows, and the only colour is the blood and the handkerchief it goes into */
+    dmitriWipes: () => { const { kerchief, redHand } = KT.BLOOD, r = shadow(dmitriRig({ grip: true })), at = { at: [4, -22], scale: 1.15 }; return give(r, { clean: kerchief('wad', at), wad2: kerchief('wad', { ...at, part: 2 }), wad3: kerchief('wad', { ...at, part: 3 }), red: kerchief('hang', { at: [3, -26], rot: -86, scale: 1.3, part: 3 }) }); },
+    grigoryDown: () => give(shadow(CAST.grigory()), { red: KT.BLOOD.struck(5) }),
     /* the counsel for the defence, with Rakitin's pamphlet */
     fetyukovichBook: () => give(CAST.fetyukovich(), { pamphlet: F('pamphlet', { at: [4, -24], rot: 172 }) }),
     /* the usher, who carries things from the witnesses to the President */

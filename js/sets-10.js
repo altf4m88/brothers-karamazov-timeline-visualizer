@@ -91,20 +91,38 @@
   ];
 
   /* "On it lay Fyodor Pavlovitch's white silk dressing-gown, stained with blood; the fatal brass pestle ...; Mitya's shirt, with a blood-stained sleeve; his coat ...; the handkerchief itself, stiff with blood ...; the pistol ...; the envelope ..., the narrow pink ribbon" */
-  const proofs = () => [
-    put(-4.2, [-1.7, 0, 6.4, 3.0], p => {
-      table(p, 1.5, 0, 5.2, 1.6, { tone: 0.78 });
-      p.piece(blob([[-1.0, 1.7, 1], [-0.9, 2.1], [-0.2, 2.3], [0.5, 2.02], [0.66, 1.7, 1], [0.6, 1.0], [0.32, 0.44, 1], [-0.2, 0.7], [-0.7, 0.36, 1], [-1.02, 0.9]]), { tone: 1, dir: 84, puff: 0.26, edge: 0.07, folds: g => { g.lineWidth = 0.12; g.strokeStyle = '#000'; for (const x of [-0.7, -0.24, 0.26]) g.stroke(open([[x, 2.0], [x + 0.05, 0.7]])); } }); // the dressing-gown
-      p.piece(blob([[0.9, 1.7, 1], [0.86, 1.96], [1.3, 2.08], [1.9, 1.98], [2.0, 1.7, 1]]), { tone: 0.24, dir: 20, puff: 0.12, edge: 0.05 }); // the coat
-      p.piece(blob([[3.3, 1.7, 1], [3.34, 1.92], [3.7, 2.02], [4.1, 1.9], [4.18, 1.7, 1], [4.24, 1.1], [3.98, 0.8, 1], [3.8, 1.2]]), { tone: 1, dir: 70, puff: 0.12, edge: 0.05 }); // the shirt, one sleeve hanging
-      p.piece(poly([[2.3, 1.72], [3.1, 1.72], [3.06, 2.2], [2.26, 2.2]]), { tone: 0.95, dir: 0, edge: 0.05 }); p.line(open([[2.26, 2.2], [2.68, 1.94], [3.06, 2.2]]), 0.05); // the envelope, on edge
+  const proofs = () => { const { spread, run, pestle, DRY } = KT.BLOOD, S = 0.0128, YELLOW = '#dcc486';
+    const at = (p, x, y, s, turn, draw) => off(p, x, y, s, q => { q.g.rotate(turn); draw(q); });
+    /* the handkerchief: it has dried in the shape in which it was crushed, and stands by itself. [corners], light, direction of the cut */
+    const K = [[0.84, 1.68], [0.8, 1.9], [0.98, 2.04], [1.2, 1.94], [1.4, 2.1], [1.66, 1.98], [2.02, 2.2], [1.88, 1.86], [1.92, 1.6], [1.78, 1.2], [1.62, 0.66], [1.4, 1.02], [1.26, 1.24], [1.0, 0.98], [0.86, 1.3]], M = [1.16, 1.72], N = [1.54, 1.76], O = [1.5, 1.4];
+    const FOLDS = [[[K[0], K[1], K[2], M], 0.95, 20], [[K[2], K[3], M], 0.6, 120], [[K[3], K[4], N, M], 1, 70], [[K[4], K[5], N], 0.65, 30], [[K[5], K[6], K[7], N], 1, 150], [[K[7], K[8], K[9], O, N], 0.8, 100], [[M, N, O, K[12]], 1, 0], [[K[0], M, K[12], K[13], K[14]], 0.8, 70], [[O, K[9], K[10], K[11], K[12]], 1, 90]];
+    return [
+    put(-4.2, [-1.9, 0, 6.7, 3.0], p => {
+      table(p, 1.5, 0, 5.2, 1.6, { tone: 0.2 });
+      /* the dressing-gown, laid over the edge: sleeves, skirts, the quilted collar, the cord */
+      for (const m of [-1, 1]) p.piece(blob([[-0.34 + m * 0.5, 1.94], [-0.34 + m * 0.94, 1.6], [-0.34 + m * 1.18, 0.86, 1], [-0.34 + m * 0.78, 0.74, 1], [-0.34 + m * 0.6, 1.24], [-0.34 + m * 0.44, 1.5]]), { tone: 1, dir: 90 - m * 16, puff: 0.14, edge: 0.05 });
+      p.piece(blob([[-0.94, 1.78], [-0.66, 2.02], [-0.34, 2.12], [-0.02, 2.02], [0.26, 1.78], [0.28, 1.1], [0.42, 0.12, 1], [-0.34, 0.04], [-1.1, 0.12, 1], [-0.96, 1.1]]), { tone: 1, dir: 87, puff: 0.24, edge: 0.06, folds: g => { g.lineWidth = 0.08; g.strokeStyle = '#000'; for (const x of [-0.84, -0.6, -0.1, 0.12]) g.stroke(open([[x, 0.9], [x + (x + 0.34) * 0.24, 0.1]])); } });
+      p.piece(blob([[-0.56, 2.04, 1], [-0.34, 2.1], [-0.12, 2.04, 1], [-0.34, 1.34, 1]]), { tone: 0.06, edge: 0.04 });
+      for (const m of [-1, 1]) { p.piece(blob([[-0.34 + m * 0.22, 2.08, 1], [-0.34 + m * 0.42, 2.04, 1], [-0.34 + m * 0.36, 1.6], [-0.34 + m * 0.16, 1.02], [-0.34 + m * 0.04, 0.96, 1], [-0.34 + m * 0.02, 1.34, 1], [-0.34 + m * 0.16, 1.7]]), { tone: 0.82, dir: 0, puff: 0.06, edge: 0.045 }); for (let i = 0; i < 4; i++) p.line(open([[-0.34 + m * (0.2 - i * 0.03), 1.94 - i * 0.2], [-0.34 + m * (0.38 - i * 0.05), 1.84 - i * 0.2]]), 0.022); }
+      p.line(open([[-0.34, 0.96], [-0.3, 0.1]]), 0.04); p.line(open([[-0.95, 1.02], [-0.34, 0.92], [0.28, 1.02]]), 0.1, 0); p.line(open([[-0.95, 1.02], [-0.34, 0.92], [0.28, 1.02]]), 0.06, 1, 0); for (const [x, y] of [[-0.2, 0.42], [-0.1, 0.52]]) { p.line(open([[-0.32, 0.92], [x - 0.04, 0.7], [x, y]]), 0.05, 1, 90); p.piece(blob([[x - 0.05, y + 0.02], [x + 0.05, y + 0.02], [x + 0.08, y - 0.18, 1], [x - 0.08, y - 0.18, 1]]), { tone: 0.7, dir: 90, edge: 0.03 }); }
+      /* the envelope, torn open */
+      p.piece(poly([[2.98, 1.7], [3.7, 1.7], [3.74, 2.26], [3.52, 2.18], [3.36, 2.34], [3.2, 2.2], [2.94, 2.3]]), { tone: 1, dir: 0, edge: 0.05 }); p.line(open([[2.96, 1.74], [3.34, 2.04], [3.7, 1.74]]), 0.04);
+      /* the shirt, one sleeve hanging */
+      p.piece(blob([[3.42, 1.68, 1], [3.5, 1.86], [3.8, 1.94], [4.16, 1.84], [4.24, 1.66, 1]]), { tone: 1, dir: 10, puff: 0.08, edge: 0.05 }); p.piece(blob([[3.62, 1.7, 1], [4.12, 1.7, 1], [4.16, 1.1], [4.1, 0.62, 1], [3.7, 0.58, 1], [3.66, 1.1]]), { tone: 1, dir: 84, puff: 0.12, edge: 0.05 }); p.line(open([[3.69, 0.8], [4.12, 0.84]]), 0.04); for (const y of [0.9, 1.3]) p.line(open([[3.8, y], [3.84, y + 0.28]]), 0.04);
     }, { id: 'cproof' }),
-    put(-4.16, [-1.4, 0.2, 6.0, 2.4], p => { const r = seeded(83), stain = (x, y, w, h, n = 9) => { const pts = []; for (let i = 0; i < n; i++) { const a = i / n * 6.283, k = 0.62 + r() * 0.55; pts.push([x + Math.cos(a) * w * k, y + Math.sin(a) * h * k]); } p.piece(blob(pts), { tone: 1, dir: 30, edge: 0.02 }); };
-      stain(-0.34, 1.6, 0.36, 0.22, 13); stain(-0.12, 1.42, 0.2, 0.2, 9); stain(-0.5, 1.34, 0.05, 0.28, 7); stain(0.24, 1.22, 0.08, 0.1, 7); for (let i = 0; i < 9; i++) stain(-0.75 + r() * 1.0, 0.75 + r() * 0.75, 0.035 + r() * 0.03, 0.04 + r() * 0.04, 6);
-      stain(4.04, 1.02, 0.11, 0.2); stain(4.1, 1.32, 0.05, 0.07, 6); stain(1.62, 1.86, 0.1, 0.06, 7); }, { id: 'cblood', spot: '#b8262c', spotK: 1, self: 0.35 }),
-    put(-4.12, [0.9, 1.4, 2.0, 1.2], p => off(p, 1.05, 2.12, 0.78, p => { p.g.rotate(-0.08); p.piece(blob([[-0.1, -0.12], [0.9, -0.09], [1.0, -0.2, 1], [1.5, -0.2, 1], [1.5, 0.24, 1], [1.0, 0.24, 1], [0.9, 0.12], [-0.1, 0.14]]), { tone: 1, dir: 0, edge: 0.06 }); }), { id: 'cbrass', spot: '#e2b04c', spotK: 1, self: 0.3 }), // the pestle
-    put(-4.1, [2.0, 1.4, 1.6, 0.9], p => p.line(open([[2.34, 1.8], [2.6, 1.72], [2.84, 1.84], [3.14, 1.7], [3.3, 1.78]]), 0.08, 1, 0), { id: 'cpink', spot: '#f0688e', spotK: 1, self: 0.5 }),
-  ];
+    put(-4.17, [1.7, 0.1, 1.7, 1.8], p => { p.piece(blob([[2.04, 1.68, 1], [2.96, 1.68, 1], [3.04, 1.0], [3.16, 0.3, 1], [2.62, 0.22], [2.02, 0.3, 1], [2.1, 1.0]]), { tone: 0.8, dir: 88, puff: 0.16, edge: 0.05, folds: g => { g.lineWidth = 0.1; g.strokeStyle = '#000'; for (const x of [2.3, 2.58, 2.86]) g.stroke(open([[x, 1.3], [x, 0.3]])); } }); p.piece(blob([[2.0, 1.68, 1], [2.26, 1.68, 1], [2.2, 1.1], [2.06, 0.6, 1], [1.84, 0.66, 1], [1.92, 1.16]]), { tone: 0.62, dir: 84, puff: 0.08, edge: 0.05 }); for (const y of [1.44, 1.18, 0.92]) p.piece(oval(2.62, y, 0.05), { tone: 1, edge: 0.025 }); }, { id: 'ccoat', spot: '#ff7a3a', spotK: 0.9 }), // the coat in which he was taken
+    put(-4.13, [1.7, 1.4, 2.0, 1.0], p => at(p, 2.7, 1.88, S, -1.65, q => KT.PROPS.pestle.draw(q)), { id: 'cbrass', spot: '#e2b04c', spotK: 1, self: 0.3 }), // the pestle
+    put(-4.12, [0.6, 0.6, 1.6, 1.9], p => { for (const [f, tone, dir] of FOLDS) p.piece(poly(f), { tone, dir, puff: 0.05, edge: 0 }); p.line(poly(K), 0.05, 0); p.line(open([[1.45, 1.06], [1.61, 0.8], [1.72, 1.18]]), 0.022); p.line(open([[0.92, 1.3], [1.02, 1.08], [1.2, 1.24]]), 0.022); p.line(open([[1.72, 2.0], [1.93, 2.12], [1.83, 1.9]]), 0.022); }, { id: 'ckerch', spot: YELLOW, spotK: 1, self: 0.3 }), // "the handkerchief itself, stiff with blood and by now quite yellow"
+    put(-4.1, [2.7, 1.0, 1.3, 1.2], p => { p.line(open([[2.94, 1.94], [3.3, 1.86], [3.52, 1.98], [3.74, 1.9]]), 0.07, 1, 0); for (const l of [[[3.24, 1.88], [3.2, 1.6], [3.3, 1.36], [3.22, 1.12]], [[3.3, 1.88], [3.42, 1.62], [3.38, 1.4], [3.5, 1.24]]]) p.line(open(l), 0.07, 1, 90); }, { id: 'cpink', spot: '#f0688e', spotK: 1, self: 0.5 }),
+    /* and the blood on all of it, two months old */
+    put(-4.08, [-1.7, 0.2, 6.2, 2.4], p => { const r = seeded(83), patch = (c, d, rough = 1.2, n = 34) => p.piece(blob(spread(r, c, d, { rough, n })), { tone: 0.95, dir: 84, puff: 0.04 });
+      patch([-0.66, 1.62], [0.66, 0.74], 1.4); patch([-0.04, 1.74], [0.4, 0.42], 1.3); patch([-0.62, 1.14], [0.34, 0.5], 1.4); run(p, -0.78, 1.2, 0.66, 0.07); run(p, -0.56, 1.0, 0.36, 0.06); run(p, 0.02, 1.62, 0.52, 0.06); for (const [x, y, s] of [[-1.24, 1.3, 0.12], [-0.5, 0.42, 0.09], [0.12, 0.8, 0.1], [-0.9, 0.36, 0.07], [0.5, 1.2, 0.1], [-1.2, 1.06, 0.07]]) patch([x, y], [s, s * 1.3], 0.8, 10); // the gown
+      patch([1.36, 1.66], [0.72, 0.5], 1.5); patch([1.56, 1.24], [0.26, 0.5], 1.4); patch([1.02, 1.42], [0.2, 0.42], 1.3, 18); patch([1.72, 1.8], [0.2, 0.2], 1.2, 14); // the handkerchief
+      patch([2.76, 0.74], [0.4, 0.58], 1.4); patch([2.94, 1.1], [0.18, 0.2], 1, 14); patch([2.5, 0.46], [0.12, 0.14], 1, 12); // the coat, over the pocket
+      patch([3.9, 0.7], [0.42, 0.26], 1.3); patch([3.82, 1.0], [0.14, 0.2], 1, 12); // the cuff
+      at(p, 2.7, 1.88, S, -1.65, pestle); }, { id: 'cblood', spot: DRY, spotK: 1, self: 0.55 }),
+    put(-4.07, [0.8, 1.2, 1.3, 1.2], p => { for (const l of [[K[3], M, K[12]], [K[5], N, O], [N, K[7]], [K[0], M]]) p.line(poly(l.concat([...l].reverse())), 0.02, 0); }, { id: 'ccrease' }),
+  ]; };
   const desk = (z, x, m, id) => put(z, [x - 1.1, 0, 2.2, 2.6], p => { p.piece(rect(x - 0.78, 0, 1.56, 1.6), { tone: 0.7, dir: 90, puff: 0.16, edge: 0.06 }); p.piece(rect(x - 0.56, 0.3, 1.12, 1.0), { tone: 0.5, dir: 90, puff: 0.1, edge: 0.05 }); p.piece(rect(x - 0.9, 1.58, 1.8, 0.17), { tone: 1, dir: 0, edge: 0.05 }); p.piece(poly([[x - 0.5 * m, 1.76], [x + 0.36 * m, 1.76], [x + 0.42 * m, 1.98], [x - 0.42 * m, 1.98]]), { tone: 1, dir: 0, edge: 0.04 }); p.line(open([[x + 0.6 * m, 1.76], [x + 0.72 * m, 2.24]]), 0.05, 1, 80); }, { id });
   /* the dock: a bench behind a rail */
   const dock = () => [put(-3.8, [5.6, 0, 5.0, 2.8], p => { p.piece(rect(5.9, 1.12, 4.4, 0.24), { tone: 0.95, dir: 0, puff: 0.08, edge: 0.05 }); p.piece(rect(5.9, 1.36, 4.4, 1.1), { tone: 0.6, dir: 90, puff: 0.1, edge: 0.05 }); for (const x of [6.0, 9.9]) p.piece(rect(x, 0, 0.24, 1.2), { tone: 0.7, dir: 90, edge: 0.05 }); }, { id: 'cdbench' }), put(-2.95, [5.3, 0, 5.6, 2.2], p => balusters(p, 5.6, 10.6, 0, 1.55, 0.85, 0.52), { id: 'cdock' })];
@@ -130,6 +148,11 @@
       logs(p, -0.6, G, 7.0, 4.0, { size: 0.44, tone: 0.62, r: seeded(3) }); p.piece(poly([[-1.1, 9.3], [6.4, 9.3], [6.4, 11.6], [0.2, 11.6]]), { tone: 0.42, dir: 60, puff: 0.2, edge: 0.06 }); p.piece(rect(-1.1, 9.2, 7.4, 0.24), { tone: 0.95, dir: 0, puff: 0.08, edge: 0.05 });
       p.piece(rect(0.5, 6.3, 2.9, 2.5), { tone: 0.95, dir: 90, edge: 0.06 }); p.piece(rect(0.24, 6.14, 3.4, 0.24), { tone: 1, dir: 0, edge: 0.05 }); p.piece(blob([[-5, 4.6, 1], [-5, G + 0.05, 1], [0, G + 0.14], [6.2, G, 1], [6.2, 4.6, 1]]), { tone: 0.4, dir: 4, edge: 0.05 });
     }, { id: 'vdeedB' }), put(-10.76, [0.7, 6.4, 2.6, 2.4], p => { p.piece(rect(0.74, 6.44, 2.42, 2.24), { tone: 1, dir: 90 }); p.piece(rect(1.92, 6.44, 0.07, 2.24), { tone: 0.03 }); p.piece(rect(0.74, 7.9, 2.42, 0.07), { tone: 0.03 }); }, { id: 'vdeedC', self: 0.95, spot: '#ffc45a', spotK: 0.8 })],
+    /* the man at the fence, and what was done with a handkerchief: the prosecutor and the defence show the jury the same picture */
+    garden: () => [nightSky('vgardA'), put(-10.9, V, p => { const r = seeded(23); off(p, 4.0, G, 0.72, q => tree(q, 0, 7, { lean: -0.5, tone: 0.8, r: seeded(5) })); off(p, -4.4, G, 0.6, q => tree(q, 0, 7, { lean: 0.4, tone: 0.7, r: seeded(8) }));
+      for (let x = -5; x < 6.2; x += 0.62) p.piece(poly([[x, G], [x + 0.56, G], [x + 0.56, G + 2.6 + r() * 0.16], [x + 0.28, G + 2.94], [x, G + 2.6 + r() * 0.16]]), { tone: 0.55 + r() * 0.3, dir: 90, puff: 0.12, edge: 0.05 }); for (const y of [0.8, 2.0]) p.piece(rect(-5, G + y, 11.2, 0.15), { tone: 0.95, dir: 0, edge: 0.04 });
+      p.piece(blob([[-5, 4.6, 1], [-5, G + 0.2, 1], [-1, G + 0.12], [3, G + 0.2], [6.2, G + 0.12, 1], [6.2, 4.6, 1]]), { tone: 0.62, dir: 3, edge: 0.05 }); for (let i = 0; i < 16; i++) { const x = -4.6 + i * 0.68 + r() * 0.3; for (const d of [-0.1, 0, 0.1]) p.line(open([[x, G + 0.1], [x + d, G + 0.42 + r() * 0.16]]), 0.035, 0.03); } }, { id: 'vgardB', self: 0.1 }),
+      put(-10.5, [-2.4, 5.0, 3.6, 1.0], p => { const r = seeded(12), { spread } = KT.BLOOD; p.piece(blob(spread(r, [-0.5, 5.5], [2.0, 0.34], { rough: 1 })), { tone: 1, dir: 0 }); p.piece(blob(spread(r, [0.8, 5.42], [0.5, 0.14], { rough: 1 })), { tone: 1, dir: 0 }); }, { id: 'vgardC', spot: KT.BLOOD.FRESH, spotK: 1, self: 0.62 })],
     /* the open door that old Grigory saw, or thinks he saw */
     door: () => [nightSky('vdoorA'), put(-10.9, V, p => {
       off(p, 3.7, G, 0.7, q => tree(q, 0, 7, { lean: -0.4, tone: 0.85, r: seeded(5) }));
@@ -194,7 +217,7 @@
   const tail = () => put(-4.05, [-2.6, 0, 3.0, 4.0], p => { p.line(open([[-0.8, 0.5], [-1.3, 0.9], [-1.5, 1.7], [-1.16, 2.4], [-1.34, 3.0]]), 0.26, 0.03); p.line(open([[-0.8, 0.5], [-1.3, 0.9], [-1.5, 1.7], [-1.16, 2.4], [-1.34, 3.0]]), 0.16, 0.95, 60); }, { id: 'ctail', self: 0.45, spot: '#b58a5a', spotK: 0.8 });
 
   KT.COURT = { wall: ['cwall', 'cwallL', 'cwallR', 'cdrapeL', 'cdrapeR', 'ctsar', 'cpelmet', 'cladiesB', 'cladies', 'clorg', 'chank', 'cgallery', 'clawyers', 'cpart', 'cclock', 'chour', 'cmin'],
-    pics: { deed: ['vdeedA', 'vdeedB', 'vdeedC'], door: ['vdoorA', 'vdoorB', 'vdoorC', 'vdoorD'], heaven: ['vheavA', 'vheavL', 'vheavR', 'vheavB'], yard: ['vyardA', 'vyardB'], study: ['vstudyA', 'vstudyB'], road: ['vroadA', 'vroadB'], room: ['vroomA', 'vroomD', 'vroomT'], salon: ['vsalonA'], bill: ['vbillA'], bedroom: ['vbedA', 'vbedB', 'vbedC', 'vbedE'] } };
+    pics: { deed: ['vdeedA', 'vdeedB', 'vdeedC'], garden: ['vgardA', 'vgardB', 'vgardC'], door: ['vdoorA', 'vdoorB', 'vdoorC', 'vdoorD'], heaven: ['vheavA', 'vheavL', 'vheavR', 'vheavB'], yard: ['vyardA', 'vyardB'], study: ['vstudyA', 'vstudyB'], road: ['vroadA', 'vroadB'], room: ['vroomA', 'vroomD', 'vroomT'], salon: ['vsalonA'], bill: ['vbillA'], bedroom: ['vbedA', 'vbedB', 'vbedC', 'vbedE'] } };
 
   function courtroom({ hour = 'morning', time = [10, 0], pics = [], seats = [-8.6, -7.1, -5.6, 1.9], carriages = false, gap = false, foreman = true, binding = false, devil = false } = {}) {
     const f = [];

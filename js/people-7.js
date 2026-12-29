@@ -56,7 +56,9 @@
     kolyaHome: () => { const r = CAST.kolya(); return give(r, held('cannon', { at: [6, -26], z: 4, spot: BRONZE }), { whistle: held('whistleBit', { at: [2, -28], z: 4 }).held }); },
     kolyaWhistle: () => { const r = CAST.kolya(); return give(r, { whistle: held('whistleBit', { at: [2, -28], z: 4 }).held }); },
     /* in the spring and in September: a school jacket, no fur */
-    kolyaSchool: () => over(child(null, null, kolyaHead({ hat: 'cap', hatTone: 0.35, smile: -0.3 }), { tone: 0.5, leg: 0.88, len: 34 }), 'torso', p => { blouse(p); strapped(p); }),
+    kolyaSchool: () => { const { spread, run, WORN } = KT.BLOOD, { seeded } = KT; return give(over(child(null, null, kolyaHead({ hat: 'cap', hatTone: 0.35, smile: -0.3 }), { tone: 0.5, leg: 0.88, len: 34 }), 'torso', p => { blouse(p); strapped(p); }), {
+      stab: { on: 'thF', at: [0, 0], z: -1.9, ...WORN, box: [-34, -130, 68, 150], draw(p) { const r = seeded(81); p.piece(blob(spread(r, [8, -58], [20, 17], { rough: 1.4 })), { tone: 1, dir: 80 }); p.line(open([[2, -57], [14, -60]]), 2.2, 0); run(p, 7, -62, 34, 5); run(p, 13, -62, 20, 4); } },
+      trick: { on: 'shF', at: [0, 0], z: -2.1, ...WORN, box: [-34, -124, 92, 146], draw(p) { run(p, 5, 2, 40, 5); run(p, 11, 0, 18, 3.6); } } }); },
     /* "He was the same sort of shaggy dog": hungry, and nobody's */
     /* "putting a tempting morsel of meat just on his nose" (X.5) */
     perezvonTrick: () => { const r = CAST.perezvon(); return give(r, { held: { ...PROPS.meat, on: 'head', at: [52, 36], z: 3 } }); },

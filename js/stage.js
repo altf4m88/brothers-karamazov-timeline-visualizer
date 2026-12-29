@@ -25,9 +25,9 @@
       const m = new THREE.Mesh(g, KT.plateMaterial(THREE, lights, p, { freq: f.freq ?? lineFreq(z), self: f.self, curve: f.curve ?? 3.2, bump: 6, spot: f.spot, spotK: f.spotK, rim: 0.7, seed: (z * 13.7) % 17 }));
       const node = new THREE.Group();
       node.add(m);
-      if (f.floor !== undefined) { m.rotation.x = -Math.PI / 2; m.position.set(p.x0 + p.w / 2, f.floor, z + p.h / 2); }
+      if (f.floor !== undefined) { m.rotation.x = -Math.PI / 2; m.position.set(p.x0 + p.w / 2 + (f.shift || 0), f.floor, z + p.h / 2); }
       else { const k = f.scale || 1; m.scale.setScalar(k); m.position.set((p.x0 + p.w / 2) * k + (f.shift || 0), (p.y0 + p.h / 2) * k, z); }
-      node.userData = { from: f.from, z, id: f.id, drift: f.drift, jog: f.jog, near: f.near, mesh: m, home: m.position.clone(), plate: p, k: f.scale || 1, hinge: f.hinge === undefined ? undefined : f.hinge * (f.scale || 1) + (f.shift || 0) };
+      node.userData = { from: f.from, z, id: f.id, drift: f.drift, jog: f.jog, near: f.near, grows: f.grows, mesh: m, home: m.position.clone(), plate: p, k: f.scale || 1, hinge: f.hinge === undefined ? undefined : f.hinge * (f.scale || 1) + (f.shift || 0) };
       return node;
     }
     /* What reaches the end of the stage goes on, mirrored, beyond it: on a wide screen or with the view turned aside one would otherwise see past it. Not where a neighbour stands already. */
@@ -67,9 +67,9 @@
     }
 
     const JUMP = 0.045; // two keys closer together than this are a jump: nothing is ever drawn half-way between the two places
-    const track = (keys, time) => { // [[seconds, {x, y, r, w}], ...]; w: width of a door that turns on its hinge, 1 shut, 0 edge-on
+    const track = (keys, time) => { // [[seconds, {x, y, r, w, s}], ...]; w: width of a door that turns on its hinge, 1 shut, 0 edge-on; s: size of something that spreads from the middle of its plate (grows: true)
       if (time <= keys[0][0]) return keys[0][1];
-      for (let i = 1; i < keys.length; i++) if (time < keys[i][0]) { const d = keys[i][0] - keys[i - 1][0], k = d < JUMP ? 0 : ease((time - keys[i - 1][0]) / d), a = keys[i - 1][1], b = keys[i][1], o = {}; for (const n of ['x', 'y', 'r']) o[n] = lerp(a[n] || 0, b[n] || 0, k); o.w = lerp(a.w ?? 1, b.w ?? 1, k); return o; }
+      for (let i = 1; i < keys.length; i++) if (time < keys[i][0]) { const d = keys[i][0] - keys[i - 1][0], k = d < JUMP ? 0 : ease((time - keys[i - 1][0]) / d), a = keys[i - 1][1], b = keys[i][1], o = {}; for (const n of ['x', 'y', 'r']) o[n] = lerp(a[n] || 0, b[n] || 0, k); o.w = lerp(a.w ?? 1, b.w ?? 1, k); o.s = lerp(a.s ?? 1, b.s ?? 1, k); return o; }
       return keys[keys.length - 1][1];
     };
     const upTo = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
@@ -85,7 +85,7 @@
         if (u.jog) { const p = go * u.jog.rate + (u.jog.phase || 0); y += Math.abs(Math.sin(p)) * u.jog.up * run; r += Math.sin(p * 2) * (u.jog.tip || 0) * run; }
         const w = m.w ?? 1, hx = u.hinge ?? u.home.x;
         if (u.sides) for (const c of u.sides) c.visible = Math.abs(x + n.position.x) < 6;
-        u.mesh.position.set(hx + (u.home.x - hx) * w + x, u.home.y + y, u.home.z); u.mesh.rotation.z = r; if (u.hinge !== undefined) u.mesh.scale.x = u.k * w;
+        u.mesh.position.set(hx + (u.home.x - hx) * w + x, u.home.y + y, u.home.z); u.mesh.rotation.z = r; if (u.hinge !== undefined) u.mesh.scale.x = u.k * w; if (u.grows) { const q = m.s ?? 1; u.mesh.visible = q > 0.01; u.mesh.scale.setScalar(u.k * Math.max(0.01, q)); }
       }
     }
 
@@ -293,7 +293,7 @@
     function keepApart() {
       if (KT.CUES[state.id].apart === false) return;
       const at = (a, node, x, y) => { a.puppet.nodes[node].localToWorld(v.set(x, y, 0)); return [v.x, v.y]; }, soft = t => ease(Math.max(0, Math.min(1, t)));
-      const all = actors.filter(a => a.on && !a.cue.carry && a.puppet.nodes.torso && a.puppet.nodes.head);
+      const all = actors.filter(a => a.on && !a.cue.carry && a.puppet.nodes.torso && a.puppet.nodes.head && a.puppet.def.rig !== 'beast');
       for (const a of all) a.puppet.group.updateMatrixWorld(true);
       const bodies = all.map(b => ({ b, hip: at(b, 'torso', 0, 0), neck: at(b, 'torso', 0, 1.1), head: at(b, 'head', 0.03, 0.45), s: b.cue.size, dir: facing(b), z: b.puppet.group.position.z }));
       for (const me of bodies) for (const part of ['F', 'B']) {
@@ -338,7 +338,7 @@
       if (cur && cur !== s) { if (old) placeSet(old, 0, true); old = cur; setOut = 1; } else if (cur === s) old = null;
       cur = s; state.id = id; steps = KT.steps(id); state.time = state.run = state.step = state.read = rate = setIn = lower = 0; state.held = still;
       at ??= instant && !shut ? cue.length : still ? picture(0) : 0; instant ||= still || shut; // behind the closed curtain the scene is simply set, ready to start
-      for (const { userData: u } of s.nodes) if (u.mesh) { u.mesh.position.copy(u.home); u.mesh.rotation.z = 0; if (u.hinge !== undefined) u.mesh.scale.x = u.k; if (u.sides) for (const c of u.sides) c.visible = true; } // nothing stays where another scene in the same set has moved it
+      for (const { userData: u } of s.nodes) if (u.mesh) { u.mesh.position.copy(u.home); u.mesh.rotation.z = 0; if (u.hinge !== undefined) u.mesh.scale.x = u.k; if (u.grows) { u.mesh.visible = true; u.mesh.scale.setScalar(u.k); } if (u.sides) for (const c of u.sides) c.visible = true; } // nothing stays where another scene in the same set has moved it
       cast(cue);
       if (instant) { if (old) { placeSet(old, 0, true); old = null; } setIn = lower = 1; state.time = state.run = at; while (state.step < steps.length - 1 && at >= steps[state.step].end) state.step++; STR.forEach(q => { q.amt = actors.some(a => a.id === q.id) ? 1 : 0; }); }
       placeSet(s, setIn);
