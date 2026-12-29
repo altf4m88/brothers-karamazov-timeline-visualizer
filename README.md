@@ -12,7 +12,7 @@ The timeline of Dostoevsky's *The Brothers Karamazov* as a paper theatre in the 
 - **Debate**: ten questions. For each, what Ivan says, what Zosima says, and what Alyosha does, with the scenes in which they do it. The scenes that belong to a question also name it under “More about this scene”.
 - **Show up to Book …**: scenes from later chapters stay behind the curtain.
 - **The warning**: before the seven darkest of the stories that Ivan tells his brother (Book V, chapter 4) the curtain closes, and you can skip them. Next, Previous and the tour then pass them over too, until you choose to see them.
-- **Tour** and **Sound**: play the whole novel through, with wind, fire and the rustle of paper. The sounds are generated in the browser.
+- **Tour** and **Sound**: play the whole novel through, with wind, fire and the rustle of paper. The wind is generated in the browser; paper, fire and the rest are recordings in the public domain, listed in [snd/SOURCES.md](snd/SOURCES.md). They are loaded only once Sound is switched on.
 
 ## Running it
 
@@ -37,7 +37,8 @@ Three.js and the typeface load from a CDN, so it needs a connection.
 | `js/blood.js` | Blood and wounds: the few cuts that every scene shares, for floors and for figures |
 | `js/cues*.js` | What happens in each scene, and the passages behind it (`cues-5.js`: the introductions, `cues-6.js`: the trial, `cues-7.js`: the Epilogue, `cues-8.js`: the author's own years, `cues-9.js`: Ivan's argument about God and his poem of the Grand Inquisitor, `cues-10.js`: the true stories that Ivan collects, `cues-11.js`: the women at the porch, love in action, and the stories Zosima tells from his life, `cues-12.js`: what he teaches, `cues-13.js`: Dmitri's confession in the summer-house, and the insect in the Karamazovs) |
 | `js/stage.js` | Set changes, light, strings, camera, and the running of a scene. Also what happens when people touch: a cue lists each hold, kiss, blow and hand-over with its seconds and its exact place, and any other hand stops just before a neighbour |
-| `js/sound-paper.js`, `js/sound-score.js`, `js/sound.js` | The noises, drawn in code; when each one is heard, mostly read from the movements; and how they are mixed |
+| `js/sound-paper.js`, `js/sound-score.js`, `js/sound.js` | The noises: the wind, drawn in code, and where each take begins in the recordings; when each one is heard, mostly read from the movements; and how they are mixed |
+| `snd/` | The recordings of paper, card, fire and rain, and [where they come from](snd/SOURCES.md) |
 | `js/ui.js` | The captions, chart, search, debate, bookmark and tour |
 | `js/names.js` | The names over the puppets and the People room |
 | `img/` | The small pictures and portraits, rendered from the stage |
