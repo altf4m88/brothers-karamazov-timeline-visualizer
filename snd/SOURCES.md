@@ -4,20 +4,51 @@ Every recording in this folder is in the public domain under [CC0 1.0](https://c
 
 The wind is not among them: it is drawn in code, in `js/sound-paper.js`.
 
-What was done to the recordings: the parts named below were cut out and mixed to mono, clicks were softened, the highest notes taken down and the ends faded; large sheets and doors were made up to a third slower, so that they sound bigger. The takes were set to equal loudness and stored one after another as MP3. Every file of takes starts with a short click that is never heard: the page counts the seconds from it. Where each take begins is written in `TAKES` in `js/sound-paper.js`.
+What was done to the recordings: the parts named below were cut out and mixed to mono, clicks were softened, the highest notes taken down, the noise of the room between the takes removed and the ends faded; large sheets and doors were made up to a third slower, so that they sound bigger, and so were the pistol, the pestle and the hand bell. The takes were set to equal loudness and stored one after another as MP3. Every file of takes starts with a short click that is never heard: the page counts the seconds from it. Which part of a file belongs to which noise is written in `js/sound-paper.js`.
 
+## `step.mp3`: people of paper
+
+| Noise | Recording | Recorded by | Licence | Part used, in seconds |
+| --- | --- | --- | --- | --- |
+| `step`: a foot comes down | [footsteps on paper](https://freesound.org/people/Spaghetto87/sounds/731480/) | Spaghetto87 | CC0 1.0 | 0.24 to 0.62, 0.86 to 1.24, 1.5 to 1.86, 2.26 to 2.6, 2.96 to 3.34, 3.78 to 4.22, 4.66 to 5.14, 5.56 to 6, 6.32 to 6.78, 0.56 to 0.9, 1.2 to 1.54, 1.8 to 2.24, 3.32 to 3.62, 4.2 to 4.5, 5.1 to 5.56, 6.8 to 7.2 |
+|  | [Page Turn](https://freesound.org/people/IENBA/sounds/656546/) | IENBA | CC0 1.0 | 0.04 to 0.41, 2.84 to 3.22 |
+|  | [picking_up_putting_down_paper](https://freesound.org/people/steenish/sounds/831374/) | steenish | CC0 1.0 | 30.21 to 30.55 |
+|  | [Handling Paper](https://freesound.org/people/IENBA/sounds/850700/) | IENBA | CC0 1.0 | 0.54 to 0.95, 5.69 to 6.1, 7.26 to 7.68, 16.78 to 17.24, 21.68 to 22.08 |
+|  | [Paper Sheet.wav](https://freesound.org/people/SebastianBuitrago+/sounds/626318/) | SebastianBuitrago+ | CC0 1.0 | 17.43 to 17.79 |
+|  | [Paper Shuffle and Stack.aif](https://freesound.org/people/moose13088/sounds/182889/) | moose13088 | CC0 1.0 | 9.75 to 10.28 |
+|  | [Paper handling - Paper movement.wav](https://freesound.org/people/khenshom/sounds/479348/) | khenshom | CC0 1.0 | 3.77 to 4.17, 29.51 to 29.94 |
+|  | [Paper Shuffle and Slide noises](https://freesound.org/people/khenshom/sounds/842492/) | khenshom | CC0 1.0 | 1.79 to 2.23, 4.1 to 4.58 |
+|  | [PaperSheets](https://freesound.org/people/TimOut789/sounds/751868/) | TimOut789 | CC0 1.0 | 7.41 to 7.81, 25.24 to 25.6 |
+|  | [Paper handling 09-13-20.wav](https://freesound.org/people/soundstack/sounds/534957/) | soundstack | CC0 1.0 | 16.74 to 17.08 |
+|  | [foley paper sheet of white paper slide around on wood various grit rotating paper on surface like while cutting with knife India.flac](https://freesound.org/people/kyles/sounds/451411/) | kyles | CC0 1.0 | 44.71 to 45.14, 74.48 to 74.91 |
+| `run`: a foot of somebody who runs | [Paper Sheet.wav](https://freesound.org/people/SebastianBuitrago+/sounds/626318/) | SebastianBuitrago+ | CC0 1.0 | 15.59 to 15.78, 18.14 to 18.32, 24.37 to 24.55, 25.66 to 25.85 |
+|  | [Handling Paper](https://freesound.org/people/IENBA/sounds/850700/) | IENBA | CC0 1.0 | 1.73 to 2.01, 7.78 to 8.01, 16.33 to 16.52 |
+|  | [picking_up_putting_down_paper](https://freesound.org/people/steenish/sounds/831374/) | steenish | CC0 1.0 | 13.63 to 13.82 |
+|  | [Paper handling 09-13-20.wav](https://freesound.org/people/soundstack/sounds/534957/) | soundstack | CC0 1.0 | 38.15 to 38.36, 50.38 to 50.57 |
+|  | [PaperSheets](https://freesound.org/people/TimOut789/sounds/751868/) | TimOut789 | CC0 1.0 | 10.93 to 11.22, 33.45 to 33.65 |
+| `sweep`: the step of a robe or a gown, a shuffle, a robe that turns | [sliding paper on table.wav](https://freesound.org/people/123jorre456/sounds/46631/) | 123jorre456 | CC0 1.0 | 0.27 to 0.64, 1.99 to 2.37, 10.99 to 11.29, 12.66 to 13.16 |
+|  | [foley paper sheet of white paper slide around on wood various grit rotating paper on surface like while cutting with knife India.flac](https://freesound.org/people/kyles/sounds/451411/) | kyles | CC0 1.0 | 27.5 to 27.82, 55.3 to 55.83, 65.62 to 66.12 |
+|  | [Paper Shuffle and Slide noises](https://freesound.org/people/khenshom/sounds/842492/) | khenshom | CC0 1.0 | 12.24 to 12.76, 14.31 to 14.77, 41.89 to 42.45 |
+|  | [Paper handling - Paper movement.wav](https://freesound.org/people/khenshom/sounds/479348/) | khenshom | CC0 1.0 | 7.47 to 8.12, 4.06 to 4.74 |
+| under these three, very softly: a light foot of card on a board | [Light Footsteps On Book](https://freesound.org/people/IENBA/sounds/760337/) | IENBA | CC0 1.0 | 5.55 to 5.75, 5.96 to 6.16, 6.36 to 6.56, 0.02 to 0.2, 0.84 to 1.02, 1.24 to 1.42, 2.03 to 2.21 |
+|  | [Footsteps_Cardboard_Parquet_Wood](https://freesound.org/people/LamaMakesMusic/sounds/411768/) | LamaMakesMusic | CC0 1.0 | 12.15 to 12.36, 24.43 to 24.66, 40.37 to 40.6 |
+| `arm`: a gesture | [book handling](https://freesound.org/people/launemax/sounds/250017/) | launemax | CC0 1.0 | 4.29 to 4.6, 16.91 to 17.33, 67.02 to 67.32, 70.25 to 70.52, 90.75 to 91.01, 91.7 to 91.97 |
+|  | [reading_newspaper.wav](https://freesound.org/people/joseph.larralde/sounds/405406/) | joseph.larralde | CC0 1.0 | 1.98 to 2.29, 5.26 to 5.55, 9.19 to 9.51, 47 to 47.29 |
+|  | [Paper handling 09-13-20.wav](https://freesound.org/people/soundstack/sounds/534957/) | soundstack | CC0 1.0 | 55.97 to 56.32 |
+|  | [Paper Shuffle and Stack.aif](https://freesound.org/people/moose13088/sounds/182889/) | moose13088 | CC0 1.0 | 20.98 to 21.36, 32.62 to 32.94 |
+|  | [Searching through a pile of papers](https://freesound.org/people/xkeril/sounds/856495/) | xkeril | CC0 1.0 | 8.59 to 9 |
+| `walk`: the rest of the paper of somebody who walks, softly under the steps | [reading_newspaper.wav](https://freesound.org/people/joseph.larralde/sounds/405406/) | joseph.larralde | CC0 1.0 | 4.45 to 6.68, 7.95 to 10, 11.48 to 13.79, 15.68 to 18, 22.4 to 24.8, 28.95 to 30.9, 36.25 to 38.2 |
 
 ## `paper.mp3`: small paper
 
 | Noise | Recording | Recorded by | Licence | Part used, in seconds |
 | --- | --- | --- | --- | --- |
-| `rustle`: someone turns, sits down, moves | [Rustling Paper](https://freesound.org/people/HarpyHarpHarp/sounds/449127/) | HarpyHarpHarp | CC0 1.0 | 0.04 to 0.84, 1.5 to 2.12, 3.14 to 3.92, 4.78 to 5.46 |
+| `rustle`: someone bows, sits down, gets up, embraces another | [Rustling Paper](https://freesound.org/people/HarpyHarpHarp/sounds/449127/) | HarpyHarpHarp | CC0 1.0 | 0.04 to 0.84, 1.5 to 2.12, 3.14 to 3.92 |
 |  | [page turns.aif](https://freesound.org/people/trundlefly/sounds/196577/) | trundlefly | CC0 1.0 | 1.88 to 2.56, 8.6 to 9.32, 10.05 to 10.77, 15.08 to 16.55, 11.21 to 11.82, 13.68 to 14.46 |
 |  | [picking_up_putting_down_paper](https://freesound.org/people/steenish/sounds/831374/) | steenish | CC0 1.0 | 5.36 to 6.7, 31.05 to 32.01 |
 |  | [Page Turn](https://freesound.org/people/IENBA/sounds/656546/) | IENBA | CC0 1.0 | 1.38 to 1.95, 3.98 to 4.64 |
 | `page`: a letter, a book, a sheet in the hand | [Turning Pages of a Magazine.wav](https://freesound.org/people/sophiehall3535/sounds/248045/) | sophiehall3535 | CC0 1.0 | 5.68 to 6.88, 7.64 to 8.87, 9.62 to 10.75, 13.36 to 14.52, 1.85 to 2.92, 11.5 to 12.83 |
 |  | [Rustling Paper](https://freesound.org/people/HarpyHarpHarp/sounds/449127/) | HarpyHarpHarp | CC0 1.0 | 5.66 to 6.41 |
-| `walk`: someone walks | [reading_newspaper.wav](https://freesound.org/people/joseph.larralde/sounds/405406/) | joseph.larralde | CC0 1.0 | 4.45 to 6.68, 7.95 to 10, 11.48 to 13.79, 15.68 to 18, 22.4 to 24.8, 28.95 to 30.9, 36.25 to 38.2 |
 | `slide`: a piece of scenery is pushed, a drape drawn | [book handling](https://freesound.org/people/launemax/sounds/250017/) | launemax | CC0 1.0 | 129.5 to 130.95 |
 |  | [foley paper sheet of white paper slide around on wood various grit rotating paper on surface like while cutting with knife India.flac](https://freesound.org/people/kyles/sounds/451411/) | kyles | CC0 1.0 | 42 to 43, 15.2 to 16.7 |
 |  | [Dragging Cardboard Box](https://freesound.org/people/IENBA/sounds/864763/) | IENBA | CC0 1.0 | 4.7 to 6.2 |
@@ -25,6 +56,11 @@ What was done to the recordings: the parts named below were cut out and mixed to
 | `tap`: something is put down | [Heavy Book](https://freesound.org/people/IENBA/sounds/648959/) | IENBA | CC0 1.0 | 7.7 to 8.1 |
 |  | [book handling](https://freesound.org/people/launemax/sounds/250017/) | launemax | CC0 1.0 | 3.72 to 4.05, 5.85 to 6.15, 101.45 to 101.85 |
 |  | [Tapping and handling paper](https://freesound.org/people/IENBA/sounds/834340/) | IENBA | CC0 1.0 | 13.52 to 14 |
+| `brush`: something is dragged or slides past, or a road goes by | [brush_paper.wav](https://freesound.org/people/rinoalesca/sounds/456265/) | rinoalesca | CC0 1.0 | 0.3 to 2.5 |
+|  | [Paintbrush Hairbruch - Texture wallpaper](https://freesound.org/people/Vrymaa/sounds/753286/) | Vrymaa | CC0 1.0 | 14.9 to 17, 17.2 to 19.4 |
+|  | [Dragging Cardboard Box](https://freesound.org/people/IENBA/sounds/864763/) | IENBA | CC0 1.0 | 0.4 to 2.5, 15.9 to 18.3 |
+
+The seventh noise in this file, `stir`, the shuffle of a crowd, is mixed from some twenty of the short takes of `step.mp3` at a time.
 
 ## `sheet.mp3`: large sheets
 
@@ -58,12 +94,39 @@ What was done to the recordings: the parts named below were cut out and mixed to
 |  | [magazinedrop.wav](https://freesound.org/people/j1987/sounds/123010/) | j1987 | CC0 1.0 | 1.6 to 2.5 |
 |  | [foley_Cardboard Box Drop.wav](https://freesound.org/people/ittou/sounds/465451/) | ittou | CC0 1.0 | 5.75 to 6.7 |
 
-## `props.mp3`: the few noises that are not paper
+## `sharp.mp3`: single sharp noises
+
+| Noise | Recording | Recorded by | Licence | Part used, in seconds |
+| --- | --- | --- | --- | --- |
+| `shot`: a pistol | [9mm pistol shot](https://freesound.org/people/michorvath/sounds/427592/) | michorvath | CC0 1.0 | 0.1 to 1 |
+|  | [old musket bang.wav](https://freesound.org/people/bruno.auzet/sounds/538795/) | bruno.auzet | CC0 1.0 | 0.27 to 1.5 |
+| `pop`: a toy cannon | [firecracker small fire shoot and explode crackle.flac](https://freesound.org/people/kyles/sounds/455770/) | kyles | CC0 1.0 | 4.46 to 5 |
+|  | [Cap Gun Bang](https://freesound.org/people/Fission9/sounds/452815/) | Fission9 | CC0 1.0 | 0 to 0.52 |
+| `blade`: the guillotine: the blade comes down | [Metal Scrape Slide on Metal](https://freesound.org/people/steprock/sounds/860672/) | steprock | CC0 1.0 | 7.55 to 8.3 |
+| and the chop: a model guillotine, with a heavy door under it | [Guillotine Rec 6.wav](https://freesound.org/people/jameswrowles/sounds/207397/) | jameswrowles | CC0 1.0 | 0.44 to 1.12 |
+|  | [Door slamming hard](https://freesound.org/people/NachtmahrTV/sounds/571797/) | NachtmahrTV | CC0 1.0 | 1.02 to 1.5 |
+| `lash`: a whip | [FX SaSc Whip Lash Hit Karbatsche.wav](https://freesound.org/people/Profispiesser/sounds/583067/) | Profispiesser | CC0 1.0 | 8.34 to 8.78, 10.76 to 11.2, 13.2 to 13.64, 15.68 to 16.12 |
+| `rod`: strokes behind a door | [Fishing Rod Swish Swoosh.wav](https://freesound.org/people/Mrthenoronha/sounds/371313/) | Mrthenoronha | CC0 1.0 | 5.26 to 5.68, 4.03 to 4.45 |
+|  | [FX SaSc Whip Lash Hit Karbatsche.wav](https://freesound.org/people/Profispiesser/sounds/583067/) | Profispiesser | CC0 1.0 | 10.76 to 11.18, 15.68 to 16.1 |
+| `glass`: a glass is smashed | [Glass breaks 3 variations Léo 06.mp3](https://freesound.org/people/TRP/sounds/574882/) | TRP | CC0 1.0 | 0.12 to 1.34, 2.96 to 4.18, 7.04 to 8.26 |
+| `crash`: a vase | [BreakingVase01.wav](https://freesound.org/people/kingsrow/sounds/194685/) | kingsrow | CC0 1.0 | 0.42 to 1.44 |
+| `slam`: a door | [Door slamming hard](https://freesound.org/people/NachtmahrTV/sounds/571797/) | NachtmahrTV | CC0 1.0 | 1 to 1.74 |
+| `iron`: a prison door | [locking cell's door1 .wav](https://freesound.org/people/bruno.auzet/sounds/661641/) | bruno.auzet | CC0 1.0 | 8.18 to 9.63, 1.3 to 2.43 |
+| `clank`: a brass pestle | [Knife scrape and hit](https://freesound.org/people/draftcraft/sounds/434338/) | draftcraft | CC0 1.0 | 9.6 to 10.11, 16.72 to 17.23 |
+| `nail`: a hammer | [Hitting nails with Hammer.wav](https://freesound.org/people/aidansamuel/sounds/540139/) | aidansamuel | CC0 1.0 | 0.28 to 0.59, 0.98 to 1.29, 1.59 to 1.9, 2.15 to 2.46 |
+| `sword`: a sword is drawn | [Quick Sword Draw.mp3](https://freesound.org/people/FunWithSound/sounds/417035/) | FunWithSound | CC0 1.0 | 0.05 to 0.62 |
+|  | [Sword or knife draw](https://freesound.org/people/2create/sounds/668607/) | 2create | CC0 1.0 | 0.05 to 0.95 |
+| `tear`: a letter or a coat is torn | [Paper and letter tearing](https://freesound.org/people/MaestroALF/sounds/361438/) | MaestroALF | CC0 1.0 | 0.55 to 1.2, 2.55 to 3.25 |
+|  | [Tearing paper](https://freesound.org/people/ludde44/sounds/170311/) | ludde44 | CC0 1.0 | 0.28 to 0.98 |
+| `crumple`: banknotes are crumpled | [Paper handling](https://freesound.org/people/xkeril/sounds/856496/) | xkeril | CC0 1.0 | 0 to 1.2 |
+|  | [Handling Paper](https://freesound.org/people/IENBA/sounds/850700/) | IENBA | CC0 1.0 | 15.95 to 17.2 |
+
+## `props.mp3`: knocks and bells
 
 | Noise | Recording | Recorded by | Licence | Part used, in seconds |
 | --- | --- | --- | --- | --- |
 | `knock`: a knock at a door or a window | [soft knocks on door](https://freesound.org/people/DrFahrts/sounds/635282/) | DrFahrts | CC0 1.0 | 1.325 to 1.59, 1.585 to 1.9, 1.895 to 2.6, 4.395 to 4.67, 4.665 to 4.96, 4.955 to 5.6 |
-| `shot`: a shot | [44_black_powder.wav](https://freesound.org/people/Jon285/sounds/34708/) | Jon285 | CC0 1.0 | 11.3 to 12.9, 4.02 to 5.6 |
+| `ring`: a hand bell | [Campanilla](https://freesound.org/people/_rociiofg_/sounds/626816/) | _rociiofg_ | CC0 1.0 | 0.88 to 3.6, 2.05 to 5 |
 | `bell`: a church bell | [bec low bell solo.wav](https://freesound.org/people/HMTSCCSound/sounds/554655/) | HMTSCCSound | CC0 1.0 | 0.25 to 9.2 |
 
 ## `thunder.mp3`: thunder
@@ -74,7 +137,7 @@ What was done to the recordings: the parts named below were cut out and mixed to
 
 ## `candle.mp3`: a candle
 
-Three fires lie over one another in this file and in the next two: the flames of two recordings, and over them only the single crackles of a third. For the candle the flames are muffled and the crackles soft.
+Three fires lie over one another in this file and in the next two: the flames of two recordings, and over them only the single crackles of a third. For the candle the flames are muffled and the crackles soft. All of them, and the rain, are played very softly, so their files hold few highs.
 
 | What is heard | Recording | Recorded by | Licence | Part used, in seconds |
 | --- | --- | --- | --- | --- |
