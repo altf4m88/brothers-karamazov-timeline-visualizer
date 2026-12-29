@@ -283,7 +283,7 @@
   const SPOTS = { crown: ['head', 0.02, 0.95], hair: ['head', -0.1, 0.86], brow: ['head', 0.34, 0.66], eye: ['head', 0.28, 0.51], nose: ['head', 0.5, 0.33], cheek: ['head', 0.2, 0.25], ear: ['head', -0.08, 0.44], lips: ['head', 0.44, 0.18], chin: ['head', 0.36, -0.02], beard: ['head', 0.4, -0.12], throat: ['head', 0.18, -0.1], nape: ['head', -0.22, 0.05],
     shoulder: ['torso', -0.05, 1.02], chest: ['torso', 0.24, 0.75], belly: ['torso', 0.3, 0.2], back: ['torso', -0.3, 0.7], waist: ['torso', -0.28, 0.15], upperF: ['armF', 0.05, -0.4], elbowF: ['foreF', 0, 0], elbowB: ['foreB', 0, 0], wristF: ['handF', 0, 0.02], wristB: ['handB', 0, 0.02], handF: ['handF', 0, -0.18], handB: ['handB', 0, -0.18], knee: ['shF', 0.05, 0.05], foot: ['shF', 0.3, -1.1], hem: ['skL', 0.36, -1.0], lap: ['torso', 0.5, 0.06], bridle: ['poll', 0.6, -0.55] };
 
-  const plateCache = new Map();
+  const plateCache = new Map(), CHIN = 12; // hundredths above the place where the neck sits
   function build(THREE, lights, name, { freq = 21, ppu = 2.2, spotK = 0.8 } = {}) {
     const def = CAST[name](), group = new THREE.Group(), nodes = { root: new THREE.Group() }, mats = [];
     group.add(nodes.root);
@@ -308,7 +308,16 @@
       if (s !== 1) m.scale.y = s;
       nodes[d.on].add(nodes[k]);
     }
-    const now = { ...REST };
+    /* An arm lifted high goes up behind the face, with whatever is in its hand: nobody hides his own face. For that the head is there a second time, from the chin upwards, before the arm, and what is worn on it comes along.
+       A hand that is to lie on the head stays in front: then the elbow is bent. */
+    let face = null, raised = false; const worn = [];
+    if (def.rig !== 'beast' && nodes.head && nodes.armF) {
+      const [bx, by, bw, bh] = def.parts.head.box, low = (CHIN - by) / bh, g = new THREE.PlaneGeometry(bw / 100, bh * (1 - low) / 100), uv = g.attributes.uv;
+      g.translate((bx + bw / 2) / 100, (by + bh * (1 + low) / 2) / 100, 0); for (let i = 0; i < uv.count; i++) uv.setY(i, low + uv.getY(i) * (1 - low));
+      face = new THREE.Mesh(g, nodes.head.userData.mesh.material); face.visible = false; face.renderOrder = 4.8; face.position.z = 4.8 * 0.012; nodes.head.add(face);
+      for (const k of names) for (let j = def.parts[k].on; j && j !== 'root'; j = def.parts[j].on) if (j === 'head') { if (def.parts[k].z > 0.6) worn.push([nodes[k].userData.mesh, def.parts[k].z]); break; }
+    }
+    const now = { ...REST }, hanging = names.filter(k => def.parts[k].hang !== undefined && /^hand/.test(def.parts[k].on)).map(k => [nodes[k], def.parts[k].on.slice(-1), def.parts[k].hang]); // a lantern, a bag, a pail hangs straight down from the hand, a candle and a glass stand upright, whatever the arm does; hang: how far it tips when it is lifted to the mouth
     const api = {
       def, group, nodes, mats, now, legs: legs / 100,
       pose(p) {
@@ -316,6 +325,9 @@
         nodes.root.position.set(now.x / 100, legs / 100 + 0.16 + now.y / 100, 0);
         nodes.root.rotation.z = now.lean * now.turn * Math.PI / 180; nodes.root.scale.x = Math.abs(now.turn) < 0.05 ? 0.05 : now.turn;
         for (const j in JOINT) if (nodes[j] && now[j] !== undefined) nodes[j].rotation.z = now[j] * Math.PI / 180;
+        const high = now.armF > 112 && now.foreF < 70;
+        if (face && high !== raised) { raised = face.visible = high; for (const [m, z] of worn) { m.renderOrder = high ? 4.8 + z * 0.2 : z; m.position.z = m.renderOrder * 0.012; } }
+        for (const [n, s, tip] of hanging) { const up = now.lean + now.torso + now['arm' + s] + now['fore' + s], k = Math.min(1, Math.max(0, (now['fore' + s] - 88) / 24)) * Math.min(1, Math.max(0, (up - 128) / 22)); n.rotation.z = (tip * k - up - now['hand' + s]) * Math.PI / 180; }
         return api;
       },
       mix(a, b, t) { const o = {}; for (const k in REST) { const u = a[k] ?? REST[k], v = b[k] ?? REST[k]; o[k] = u + (v - u) * t; } return api.pose(o); }, // every joint, every frame: nothing may carry over

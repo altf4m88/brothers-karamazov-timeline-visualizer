@@ -61,6 +61,7 @@
   const epaulette = p => { p.piece(blob([[-18, 12], [0, 18], [18, 10], [20, 0], [0, 2], [-20, 2]]), { tone: 1, dir: 0, puff: 6, edge: 2.2 }); for (let i = 0; i < 9; i++) p.line(open([[-18 + i * 4.6, 2], [-19 + i * 4.8, -12]]), 2, 1, 90); };
   const frogs = p => { for (const y of [106, 90, 74, 58, 42, 26]) { p.line(open([[2, y], [30, y - 2]]), 2.6, 1, 0); p.piece(oval(4, y, 3), { tone: 1, edge: 1.4 }); p.piece(oval(29, y - 2, 3), { tone: 1, edge: 1.4 }); } p.piece(blob([[-8, 124], [4, 134], [16, 126], [16, 116], [0, 114]]), { tone: 0.9, dir: 0, edge: 2 }); p.piece(blob([[-36, 10], [0, 2], [36, 10], [36, 0], [0, -8], [-36, 0]]), { tone: 1, dir: 0, edge: 2 }); };
   const sabre = { box: [-120, -150, 140, 170], on: 'root', at: [-8, 0], z: 2.4, draw(p) { p.line(open([[6, 6], [-20, -50], [-62, -104], [-104, -136]]), 8, 0.9, 40); p.line(open([[6, 6], [-20, -50], [-62, -104], [-104, -136]]), 1.8); p.line(open([[0, 14], [14, 14], [16, -2]]), 3.6, 1, 0); } };
+  const scabbard = { ...sabre, draw(p) { p.line(open([[6, 6], [-20, -50], [-62, -104], [-104, -136]]), 8, 0.9, 40); p.line(open([[6, 6], [-20, -50], [-62, -104], [-104, -136]]), 1.8); } }; // empty: the sword is in his hand
   const uniform = (id, spot, hd, o = {}) => { const r = id ? coatRig(id, spot, hd, { armW: 17, ...o, torso: { shirt: false, lapel: false, extra: frogs }, tails: { len: 58 } }) : gentleman(hd, { ...o, torso: { shirt: false, lapel: false, extra: frogs }, tails: { len: 58 } }); over(r, 'armF', epaulette); if (o.sabre !== false) r.parts.sabre = sabre; return r; };
 
   const wool = p => { // "formed a sort of huge cap on her head ... had leaves, bits of stick, and shavings clinging to it"
@@ -112,10 +113,10 @@
     /* "the slim, delicate, shy, timid, dreamy, and sad girl of eighteen" (VII.3) */
     grushenkaGirl: () => womanRig('gr', GR, head({ female: 1, hair: 'bun', hairTone: 0.42, nose: 6, eye: 1.5, lid: 0.8, browW: 2.2, smile: -0.7, after: braid }), { tone: 0.8, w: 0.74, leg: 0.94, shawl: { tone: 0.9, pattern: false }, flounce: false, props: heldB('bundle', { z: -3.4 }) }),
     /* b7: the banknote, whole and then folded, and later his sword */
-    dmitriVisit: () => { const r = CAST.dmitriBanknote(); r.parts.blade = held('blade', { at: [2, -20], z: 5 }).held; return r; },
+    dmitriVisit: () => { const r = CAST.dmitriBanknote(); r.parts.blade = held('blade', { at: [2, -20], z: 5 }).held; r.parts.scabbard = scabbard; return r; },
     katerinaVisit: () => { const r = CAST.katerinaShawl(); Object.assign(r.parts, held('banknoteFolded', { at: [5, -28], z: 4, rot: 90, spot: '#f2c8d4' })); return r; },
     grigoryLantern: () => { const r = CAST.grigory(); Object.assign(r.parts, held('lantern', { spot: '#ffc766', z: 4 })); return r; },
-    midwife: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'kerchief', hatTone: 0.85, hair: 'none', nose: 14, hook: 0.5, chin: 5 }), { tone: 0.62, w: 0.98, apron: 1, buttons: false, flounce: false }),
+    midwife: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'kerchief', hatTone: 0.1, hair: 'none', nose: 14, hook: 0.5, chin: 5 }), { tone: 0.26, w: 1.04, apron: 1, buttons: false, flounce: false }),
     /* "that captain, father's agent, had given Grushenka an I.O.U. of mine" (III.5) */
     captainPaper: () => { const r = CAST.snegiryovBare(); Object.assign(r.parts, held('paper', { at: [2, -24], z: 4, rot: 170 })); return r; },
     /* from IV.3 on he has a bandaged finger: his handkerchief first, then what Lise puts on it (IV.4). wrapF or wrapB: the hand towards us, or the other */
@@ -124,9 +125,9 @@
     fenyaLetter: () => { const r = CAST.fenya(); Object.assign(r.parts, held('letter', { at: [4, -26], z: 4, rot: 180 })); return r; },
     fenyaTray: () => { const r = CAST.fenya(); r.parts.held = { box: [-52, -16, 104, 112], draw(p) { p.piece(poly([[-46, 2], [46, 2], [40, -8], [-40, -8]]), { tone: 0.9, dir: 0, puff: 3, edge: 2 }); p.piece(blob([[-30, 2, 1], [-31, 40], [-24, 56], [-24, 82, 1], [-14, 82, 1], [-14, 56], [-7, 40], [-8, 2, 1]]), { tone: 0.35, dir: 90, puff: 8, edge: 2.2 }); p.piece(rect(-29, 14, 20, 18), { tone: 1, dir: 0, edge: 1.6 }); for (const x of [6, 21, 35]) { p.piece(poly([[x - 7, 42], [x + 7, 42], [x + 4, 20], [x - 4, 20]]), { tone: 1, dir: 90, edge: 1.8 }); p.line(open([[x, 20], [x, 4]]), 2.4, 1, 90); } }, on: 'handF', at: [20, -12], z: 4.2, rot: 90 }; return r; },
     laceLetter: () => { const r = CAST.grushenkaLace(); Object.assign(r.parts, held('letter', { at: [4, -26], z: 4, rot: 180 })); return r; },
-    laceSip: () => { const r = CAST.grushenkaLace(); Object.assign(r.parts, held('glass', { at: [2, -20], z: 4, rot: 180 })); return r; },
+    laceSip: () => { const r = CAST.grushenkaLace(); Object.assign(r.parts, held('glass', { at: [2, -20], z: 4, rot: 180 }), { note: { ...PROPS.banknote, on: 'handF', at: [4, -30], z: 4, rot: 90, scale: 0.8 } }); return r; },
     rakitinEve: () => { const r = CAST.rakitin(); Object.assign(r.parts, held('glass', { at: [2, -20], z: 4, rot: 180 })); r.parts.sausage = { ...PROPS.sausage, on: 'handF', at: [2, -14], z: 4 }; r.parts.pad = { ...PROPS.letter, on: 'handF', at: [8, -20], z: 4, rot: 70 }; return r; },
-    alyoshaSip: () => { const r = CAST.alyoshaWrap(); Object.assign(r.parts, held('glass', { at: [2, -20], z: 4, rot: 180 })); return r; },
+    alyoshaSip: () => { const r = CAST.alyoshaWrap(); Object.assign(r.parts, held('glass', { at: [2, -20], z: 4, rot: 180 }), { sausage: { ...PROPS.sausage, on: 'handF', at: [2, -14], z: 4 } }); return r; },
     /* "Here are the guests, here are the young couple sitting, and the merry crowd" (VII.4) */
     bride: () => womanRig(null, null, head({ female: 1, hat: 'kerchief', hatTone: 1, hair: 'none', nose: 6, smile: 1.4, eye: 1.5, browY: 67, after: garland }), { tone: 1, w: 0.86, leg: 0.9, buttons: false, flounce: false }),
     groom: () => monk(head({ hair: 'long', hairTone: 0.08, beard: 'full', beardTone: 0.1, nose: 12, smile: 1.4, after: garland }), { tone: 0.92 }),
@@ -157,6 +158,7 @@
     fyodorHurt: () => { const r = CAST.fyodor(), { beaten } = KT.BLOOD; r.parts.nosebleed = beaten(14, { dx: 6, first: true }); r.parts.bloodyFace = beaten(15, { dx: 6 }); return r; },
     ivanHat: () => { const r = coatRig('iv', IV, 'ivan', { armW: 16, low: 12, lowB: -4 }); Object.assign(r.parts, heldB('hat', { at: [2, -26], z: -4.9 })); return r; },
     /* "wouldn’t you like me to show you a little trick I know?" (IV.7) */
+    alyoshaPicks: () => { const r = CAST.alyoshaWrap(); r.parts.ball = held('crumple', { at: [3, -14], z: 4, scale: 1.1, spot: '#f2c8d4' }).held; return r; },
     snegiryovTrick: () => { const r = CAST.snegiryov(); r.parts.ball = held('crumple', { at: [3, -14], z: 4, scale: 1.1, spot: '#f2c8d4' }).held; r.parts.corner = held('notes', { at: [10, -44], z: 4, rot: 60, spot: '#f2c8d4' }).held; return r; },
     grushenkaPaper: () => { const r = CAST.grushenkaLace(); Object.assign(r.parts, held('paper', { at: [2, -24], z: 4, rot: 170 })); return r; },
     samsonov: () => peasant(head({ hair: 'fringe', hairTone: 0.9, beard: 'long', beardTone: 0.92, old: 1, fat: 12, nose: 14, lip: 6, frown: 1 }), { tone: 0.4, belly: 30, leg: 1.02, len: 132 }),
@@ -195,7 +197,7 @@
       Object.assign(r.parts, { first: beaten(15, { first: true }), blood: beaten(15), front: soaked('torso', 1.4, [[[20, 98], [30, 30], 1.4]], { runs: [[24, 88, 22, 5], [12, 92, 16, 4]] }), // "two blows in the face with all my might, so that it was covered with blood"
         bruise: bruises([[30, 52, 33, 27, 0.55], [20, 30, 26, 20, 0.5]], { eye: [[19, 54], [27, 59], [39, 56], [39, 50], [28, 47], [20, 50]] }), crust: { on: 'head', at: [0, 0], z: 1.15, ...WORN, spot: DRY, box: [-20, -20, 90, 100], draw(p) { const q = KT.seeded(17); paint(p, q, [[[[47, 31], [46, 22], [43, 15]], 7, 0.9], [[[50, 21], [44, 17], [37, 17]], 5, 1], [[[17, 65], [27, 69], [36, 65]], 5, 1]]); } } }); return r; },
     /* "a man of about fifty, almost stern in appearance" (VI.2) */
-    mikhail: () => { const r = gentleman(head({ hair: 'parted', hairTone: 0.8, beard: 'whiskers', beardTone: 0.85, nose: 12, frown: 1, gaunt: 1, old: 1 }), { tone: 0.22, leg: 1.06 }); Object.assign(r.parts, held('sheet', { at: [4, -26], z: 4, rot: 180, scale: 1.15 })); return r; },
+    mikhail: () => { const r = gentleman(head({ hair: 'parted', hairTone: 0.8, beard: 'whiskers', beardTone: 0.85, nose: 12, frown: 1, gaunt: 1, old: 1 }), { tone: 0.22, leg: 1.06 }); Object.assign(r.parts, held('sheet', { at: [4, -26], z: 4, rot: 180, scale: 1.15 }), { bible: held('book', { at: [6, -22], z: 4 }).held }); return r; },
     guestLady: () => womanRig(null, null, head({ female: 1, hair: 'ringlets', hairTone: 0.5, nose: 8, eye: 1.7, browY: 68 }), { tone: 1, w: 1.16, sash: 0.2 }),
     guestWife: () => womanRig(null, null, head({ female: 1, hair: 'abundant', hairTone: 0.6, nose: 8, eye: 1.7, browY: 68, smile: -1 }), { tone: 0.75, w: 1.12 }),
     guestFat: () => gentleman(head({ hair: 'fringe', hairTone: 0.8, fat: 14, nose: 11, eye: 1.5, browY: 68, beard: 'whiskers', beardTone: 0.8 }), { tone: 0.5, belly: 28, leg: 0.9 }),

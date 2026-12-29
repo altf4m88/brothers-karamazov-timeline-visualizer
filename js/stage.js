@@ -281,6 +281,7 @@
       actors.forEach((a, i) => {
         const c = a.cue, lp = c.loop && !still && state.run > c.loop[1] ? c.loop[0] + (state.run - c.loop[0]) % (c.loop[1] - c.loop[0]) : time, [p, q, k] = poseAt(c.play, lp), hang = Math.min(1, drop * 1.6), idle = still ? 0 : 1;
         a.puppet.mix(p, q, k);
+        for (const w of c.calm ||= KT.calm(c.play)) if (lp > w.from && lp < w.to) a.puppet.pose({ [w.joint]: KT.calmed(c.play, w, lp) });
         if (hang > 0.001) { const n = a.puppet.now, m = {}; for (const j in LIMP) m[j] = lerp(n[j], LIMP[j] + Math.sin(t * 6 + i) * 8, hang); a.puppet.pose(m); }
         else if (idle) a.puppet.pose({ lean: a.puppet.now.lean + Math.sin(t * 1.1 + i * 2) * 0.35 * (c.still ? 0 : 1), head: a.puppet.now.head + Math.sin(t * 0.8 + i * 1.7) * 0.9 });
         const g = a.puppet.group, s = c.size;
@@ -326,7 +327,8 @@
         let k = l.k * up;
         if (l.fade) { const f = l.fade; let i = 0; while (i < f.length - 2 && time > f[i + 1][0]) i++; const [a, x] = f[i], [b, y] = f[i + 1]; k *= lerp(x, y, ease((time - a) / (b - a))); }
         if (l.flicker && !still) k *= 1 + l.flicker * (Math.sin(t * 9.1 + i) * 0.5 + Math.sin(t * 17.3 + i * 2) * 0.3 + Math.sin(t * 3.7) * 0.4);
-        lights.L.value[i].set(...l.at, l.reach); lights.C.value[i].set(...l.color, k);
+        const moved = l.then && time >= l.then[0]; // while it is out, a lamp may be carried to another place: [second, [x, y, z], reach]
+        lights.L.value[i].set(...(moved ? l.then[1] : l.at), moved ? l.then[2] : l.reach); lights.C.value[i].set(...l.color, k);
       }
     }
 

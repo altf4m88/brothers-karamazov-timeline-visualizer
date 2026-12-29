@@ -82,7 +82,8 @@
       for (const o of [-9.0, 0.6]) {
         for (const [d, y, t, ph] of [[0.35, 0.42, 0.18, 1.6], [0, 0.26, 0.26, 0.4], [-0.3, 0.08, 0.34, 2.4]]) horse(p, o + 6.2 + d, y, 0.92, { gallop: true, tone: t, phase: ph, bow: d === 0, r: seeded(4) });
         p.piece(blob([[o + 0.4, 1.0, 1], [o + 0.2, 1.9], [o + 0.6, 2.7], [o + 1.7, 2.9, 1], [o + 1.5, 2.0], [o + 3.0, 1.9], [o + 3.5, 1.3, 1], [o + 3.0, 0.72], [o + 0.9, 0.7]]), { tone: 0.3, dir: 12, puff: 0.3, edge: 0.06 });
-        for (const [x, h, w] of [[1.7, 3.1, 0.34], [2.5, 3.0, 0.32], [3.5, 3.3, 0.34]]) { p.piece(blob([[o + x - w, 1.7, 1], [o + x - w, 2.4], [o + x, 2.72], [o + x + w, 2.4], [o + x + w, 1.7, 1]]), { tone: 0.2, dir: 88, puff: 0.14, edge: 0.05 }); p.piece(oval(o + x + 0.04, h - 0.18, 0.2, 0.24), { tone: 0.75, dir: 20, puff: 0.08, edge: 0.04 }); p.piece(blob([[o + x - 0.24, h - 0.02, 1], [o + x - 0.18, h + 0.26], [o + x + 0.2, h + 0.26], [o + x + 0.34, h - 0.02, 1]]), { tone: 0.12, dir: 0, puff: 0.06, edge: 0.04 }); }
+        p.piece(poly([[o + 3.0, 1.0], [o + 4.0, 1.0], [o + 4.0, 1.62], [o + 3.0, 1.62]]), { tone: 0.42, dir: 90, edge: 0.06 }); p.line(open([[o + 3.96, 1.1], [o + 4.5, 0.86]]), 0.08, 0.7, 5); // the box on which the driver sits, and the board under his feet
+        for (const [x, h, w, up] of [[1.7, 3.1, 0.34, 0], [2.5, 3.0, 0.32, 0], [3.5, 3.3, 0.34, 0.22]]) { if (up) p.piece(blob([[o + x + 0.1, 1.94, 1], [o + x + 0.72, 1.9], [o + x + 0.86, 1.62], [o + x + 0.8, 1.02, 1], [o + x + 0.56, 1.02, 1], [o + x + 0.5, 1.56], [o + x - 0.1, 1.6, 1]]), { tone: 0.24, dir: 80, edge: 0.05 }); p.piece(blob([[o + x - w, up ? 1.6 : 1.7, 1], [o + x - w, 2.4 + up], [o + x, 2.72 + up], [o + x + w, 2.4 + up], [o + x + w, up ? 1.6 : 1.7, 1]]), { tone: 0.2, dir: 88, puff: 0.14, edge: 0.05 }); p.piece(oval(o + x + 0.04, h - 0.18, 0.2, 0.24), { tone: 0.75, dir: 20, puff: 0.08, edge: 0.04 }); p.piece(blob([[o + x - 0.24, h - 0.02, 1], [o + x - 0.18, h + 0.26], [o + x + 0.2, h + 0.26], [o + x + 0.34, h - 0.02, 1]]), { tone: 0.12, dir: 0, puff: 0.06, edge: 0.04 }); }
         p.line(open([[o + 3.3, 1.2], [o + 6.0, 1.5]]), 0.08, 0.8, 5); p.line(open([[o + 3.6, 2.1], [o + 7.4, 2.4]]), 0.035, 0.9, 5); for (const [x, R] of [[1.1, 0.68], [3.0, 0.56]]) wheel(p, o + x, R, R);
       }
     }, { id: 'ocars', jog: { rate: 9, up: 0.05, tip: 0.004 } }));
@@ -144,13 +145,14 @@
     }, { id: 'lnear' }));
     f.push(put(-3.4, [4.6, 0, 8.6, 5.3], p => { for (const [x, y, s, o] of [[12.0, 0.42, 1.36, { tone: 0.3 }], [10.1, 0.36, 1.48, { tone: 0.42, arm: 1 }], [8.0, 0.34, 1.36, { tone: 0.32 }], [6.0, 0.28, 1.46, { tone: 0.46, arm: 1 }]]) wan(p, x, y, s, o); }, { id: 'lrow' }));
     f.push(put(-3.0, [-2.4, 0, 5.8, 4.2], p => horse(p, 0.75, 0.36, 1.02, { gallop: true, tone: 0.3, phase: 1.7, r: seeded(4) }), { id: 'lnagA', jog: { rate: 7, up: 0.14, phase: 1.2, tip: 0.015 } }));
+    f.push(put(-3.0, [-2.4, 0, 5.8, 4.2], p => horse(p, 0.75, 0.3, 1.02, { tone: 0.3, r: seeded(4) }), { id: 'lstandA' }), put(-2.5, [-2.8, 0, 5.8, 4.2], p => horse(p, 0.2, 0.06, 1.06, { tone: 0.55, r: seeded(4) }), { id: 'lstandB' })); // the same two, standing
     f.push(put(-2.9, [-7.4, 0.8, 5.4, 1.8], p => telegaBack(p, -6.9), { id: 'lcartA', jog: { rate: 8.4, up: 0.08, tip: 0.01 } }));
     f.push(put(-2.5, [-2.8, 0, 5.8, 4.2], p => horse(p, 0.2, 0.14, 1.06, { gallop: true, tone: 0.55, phase: 0.3, r: seeded(4) }), { id: 'lnagB', jog: { rate: 7, up: 0.14, phase: 0, tip: 0.015 } }));
     f.push(put(-2.4, [-7.6, 0, 7.4, 2.4], p => telega(p, -6.9, { shaft: 1.8 }), { id: 'lcartB', jog: { rate: 8.4, up: 0.08, tip: 0.01 } }));
     { const p = new Plate(-14, 0, 42, 4.0, 48), r = seeded(9); p.piece(rect(-14, 0, 42, 4.0), { tone: 0.92, dir: 0, edge: 0.04 }); for (const y of [1.0, 1.5, 2.1]) p.line(open([[-14, y], [0, y + 0.12], [14, y - 0.08], [28, y + 0.06]]), 0.2, 0.12, 0); for (let i = 0; i < 90; i++) p.cut(oval(-14 + r() * 42, 0.6 + r() * 2.2, 0.1 + r() * 0.3, 0.03 + r() * 0.05), { tone: 0.15 }); f.push({ p, z: -3.75, floor: 0.04, id: 'lfloor', from: 'down' }); }
     return f;
   }
-  FRONT.dream = ['lsky', 'lfar', 'lnear', 'lrow', 'lnagA', 'lcartA', 'lnagB', 'lcartB'];
+  FRONT.dream = ['lsky', 'lfar', 'lnear', 'lrow', 'lnagA', 'lstandA', 'lcartA', 'lnagB', 'lstandB', 'lcartB'];
 
   /* "At the bottom of the steps ... two carts stood in readiness." (IX.9): the inn by day, brought forward */
   function innYard() {
@@ -166,7 +168,7 @@
     return f;
   }
   FRONT.yard = ['innsideD', 'innwallD', 'innlightD', 'innhallD', 'innstepsD', 'ecartB', 'ecartA', 'ecart', 'enag'];
-  function inquest() { const s = KT.SETS.blueRoom({ arrest: true, view: true }); s.flats.push(...marketFront(), ...dreamFront(), ...innYard()); return s; }
+  function inquest() { const s = KT.SETS.blueRoom({ arrest: true, view: true }); s.flats.push(...marketFront(), ...dreamFront(), ...innYard(), put(-3.98, [-3.6, 1.7, 2.2, 1.0], p => { p.line(open([[-3.05, 2.14], [-1.8, 2.2]]), 0.24, 0); p.line(open([[-3.05, 2.14], [-1.8, 2.2]]), 0.16, 1, 4); p.piece(oval(-3.14, 2.13, 0.23, 0.2), { tone: 1, dir: 0, puff: 0.1, edge: 0.05 }); p.piece(oval(-1.72, 2.2, 0.15), { tone: 1, dir: 0, puff: 0.06, edge: 0.05 }); }, { id: 'bpestle', spot: '#e2b04c', spotK: 1 })); return s; } // the brass pestle, laid on the table
 
   /* IX.1-2: the lodge from inside and from outside, Madame Khokhlakova's drawing-room, the police captain's, and the road at sunrise */
   function alarm() { const s = KT.SETS.wall(); s.flats.push(...lodgeInside(), ...khokhFront(), ...captainFront(), ...dawnRoad()); return s; }

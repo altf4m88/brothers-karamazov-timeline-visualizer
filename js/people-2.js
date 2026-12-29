@@ -15,6 +15,8 @@
     sash: prop([-20, -92, 40, 100], p => { p.piece(blob([[-6, 6, 1], [6, 6, 1], [9, -30], [4, -82, 1], [-8, -80, 1], [-5, -30]]), { tone: 1, dir: 90, puff: 3, edge: 2.2 }); for (let i = 0; i < 6; i++) p.cut(blob([[0, -4 - i * 13, 1], [4, -9 - i * 13], [0, -14 - i * 13, 1], [-4, -9 - i * 13]]), { tone: 0.05 }); for (let i = 0; i < 4; i++) p.line(open([[-7 + i * 3.6, -80], [-8 + i * 3.8, -89]]), 1.6, 1, 90); }),
     stone: prop([-14, -30, 28, 28], p => p.piece(blob([[-9, -16], [-4, -8], [6, -9], [10, -17], [4, -26], [-6, -25]]), { tone: 1, dir: 30, puff: 7, edge: 2 })),
     spoon: prop([-10, -46, 20, 60], p => { p.line(open([[0, 10], [0, -22]]), 3, 1, 90); p.piece(oval(0, -31, 6, 9), { tone: 1, dir: 0, puff: 3, edge: 1.6 }); }),
+    /* a slip of white paper that is handed on: no lines, so that it stands out in the dark */
+    note: prop([-30, -40, 60, 50], p => { p.piece(poly([[-23, -34], [23, -31], [21, 5], [-24, 2]]), { tone: 1, dir: 0, edge: 2.6 }); }),
     letter: prop([-28, -34, 56, 44], p => { p.piece(poly([[-22, -28], [22, -25], [20, 4], [-23, 1]]), { tone: 1, dir: 0, edge: 2 }); for (let i = 0; i < 4; i++) p.line(open([[-16, -4 - i * 6], [13 - (i % 2) * 8, -2 - i * 6]]), 1.6); }),
   });
 
@@ -83,12 +85,14 @@
     pilgrimOld: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'kerchief', hatTone: 0.45, hair: 'none', nose: 12, chin: 2 }), { tone: 0.66, w: 0.82, leg: 0.86, flounce: false, buttons: false, props: held('stick', { at: [2, -16], z: 3 }) }),
     /* "by no means old but very thin and wasted, with a face not merely sunburnt but almost blackened by exposure"; she carries her dead boy's "little embroidered sash" (II.3) */
     mourner: () => womanRig(null, null, head({ female: 1, hat: 'kerchief', hatTone: 0.42, hair: 'none', nose: 10, gaunt: 1, smile: -0.8, tone: 0.55 }), { tone: 0.42, w: 0.78, flounce: false, buttons: false, props: held('sash', { at: [2, -20], z: 4 }) }),
-    liseNote: () => { const r = CAST.lise(); Object.assign(r.parts, held('letter', { at: [4, -26], z: 4, scale: 0.8 })); return r; },
+    liseNote: () => { const r = CAST.lise(); Object.assign(r.parts, held('note', { at: [2, -24], z: 4, scale: 1.4, glow: 0.4 })); return r; },
+    alyoshaNote: () => { const r = CAST.alyosha(); Object.assign(r.parts, { letter: { ...held('note', { at: [2, -24], z: 4, scale: 1.4, glow: 0.4 }).held } }); return r; },
+    khokhlakovaWeeps: () => { const r = CAST.khokhlakova(); Object.assign(r.parts, { hanky: { ...held('hanky', { at: [2, -20], z: 4 }).held } }); return r; },
     fyodorBottle: () => coatRig('fy', '#e66767', 'fyodor', { belly: 24, armW: 18, headX: 10, leg: 0.88, props: held('bottle', { at: [4, -22], z: 4, rot: -90, scale: 1.25 }) }),
     crazed: () => womanRig(null, null, head({ female: 1, hair: 'long', hairTone: 0.55, nose: 9, gaunt: 1, eye: 1.6, browY: 67, after: mouth }), { tone: 0.8, w: 0.82, flounce: false, buttons: false }),
     zosimaStole: () => { const r = CAST.zosima(); Object.assign(r.parts, held('stoleEnd', { at: [0, -18], z: 4 })); r.parts.stole = { box: [-30, -30, 70, 170], on: 'torso', at: [0, 0], z: 1.8, draw(p) { p.piece(blob([[-12, 128, 1], [2, 132, 1], [20, 84], [24, 0, 1], [6, -4, 1], [4, 80]]), { tone: 1, dir: 88, puff: 6, edge: 2.2 }); for (const y of [20, 56, 90]) { p.cut(rect(11 - (y > 80 ? 4 : 0), y - 9, 4, 18), { tone: 0 }); p.cut(rect(6 - (y > 80 ? 4 : 0), y, 14, 4), { tone: 0 }); } } }; return r; },
     /* the same people with something in their hands */
-    fyodorGlass: () => coatRig('fy', '#e66767', 'fyodor', { belly: 24, armW: 18, headX: 10, leg: 0.88, props: held('glass', { at: [6, -24], z: 4 }) }),
+    fyodorGlass: () => coatRig('fy', '#e66767', 'fyodor', { belly: 24, armW: 18, headX: 10, leg: 0.88, props: held('glass', { at: [5, -24], z: 4, scale: 1.7 }) }),
     smerdyakovNapkin: () => { const r = CAST.smerdyakov(); Object.assign(r.parts, heldB('towel', { at: [4, 0], z: -4.2, scale: 0.8 })); return r; },
     smerdyakovGuitar: () => { const r = CAST.smerdyakov(); r.parts.guitar = { box: [-70, -50, 220, 110], on: 'torso', at: [4, 34], z: 2, rot: 14, draw(p) {
       p.piece(poly([[32, -6], [128, -4], [128, 6], [32, 8]]), { tone: 0.5, dir: 0, edge: 2 }); p.piece(poly([[126, -8], [144, -6], [144, 9], [126, 10]]), { tone: 0.8, dir: 90, edge: 2 });

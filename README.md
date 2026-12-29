@@ -32,7 +32,7 @@ Three.js and the typeface load from a CDN, so it needs a connection.
 | `js/say.js`, `js/say-1.js` … `js/say-7.js` | The clock of the text under the stage, and the text itself, step by step, each with its second in the scene |
 | `js/who.js` | Who everyone is, and the text of the introductions |
 | `js/engrave.js` | The engraving renderer |
-| `js/puppets.js`, `js/people*.js`, `js/poses.js` | The puppets, the cast and the poses |
+| `js/puppets.js`, `js/people*.js`, `js/poses.js` | The puppets, the cast, the poses, and how they get about: in steps, with the foot on the ground staying where it is, and with arms that never turn faster than paper can |
 | `js/sets*.js` | The scenery (`sets-5.js`: the introductions) |
 | `js/blood.js` | Blood and wounds: the few cuts that every scene shares, for floors and for figures |
 | `js/cues*.js` | What happens in each scene, and the passages behind it (`cues-5.js`: the introductions, `cues-6.js`: the trial, `cues-7.js`: the Epilogue, `cues-8.js`: the author's own years, `cues-9.js`: Ivan's argument about God and his poem of the Grand Inquisitor, `cues-10.js`: the true stories that Ivan collects, `cues-11.js`: the women at the porch, love in action, and the stories Zosima tells from his life, `cues-12.js`: what he teaches, `cues-13.js`: Dmitri's confession in the summer-house, the only scenes that show the insect in the Karamazovs) |

@@ -10,9 +10,10 @@
   Object.assign(PROPS, {
     loaf: prop([-40, -30, 80, 56], p => { p.piece(blob([[-32, -14], [-34, 4], [-18, 18], [6, 20], [28, 12], [34, -4], [26, -18], [-6, -22]]), { tone: 1, dir: 16, puff: 14, edge: 2.4 }); for (const x of [-16, 0, 15]) p.line(open([[x - 5, 14], [x + 3, 4], [x + 6, -6]]), 3); }),
     /* what they lay down at his feet: a white bird for a free will */
-    dove: prop([-54, -40, 104, 96], p => {
-      p.piece(blob([[-10, 6], [-34, 40, 1], [-6, 34], [14, 12]]), { tone: 0.85, dir: 110, puff: 6, edge: 2.2 }); p.piece(blob([[-46, -8, 1], [-22, -4], [-6, 8], [12, 16], [24, 24], [34, 20], [44, 14, 1], [33, 10], [28, -6], [10, -18], [-12, -16]]), { tone: 1, dir: 14, puff: 10, edge: 2.4 });
-      p.piece(blob([[-6, 4], [-30, 26, 1], [-14, 34], [2, 50, 1], [16, 20], [14, 2]]), { tone: 1, dir: 70, puff: 6, edge: 2.2 }); for (const [a, b] of [[-20, 24], [-8, 32], [2, 38]]) p.line(open([[a, b], [6, 8]]), 1.8); p.cut(oval(30, 18, 2.4), { tone: 0 });
+    dove: prop([-62, -14, 118, 108], p => {
+      p.piece(blob([[-8, 22], [-30, 58, 1], [-20, 74], [-4, 82, 1], [12, 48], [14, 24]]), { tone: 0.6, dir: 100, puff: 6, edge: 2.4 }); for (const x of [2, 10]) p.line(open([[x, 6], [x + 1, -10]]), 3, 0.9);
+      p.piece(blob([[-58, 6, 1], [-54, 16, 1], [-26, 16], [-8, 28], [12, 36], [16, 50], [28, 56], [40, 50], [52, 44, 1], [40, 40], [34, 22], [18, 4], [-4, 0], [-30, 4]]), { tone: 1, dir: 14, puff: 12, edge: 2.8 });
+      p.piece(blob([[8, 14], [-22, 12], [-46, 34, 1], [-48, 54, 1], [-34, 56], [-30, 72, 1], [-10, 58], [10, 32]]), { tone: 1, dir: 60, puff: 7, edge: 2.8 }); for (const [a, b] of [[-38, 44], [-28, 56]]) p.line(open([[a, b], [0, 20]]), 2); p.cut(oval(29, 47, 3), { tone: 0 });
     }),
     /* "the sword of Cæsar" */
     sword: prop([-34, -40, 68, 330], p => { p.piece(poly([[-7, 6], [7, 6], [6, 250], [0, 276], [-6, 250]]), { tone: 1, dir: 88, puff: 4, edge: 2.4 }); p.line(open([[0, 14], [0, 244]]), 2); p.piece(blob([[-30, 2], [-28, 12], [0, 8], [28, 12], [30, 2], [0, -4]]), { tone: 0.95, dir: 0, puff: 5, edge: 2.2 }); p.piece(rect(-4.5, -26, 9, 26), { tone: 0.4, dir: 0, puff: 4, edge: 2 }); p.piece(oval(0, -31, 7), { tone: 1, puff: 5, edge: 2 }); }),
@@ -49,7 +50,7 @@
   const load = { box: [-150, -20, 150, 190], on: 'torso', at: [-22, 8], z: 5, draw(p) { // the weight of having to choose
     p.piece(blob([[-8, 20], [-14, 84], [-34, 132], [-78, 148], [-118, 124], [-134, 78], [-116, 28], [-70, 4], [-30, 4]]), { tone: 0.42, dir: 36, puff: 40, edge: 3 }); p.line(open([[-20, 118], [-60, 70], [-126, 56]]), 5, 1, 60); p.line(open([[-92, 142], [-66, 72], [-58, 8]]), 5, 1, 90); p.line(open([[-6, 96], [16, 104], [28, 80], [20, 40], [-4, 26]]), 5, 1, 60);
   } };
-  const folk = r => give(r, { bird: F('dove', { at: [4, -30], scale: 1.05 }), loaf: F('loaf', { at: [4, -28], scale: 0.9 }), load });
+  const folk = r => give(r, { bird: F('dove', { at: [6, -34], scale: 1.1, hang: 0 }), loaf: F('loaf', { at: [4, -28], scale: 0.9 }), load });
   /* "We shall set them to work, but in their leisure hours we shall make their life like a child's game": every one the same */
   const garland = p => { for (let i = 0; i < 8; i++) { const a = 0.4 + i * 0.36, x = 2 + Math.cos(a) * 39, y = 62 + Math.sin(a) * 34; p.piece(oval(x, y, 8, 7.4), { tone: 1, dir: i * 50, puff: 4, edge: 2 }); p.cut(oval(x, y, 2.4), { tone: 0 }); } };
   const bliss = o => head({ kid: 1, hair: 'short', hairTone: 0.75, nose: 5, eye: 1.2, lid: 1.4, smile: 2.2, fat: 6, browY: 68, browW: 2.2, after: garland, ...o });

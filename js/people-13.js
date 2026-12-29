@@ -1,7 +1,7 @@
 /* The insect of Dmitri's confession, and the people around it: "I am that insect, brother, and it is said of me specially. All we Karamazovs are such insects" (III.3, III.4). It is an image in his mouth: it is seen while he confesses (cues-13.js), and in no other scene. */
 (() => {
   const KT = (window.KT ||= {});
-  const { blob, oval, CAST, PROPS, makeHead: head, womanRig, over } = KT;
+  const { blob, oval, rect, CAST, PROPS, makeHead: head, womanRig, over } = KT;
   const open = (pts, k) => blob(pts, true, k);
   const give = (r, ...parts) => (Object.assign(r.parts, ...parts), r);
 
@@ -57,16 +57,30 @@
   const sash = p => { p.piece(blob([[-25, 8], [0, 0], [25, 8], [24, -7], [0, -15], [-23, -7]]), { tone: 0.25, dir: 0, puff: 4, edge: 2 }); for (const m of [-1, 1]) p.piece(blob([[-22, 0], [-22 + m * 16, 12], [-22 + m * 18, -4], [-22, -4]]), { tone: 0.25, dir: 40, puff: 3, edge: 2 }); };
   const shy = o => head({ female: 1, hair: 'bun', hairTone: 0.78, nose: 6, eye: 1.7, lid: 0.8, browW: 2.2, browTone: 0.4, browY: 65, smile: -0.5, ...o });
 
+  /* a banknote with its value on it, large enough to be read from the public's seats; m: -1 for somebody who looks to the left */
+  const FIGURES = { 0: [[5, 0], [1, 4], [0, 9], [1, 14], [5, 18], [9, 14], [10, 9], [9, 4], [5, 0]], 1: [[2, 13], [6, 18], [6, 0]], 2: [[0, 13], [2, 17], [5, 18], [9, 16], [10, 12], [7, 7], [0, 0], [11, 0]], 5: [[10, 18], [2, 18], [1, 10], [5, 11], [9, 9], [10, 5], [8, 1], [4, 0], [0, 2]] };
+  const bill = (worth, m = 1) => ({ box: [-46, -32, 92, 64], hang: 0, draw(p) {
+    p.piece(rect(-41, -26, 82, 52), { tone: 1, dir: 0, edge: 2.4 }); p.line(open([[-35, -20], [35, -20], [35, 20], [-35, 20], [-35, -20]]), 1.4);
+    [...worth].forEach((c, i) => p.line(open(FIGURES[c].map(([x, y]) => [m * ((i - (worth.length - 1) / 2) * 17 - 6 + x * 1.15), -11 + y * 1.25])), 3.6, 0));
+  } });
+
   Object.assign(CAST, {
+    /* the trial: the hundred roubles that he dropped, and Rakitin's twenty-five (XII.2) */
+    peasantNote: () => give(CAST.peasantA(), { held: { ...bill('100'), on: 'handF', at: [6, -30], z: 5, scale: 1.05 } }),
+    fetyukovichBill: () => give(CAST.fetyukovich(), { held: { ...bill('25', -1), on: 'handF', at: [6, -30], z: 5, scale: 1.05 } }),
     insect: () => insect(), insectShade: () => insect({ k: 4.6, shade: true }),
     insectFy: () => insect({ fat: 1.36 }), insectDm: () => insect(), insectIv: () => insect(), insectAl: () => insect(),
     dmitriBlack: () => silhouette(CAST.dmitri()),
     /* the father and Ivan as Dmitri speaks of them: they are not here, so they have no string */
     fyodorMud: () => ({ ...muddy(give(CAST.fyodor(), { held: { ...PROPS.bottle, on: 'handB', at: [4, -22], z: -3.4, rot: -90, scale: 1.25 } }), [[-14, 80, 9], [-24, 52, 6]]), id: null }), fyodorTop: () => ({ ...CAST.fyodorGlass(), id: null }), ivanDry: () => ({ ...CAST.ivan(), id: null }),
+    dmitriDrag: () => { const r = CAST.dmitri(); for (const k of ['armB', 'foreB']) r.parts[k].spot = true; return r; }, // the arm behind him holds the captain's beard: it must be seen to be his
     dmitriMud: () => muddy(CAST.dmitri(), [[-12, 84, 9], [14, 88, 7], [2, 22, 6]]),
     alyoshaBlush: () => give(CAST.alyosha(), { blush }),
     /* "She let me ... she allowed me much in the dark. She thought, poor thing, that I should come next day to make her an offer" (III.4) */
     girlSledge: () => over(womanRig(null, null, shy({ hat: 'kerchief', hatTone: 0.95, hair: 'fringe' }), { tone: 0.5, w: 0.84, leg: 0.9, buttons: false, flounce: false, wide: 9 }), 'torso', fur),
     girlBall: () => over(womanRig(null, null, shy({ hair: 'ringlets' }), { tone: 1, w: 1.04, leg: 0.96, buttons: false }), 'torso', sash),
   });
+  /* carried by a handle, a cord or one end: they hang straight down, whatever the arm does; and what is held upright, with the angle to which it tips at the mouth */
+  for (const k of ['lantern', 'bag', 'pail', 'dungPail', 'sash', 'airbag', 'bundle', 'rosary', 'candle', 'cannon', 'tray', 'coat', 'trousers']) PROPS[k].hang = 0;
+  for (const k of ['glass', 'glassRound', 'teacup']) PROPS[k].hang = 58;
 })();

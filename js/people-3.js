@@ -60,7 +60,7 @@
     } },
   } });
 
-  Object.assign(PROPS, { hanky: prop([-26, -58, 52, 70], p => { p.piece(blob([[-10, 6], [10, 6], [20, -26], [16, -50, 1], [2, -40, 1], [-14, -52, 1], [-20, -24]]), { tone: 1, dir: 80, puff: 7, edge: 2.2 }); for (const x of [-10, 0, 10]) p.line(open([[x * 0.6, 2], [x * 1.4, -46]]), 2.2); for (const y of [-10, -22, -34]) p.line(open([[-17, y], [17, y]]), 2.2); }) });
+  Object.assign(PROPS, { hanky: { ...prop([-38, -80, 76, 94], p => { p.piece(blob([[-8, 8], [7, 8], [14, -12], [28, -40], [30, -58, 1], [14, -52], [4, -74, 1], [-8, -54], [-30, -64, 1], [-26, -36], [-13, -10]]), { tone: 1, dir: 84, puff: 6, edge: 2.4 }); for (const l of [[[-3, 2], [-9, -24], [-18, -50]], [[2, 2], [4, -28], [4, -60]], [[5, -2], [13, -26], [21, -46]]]) p.line(open(l), 1.7); }), hang: 0 } });
   Object.assign(CAST, {
     /* Kolya: "fair, pale skin, freckled", "small, lively gray eyes", a nose "small and unmistakably turned up" (X.4) */
     kolya: () => over(child(null, null, kid({ hair: 'short', hairTone: 0.7, hat: 'cap', hatTone: 0.35, nose: 8, ny: 37, eye: 1.2, smile: 0.7, chin: 0, after: p => { for (const [x, y] of [[22, 38], [27, 34], [24, 29], [31, 37], [18, 33]]) p.cut(oval(x, y, 1.4), { tone: 0 }); } }), { tone: 0.42, leg: 0.88, len: 74, extra: furCollar }), 'torso', p => { p.piece(blob([[-26, 112], [-16, 116], [34, 14], [26, 4]]), { tone: 1, dir: 70, edge: 2 }); p.piece(poly([[-46, 40], [-14, 44], [-12, 0], [-44, -4]]), { tone: 0.85, dir: 0, puff: 6, edge: 2.4 }); }),
@@ -88,7 +88,7 @@
     /* "a tall, spare man, with long thin legs", eyes "set remarkably close together", "something strikingly birdlike" (XII.1) */
     fetyukovich: () => cutaway(gentleman(head({ hair: 'parted', hairTone: 0.35, nose: 21, hook: 0.35, chin: -2, gaunt: 1, eye: 0.7, lip: -1, smile: 0.5, browW: 2.2 }), { tone: 0.2, leg: 1.28, armW: 13, torso: EVENING })), // "He was in evening dress and white tie."
     /* "a gray and bald old man of seventy, of middle height and sturdy build" (XII.3) */
-    herzenstube: () => gentleman(head({ hair: 'fringe', hairTone: 0.95, beard: 'whiskers', beardTone: 0.95, nose: 12, fat: 6, old: 1, smile: 0.8, eye: 1.1, after: specs }), { tone: 0.5, belly: 16, leg: 0.92, props: heldB('stick', { scale: 0.8, z: -4.2 }) }),
+    herzenstube: () => gentleman(head({ hair: 'fringe', hairTone: 0.95, beard: 'whiskers', beardTone: 0.95, nose: 12, fat: 6, old: 1, smile: 0.8, eye: 1.1, after: specs }), { tone: 0.5, belly: 16, leg: 0.92, props: heldB('stick', { scale: 0.8, z: -4.2, hang: 0 }) }),
     /* "the poor child in the yard, without boots on his feet" (XII.3) */
     boyMitya: () => { const r = child(null, null, kid({ hair: 'short', hairTone: 0.14, nose: 6, eye: 1.8, browW: 4, smile: 1 }), { tone: 1, leg: 0.62, len: 34, props: held('nuts', { at: [2, -22], z: 4, rot: 180, scale: 1.3 }) });
       for (const k of ['shF', 'shB']) r.parts[k] = { ...r.parts[k], box: [-22, -110, 62, 124], draw(p) { p.piece(blob([[-12, 8], [-13, -30], [-8, -78], [-9, -98], [2, -106], [30, -106], [34, -100], [14, -90], [9, -70], [13, -30], [13, 8]]), { tone: 1, dir: 4, puff: 9, edge: 2 }); for (const x of [20, 25, 30]) p.line(open([[x, -105], [x - 1, -99]]), 1.4); } }; return r; },

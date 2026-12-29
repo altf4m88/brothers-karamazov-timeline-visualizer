@@ -29,7 +29,7 @@
     f.push(put(-3.2, [0.5, 0, 3.6, 1.7], p => { for (const x of [0.8, 3.3]) p.piece(rect(x, 0, 0.24, 1.2), { tone: 0.6, dir: 90, puff: 0.06, edge: 0.05 }); p.piece(rect(0.6, 1.16, 3.2, 0.24), { tone: 0.95, dir: 0, puff: 0.08, edge: 0.05 }); }, { id: 'kobench' }));
     f.push(put(-2.6, [-6.6, 0, 5.4, 2.9], p => { table(p, -4.0, 0, 4.6, 1.62, { tone: 0.6 }); // the picture-book
       p.piece(poly([[-4.75, 1.7], [-3.95, 1.62], [-3.95, 2.42], [-4.78, 2.52]]), { tone: 1, dir: 4, edge: 0.04 }); p.piece(poly([[-3.95, 1.62], [-3.15, 1.7], [-3.12, 2.52], [-3.95, 2.42]]), { tone: 1, dir: -4, edge: 0.04 }); p.cut(oval(-4.36, 2.14, 0.2, 0.16), { tone: 0.3, dir: 45 }); for (const y of [1.88, 2.0, 2.12, 2.26]) p.line(open([[-3.78, y - 0.02], [-3.32, y + 0.03]]), 0.03, 0.1); }, { id: 'kotable' }));
-    f.push(put(-2.5, [-1.2, 0, 2.4, 1.3], p => gun(p, 0, 0.02, 0.95, -1), { id: 'kogun', self: 0.3, spot: BRONZE }));
+    f.push(put(-2.5, [-1.2, 0, 2.4, 1.3], p => gun(p, 0, 0.02, 0.74, -1), { id: 'kogun', self: 0.3, spot: BRONZE, spotK: 0.8 }));
     f.push(frontFloor('kofloor', 23, 0.5));
     return f;
   }
@@ -138,7 +138,7 @@
       f.push(put(-4.95, [-3.7, 0, 2.6, 3.6], p => armchair(p, -2.3, 0, 1.06, 1, 0.5), { id: 'cpchairM' }));
       f.push(put(-5.0, [-6.0, 0, 1.6, 4.4], p => { chair(p, -5.2, 0, 1.0); }, { id: 'cpchairN' }), put(-5.6, [-4.4, 0, 1.0, 4.2], p => { for (const [x, d] of [[-4.0, 0.24], [-3.7, 0.18]]) { p.line(open([[x, 0], [x - d, 3.5]]), 0.12, 0.9, 88); p.piece(rect(x - d - 0.32, 3.46, 0.64, 0.16), { tone: 1, dir: 0, edge: 0.04 }); p.piece(rect(x - d * 0.6 - 0.18, 2.3, 0.36, 0.1), { tone: 0.9, dir: 0, edge: 0.03 }); } }, { id: 'cpcrutch' })); // "Her crutches stood in the corner close by"
       f.push(put(-3.5, [-1.4, -1.2, 2.8, 2.6], p => { p.piece(blob([[-0.3, 1.0], [0.3, 1.05], [0.95, 0.5], [1.15, -0.4], [0.8, -1.0, 1], [0.1, -0.7], [-0.6, -1.0, 1], [-1.1, -0.3], [-0.85, 0.6]]), { tone: 0.32, dir: 80, puff: 0.35, edge: 0.06 }); const r = seeded(4); for (let i = 0; i < 26; i++) { const x = -0.8 + r() * 1.6, y = -0.7 + r() * 1.5; p.piece(blob([[x - 0.07, y + 0.06], [x + 0.07, y + 0.05], [x, y - 0.16, 1]]), { tone: 0.2 + r() * 0.5, dir: 80, edge: 0.02 }); } }, { id: 'cpcoat' }));
-      f.push(put(-2.7, [-1.2, 0, 2.4, 1.3], p => gun(p, 0, 0.02, 1, -1), { id: 'cpgun', self: 0.3, spot: BRONZE }));
+      f.push(put(-2.7, [-1.2, 0, 2.4, 1.3], p => gun(p, 0, 0.02, 0.78, -1), { id: 'cpgun', self: 0.3, spot: BRONZE, spotK: 0.8 }));
       f.push(put(-2.66, [-3.4, 0, 3.4, 2.4], p => { p.piece(blob([[-0.9, 0.72], [-1.5, 1.2], [-2.0, 0.98], [-3.1, 1.3], [-2.3, 0.78], [-3.2, 0.5], [-2.0, 0.54], [-1.5, 0.3]]), { tone: 1, dir: 0, edge: 0.04 }); }, { id: 'cpflash', self: 1, spot: '#ffc766' }));
       f.push(put(-2.68, [-4.6, 0, 4.4, 3.4], p => { const r = seeded(9), B = [[-1.0, 0.75, 0.34], [-1.5, 1.05, 0.46], [-2.1, 0.85, 0.44], [-2.1, 1.5, 0.56], [-2.8, 1.15, 0.52], [-2.75, 1.9, 0.6], [-3.45, 1.55, 0.5], [-3.4, 2.3, 0.46], [-2.0, 2.15, 0.44]]; for (const [x, y, s] of B) p.piece(oval(x, y, s, s * 0.86), { tone: 1, dir: 20, edge: 0.07 }); for (const [x, y, s] of B) p.piece(oval(x, y, s * 0.94, s * 0.8), { tone: 1, dir: 20 }); for (const [x, y, s] of B) { const a = 0.6 + r() * 1.2, q = u => [x + Math.cos(a + u * 4.4) * s * (0.62 - u * 0.4), y + Math.sin(a + u * 4.4) * s * (0.52 - u * 0.34)]; p.line(open([0, 0.2, 0.4, 0.6, 0.8, 1].map(q)), 0.045, 0.05, 20); } }, { id: 'cpsmoke', self: 0.35 }));
     } else { // "Ilusha's little boots, which the landlady had put tidily side by side"

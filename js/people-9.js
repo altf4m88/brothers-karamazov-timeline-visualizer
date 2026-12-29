@@ -6,7 +6,7 @@
   const give = (r, ...more) => { Object.assign(r.parts, ...more); return r; };
   const F = (what, o = {}) => ({ ...PROPS[what], on: 'handF', at: [2, -22], z: 4, ...o }); // in the hand nearer to us
   const B = (what, o = {}) => ({ ...PROPS[what], on: 'handB', at: [2, -22], z: -4.9, ...o }); // in the other hand
-  const PINK = '#f2c8d4';
+  const PINK = '#f2c8d4', RED = '#c2263a';
 
   Object.assign(PROPS, {
     /* "The Life of the Deceased Elder, Father Zossima" (XII.2) */
@@ -47,7 +47,8 @@
     /* "The foreman of the jury, the youngest of the clerks": a light coat among all the dark ones, and the paper in his hand */
     foremanUp: () => give(gentleman(head({ hair: 'parted', hairTone: 0.5, nose: 8, eye: 1.4, browY: 66 }), { tone: 0.94, leg: 0.98 }), { paper: F('paper', { at: [2, -26], rot: 170, self: 0.3 }) }),
     /* the old man alone in his room, as the counsel for the defence imagines him: he "tears open the envelope" himself */
-    fyodorTold: () => give(shadow(CAST.fyodorNight()), { envelope: F('envelope', { at: [4, -30], rot: 90, self: 0.3 }), notes: F('notes', { at: [4, -32], rot: 90, scale: 1.3, spot: PINK, self: 0.3 }) }),
+    fyodorTold: () => { const r = shadow(CAST.fyodorNight()), at = { on: 'handF', at: [4, -36], rot: 90, scale: 1.3, self: 0.3 }, rim = (x, y, w, h) => ({ ...prop([x - 4, y - 4, w + 8, h + 8], p => p.piece(rect(x, y, w, h), { tone: 0, edge: 0 })), ...at, z: 3.95 }); delete r.parts.held;
+      return give(r, { rim: rim(-33, -25, 66, 44), envelope: { ...PROPS.envelope, ...at, z: 4 }, rimT: { ...rim(-49, -35, 98, 66), rot: 270 }, torn: { ...PROPS.envelopeTorn, ...at, rot: 270, z: 4 }, sealsT: { ...PROPS.seals, ...at, rot: 270, z: 4.1, spot: RED }, ribbonT: { ...PROPS.ribbon, ...at, rot: 270, z: 4.1, spot: PINK }, notes: B('notes', { at: [4, -32], z: -4.6, rot: 90, scale: 1.3, spot: PINK, self: 0.3 }) }); },
     /* the clerk of the court, who reads things aloud */
     courtClerk: () => gentleman(head({ hair: 'parted', hairTone: 0.55, nose: 14, gaunt: 1, chin: -2, eye: 1.1, lid: 1.2 }), { tone: 0.3, armW: 14, props: { paper: F('paper', { at: [2, -26], rot: 172 }), letter: F('tavernLetter', { at: [2, -24], rot: 178, scale: 1.1 }) } }),
     priestOath: () => give(CAST.priest(), { cross: F('crossHeld', { at: [2, -12], rot: 180, scale: 0.9 }), gospel: B('gospel', { at: [2, -20], rot: 178 }) }),
@@ -112,6 +113,7 @@
     pencil: prop([-8, -34, 16, 54], p => { p.piece(poly([[-2.6, 14], [2.6, 14], [2.6, -20], [0, -29], [-2.6, -20]]), { tone: 1, dir: 90, edge: 1.4 }); }),
     /* a page of notes; the magazine in its paper cover, shut and open */
     issue: prop([-32, -46, 64, 62], p => { p.piece(poly([[-24, -40], [24, -40], [24, 10], [-24, 10]]), { tone: 1, dir: 90, edge: 2.4 }); p.piece(rect(-17, -6, 34, 8), { tone: 0.05, dir: 0, edge: 1 }); p.line(open([[-14, -16], [14, -16]]), 2.2); p.line(open([[-9, -23], [9, -23]]), 1.8); p.line(open([[-12, -34], [12, -34]]), 1.8); }),
+    gospelOpen: prop([-56, -46, 112, 66], p => { p.piece(poly([[-49, -40], [49, -40], [48, 13], [-48, 13]]), { tone: 0.12, dir: 90, edge: 2 }); for (const m of [-1, 1]) { p.piece(blob([[0, -33, 1], [m * 20, -37], [m * 44, -33, 1], [m * 43, 8, 1], [m * 20, 4], [0, 8, 1]]), { tone: 1, dir: 90 + m * 4, puff: 3, edge: 1.6 }); for (let i = 0; i < 6; i++) p.line(open([[m * 8, 1 - i * 5.6], [m * 37, 1.6 - i * 5.6]]), 1.5, 0.15, 0); } }),
     issueOpen: prop([-52, -42, 104, 60], p => { for (const m of [-1, 1]) { p.piece(blob([[0, -34, 1], [m * 20, -38], [m * 44, -33, 1], [m * 43, 8, 1], [m * 20, 4], [0, 8, 1]]), { tone: 1, dir: 90 + m * 4, puff: 3, edge: 2.2 }); for (let i = 0; i < 6; i++) p.line(open([[m * 7, 1 - i * 5.6], [m * 38, 1.6 - i * 5.6]]), 1.5, 0.15, 0); } }),
     /* the notebook she takes down his shorthand in */
     steno: prop([-34, -34, 68, 46], p => { p.piece(poly([[-28, -26], [28, -26], [28, 4], [-28, 4]]), { tone: 1, dir: 0, edge: 2.2 }); p.line(open([[0, 3], [0, -25]]), 1.8); for (let i = 0; i < 4; i++) for (const x of [-24, 5]) p.line(open([[x, -3 - i * 5.6], [x + 5, -5 - i * 5.6], [x + 9, -1.6 - i * 5.6], [x + 18, -4 - i * 5.6]]), 1.4, 0.15, 0); }),
@@ -138,9 +140,9 @@
     dostoevskyRoad: () => give(writer({ tone: 0.36, tails: { len: 104 } }), { hatOn: wornHat(), hat: hatB() }),
     solovyovRoad: () => give(CAST.solovyov(), { hatOn: wornHat({ at: [4, 82] }), hat: hatB() }),
     /* the last day, on the sofa in his study */
-    dostoevskyIll: () => give(writer({ tone: 0.97, tails: { len: 96 }, torso: { shirt: false, lapel: false, extra: p => { p.line(open([[12, 128], [15, 70]]), 2.2); for (const y of [112, 94, 76]) p.piece(oval(9, y, 2.4), { tone: 0.2, edge: 1 }); } } }), { gospel: F('gospel', { at: [2, -24], scale: 0.9 }), hanky: F('hanky', white({ at: [2, -18] })), stain: STAIN() }),
+    dostoevskyIll: () => give(writer({ tone: 0.97, tails: { len: 96 }, torso: { shirt: false, lapel: false, extra: p => { p.line(open([[12, 128], [15, 70]]), 2.2); for (const y of [112, 94, 76]) p.piece(oval(9, y, 2.4), { tone: 0.2, edge: 1 }); } } }), { gospel: F('gospel', { at: [2, -24], scale: 0.9 }), open: F('gospelOpen', white({ at: [6, -20], rot: 180, scale: 0.86 })), hanky: F('hanky', white({ at: [2, -18] })), stain: STAIN() }),
     /* his wife: she was thirty-one when the boy died */
-    annaD: () => give(anna(), { pencil: F('pencil', white({ at: [3, -20] })), steno: B('steno', white({ at: [6, -14], z: -4.4 })), hanky: F('hanky', white({ at: [2, -18] })), hankyB: B('hanky', white({ at: [2, -18], z: 4.4 })), packet: F('envelope', white({ at: [4, -26], rot: 180, scale: 1.25 })), volume: F('gospel', { at: [2, -24], scale: 0.92 }), gospel: F('gospel', { at: [2, -24], scale: 0.9 }), candle: B('candle', { at: [2, -20], rot: 0, z: 4.2 }), airbag: F('airbag', { at: [2, -18], z: 4.2 }) }),
+    annaD: () => give(anna(), { pencil: F('pencil', white({ at: [3, -20] })), steno: B('steno', white({ at: [6, -14], z: -4.4 })), hanky: F('hanky', white({ at: [2, -18] })), hankyB: B('hanky', white({ at: [2, -18], z: 4.4 })), packet: F('envelope', white({ at: [4, -26], rot: 180, scale: 1.25 })), volume: F('gospel', { at: [2, -24], scale: 0.92 }), gospel: F('gospel', { at: [2, -24], scale: 0.9 }), open: F('gospelOpen', white({ at: [6, -20], rot: 180, scale: 0.86 })), candle: B('candle', { at: [2, -20], rot: 0, z: 4.2 }), airbag: F('airbag', { at: [2, -18], z: 4.2, scale: 1.4 }) }),
     annaMourns: () => give(anna({ tone: 0.12, buttons: false }), { shirt: F('smallShirt', white({ at: [2, -12], scale: 1.05 })), hanky: B('hanky', white({ at: [2, -18], z: 4.4 })) }),
     /* "old Prokhorovna", who was staying with them */
     prokhorovna: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'kerchief', hatTone: 0.88, hair: 'none', fat: 6, nose: 11, chin: 3, smile: 0.9 }), { tone: 0.62, w: 1.1, leg: 0.86, apron: 1, buttons: false, flounce: false, shawl: { tone: 0.4 } }),

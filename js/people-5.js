@@ -46,7 +46,7 @@
     /* "a man over six foot and of exceptional physical strength, who was closely-shaven and dressed in the European style, though his father still wore a kaftan and a beard" (VIII.1) */
     samsonovSon: () => gentleman(head({ hair: 'short', hairTone: 0.35, nose: 12, chin: 6, fat: 7, frown: 1, browW: 5 }), { tone: 0.3, leg: 1.18, belly: 8, armW: 22 }),
     /* Dmitri on that journey: round hat in his hand, an overcoat for the road, a wet rag */
-    dmitriRoad: () => dm({ props: { hat: { ...PROPS.hat, on: 'handF', at: [4, -34], z: 4, rot: 172, scale: 0.9 }, rag: { ...PROPS.towel, on: 'handF', at: [2, -16], z: 4 }, pail: { ...PROPS.pail, on: 'handB', at: [2, -14], z: -5.2 }, shinel: overcoat(ORANGE) } }),
+    dmitriRoad: () => dm({ props: { hat: { ...PROPS.hat, on: 'handB', at: [4, -34], z: -4.2, rot: 172, scale: 0.9 }, rag: { ...PROPS.towel, on: 'handF', at: [2, -16], z: 4 }, pail: { ...PROPS.pail, on: 'handB', at: [2, -14], z: -5.2 }, shinel: overcoat(ORANGE) } }),
     forester: () => peasant(head({ hair: 'short', hairTone: 0.55, beard: 'full', beardTone: 0.3, nose: 15, lid: 4, frown: 1, browW: 5 }), { tone: 0.5, leg: 1.06, len: 80, props: { ...held('candle', { at: [2, -20], z: 4 }), lantern: { ...PROPS.lantern, on: 'handF', at: [2, -20], z: 4, spot: '#ffc766' } } }),
     lyagavyCoat: () => lookAlike(peasant('ivan', { tone: 0.36, len: 112, props: held('glass', { at: [2, -20], z: 4, rot: 180, scale: 1.2 }) }), CAST.lyagavy()),
     /* "an old servant of Samsonov's", whom he runs into on the square (VIII.3) */

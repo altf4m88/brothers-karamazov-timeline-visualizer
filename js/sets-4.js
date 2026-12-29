@@ -126,7 +126,9 @@
     f.push(put(-6.2, [-3.2, 0, 14, 2.8], p => { for (const x of [-2.4, -1.2, 7.8, 9.0]) chair(p, x, 0, 1.05); }, { from: 'right' }));
     f.push(put(-5.8, [-3.4, 5.6, 13, 9], p => { chandelier(p, -0.6, 7.5, 1.1, true); chandelier(p, 7.4, 7.5, 1.1, true); }, { from: 'up' }));
     f.push(put(-5.0, [4.0, 0, 4, 5], p => armchair(p, 5.6, 0, 1.36, -1, 0.3), { from: 'right' }));
-    f.push(put(-3.4, [0.2, 0, 4.4, 4], p => { table(p, 2.5, 0, 2.9, 1.8, { tone: 0.35 }); p.piece(rect(1.2, 1.9, 1.3, 0.9), { tone: 0.95, dir: 0, edge: 0.06 }); for (let j = 0; j < 4; j++) { p.line(open([[1.26, 2.06 + j * 0.2], [2.44, 2.06 + j * 0.2]]), 0.03); for (let i = 0; i < 5; i++) p.piece(oval(1.4 + i * 0.16 + (j % 2) * 0.3, 2.06 + j * 0.2, 0.07, 0.08), { tone: i % 2 ? 0.1 : 0.7, edge: 0.03 }); } p.piece(rect(2.8, 1.9, 1.0, 0.7), { tone: 0.5, dir: 0, puff: 0.1, edge: 0.06 }); p.piece(rect(3.2, 2.14, 0.2, 0.24), { tone: 1, edge: 0.04 }); }, { from: 'down' }));
+    f.push(put(-3.4, [0.2, 0, 4.4, 4], p => { table(p, 2.5, 0, 2.9, 1.8, { tone: 0.35 }); p.piece(rect(1.2, 1.9, 1.3, 0.9), { tone: 0.95, dir: 0, edge: 0.06 }); for (let j = 0; j < 4; j++) { p.line(open([[1.26, 2.06 + j * 0.2], [2.44, 2.06 + j * 0.2]]), 0.03); for (let i = 0; i < 5; i++) p.piece(oval(1.4 + i * 0.16 + (j % 2) * 0.3, 2.06 + j * 0.2, 0.07, 0.08), { tone: i % 2 ? 0.1 : 0.7, edge: 0.03 }); } p.piece(rect(2.8, 1.9, 1.0, 0.7), { tone: 0.5, dir: 0, puff: 0.1, edge: 0.06 }); p.piece(rect(3.2, 2.14, 0.2, 0.24), { tone: 1, edge: 0.04 }); }, { from: 'down', id: 'count' }));
+    f.push(put(-3.9, [-0.6, 0, 4.6, 2.8], p => { bed(p, -0.4, 0, 4.0, { tone: 0.85, pillows: 1 }); }, { from: 'down', id: 'cot' })); // where she lies awake
+    f.push(put(-3.9, [-0.7, 0, 1.4, 1.2], p => { p.piece(blob([[-0.42, 0.02, 1], [-0.52, 0.42], [-0.18, 0.7], [0.26, 0.68], [0.5, 0.36], [0.38, 0.02, 1]]), { tone: 0.95, dir: 40, puff: 0.2, edge: 0.05 }); for (const [x, y] of [[-0.22, 0.24], [0.04, 0.44], [0.26, 0.22], [-0.02, 0.14]]) p.piece(oval(x, y, 0.05), { tone: 0.15, edge: 0.02 }); p.piece(blob([[-0.1, 0.66, 1], [-0.24, 0.98], [0, 0.82], [0.24, 0.98], [0.1, 0.66, 1]]), { tone: 1, dir: 90, edge: 0.04 }); }, { from: 'down', id: 'pack' })); // all she owns
     return { flats: f, floor: FL.wood(75, 0.4) };
   }
 
@@ -196,7 +198,7 @@
       for (const [x, y] of [[-4.6, 4.8], [-3.6, 4.8]]) { p.piece(rect(x, y, 0.9, 2.7), { tone: 0.75, dir: 90, puff: 0.08, edge: 0.06 }); p.piece(oval(x + 0.7, y + 1.4, 0.06), { tone: 1, edge: 0.03 }); } p.piece(rect(-4.1, 5.0, 0.3, 2.3), { tone: 0.03 });
       window_(p, -1.6, 5.6, 1.1, 1.8, { night: false, panes: [2, 2] }); picture(p, 0.7, 2.0, 0.9, 1.2, 1); picture(p, 1.9, 2.2, 1.2, 0.9, 0); window_(p, 4.6, 1.3, 1.2, 2.0, { night: false, panes: [2, 2] }); p.piece(rect(-5.35, 0.2, 0.24, 3.3), { tone: 0.03 }); }, { from: 'right' }));
     f.push(put(-6.5, [-5.2, 0, 12.4, 9], p => { for (const [x, y, m] of [[-4.0, 7.5, 1], [-3.2, 7.5, -1], [5.5, 6.9, 1], [4.2, 5.6, 1], [-4.2, 0.24, 1], [6.0, 0.24, -1]]) rat(p, x, y, 0.62, m); }, { from: 'down', jog: { rate: 2.2, up: 0.03, tip: 0 } }));
-    f.push(put(-6.3, [-1, 0, 8, 7.4], p => { table(p, 3.4, 0.2, 2.2, 1.2, { tone: 0.9 }); samovar(p, 3.9, 1.44, 0.7); cup(p, 2.8, 1.46, 0.8); }, { from: 'right' }));
+    f.push(put(-6.3, [-1, 0, 8, 7.4], p => { chair(p, 0.95, 0.2, 0.92); table(p, 3.4, 0.2, 2.2, 1.2, { tone: 0.9 }); samovar(p, 3.9, 1.44, 0.7); cup(p, 2.8, 1.46, 0.8); }, { from: 'right' }));
     f.push(put(-5.7, [-2, 4.6, 5.4, 3.2], p => { p.piece(rect(0.9, 5.66, 1.7, 0.16), { tone: 1, dir: 0, edge: 0.05 }); for (const x of [1.0, 2.36]) p.piece(rect(x, 4.76, 0.14, 0.92), { tone: 0.9, edge: 0.05 }); for (const [x, h] of [[1.0, 0.5], [1.18, 0.62], [1.36, 0.44]]) p.piece(rect(x, 5.8, 0.17, h), { tone: 0.8, dir: 90, edge: 0.04 }); candlestick(p, 2.3, 5.8, 0.7); }, { id: 'desk', from: 'up' }), { ...flames([[2.3, 6.52, 0.8]], -5.65), id: 'lamp' });
     return { flats: f, floor: FL.road(16) };
   }
@@ -347,6 +349,7 @@
     // "a little open white coffin ... The dead child lies hidden in flowers"
     f.push(put(-4.0, [-1.4, 0, 5.2, 2.6], p => { p.piece(poly([[-1.1, 1.4], [-0.8, 0.3], [3.0, 0.3], [3.4, 1.4]]), { tone: 1, dir: 0, puff: 0.12, edge: 0.08 }); p.line(open([[0.9, 0.56], [0.9, 1.2]]), 0.12, 0); p.line(open([[0.68, 0.96], [1.12, 0.96]]), 0.12, 0); for (let i = 0; i < 9; i++) p.piece(oval(-0.9 + i * 0.5, 1.42, 0.2, 0.15), { tone: 1, dir: i * 40, puff: 0.06, edge: 0.05 }); }, { id: 'coffin', from: 'right' }));
     f.push(put(-4.4, [-2.2, 0, 6.8, 0.6], p => { p.piece(rect(-1.9, 0, 6.2, 0.34), { tone: 1, dir: 0, puff: 0.05, edge: 0.07 }); }, { from: 'right' }));
+    f.push(put(-3.92, [-1.05, -0.02, 2.1, 0.24], p => { p.piece(poly([[-0.95, 0.03], [0.86, 0.05], [0.96, 0.12], [0.86, 0.17], [-0.95, 0.11]]), { tone: 0.95, dir: 0, puff: 0.03, edge: 0.03 }); }, { id: 'sevstick', from: 'down' }));
     // the flowers the children throw before Him
     for (let i = 0; i < 6; i++) f.push(put(-2.5 - (i % 3) * 0.5, [-0.4, -0.3, 0.8, 0.7], p => { p.line(open([[-0.26, -0.12], [0.02, 0.02], [0.14, 0.12]]), 0.05, 0.6, 30); for (let k = 0; k < 5; k++) p.piece(oval(0.16 + Math.cos(k * 1.257) * 0.09, 0.14 + Math.sin(k * 1.257) * 0.09, 0.075), { tone: 1, dir: k * 60, puff: 0.03, edge: 0.035 }); p.cut(oval(0.16, 0.14, 0.035), { tone: 0 }); }, { id: 'fl' + i, from: 'down' }));
     return { flats: f, floor: FL.road(28) };
