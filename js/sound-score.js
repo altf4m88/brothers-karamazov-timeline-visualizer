@@ -145,30 +145,35 @@
   const hidden = (a, t) => a.on && !inside(a.on, t) || inside(a.quiet, t); // not on the stage, or behind a door
   const spot = (a, p) => [(a.x || 0) + of(p, 'x') / 100 * a.size * (a.face || 1), (a.z || 0) + of(p, 'z')], where = (a, t) => spot(a, (a.play.findLast?.(k => k[0] <= t) || a.play.find(k => k[0] >= t) || a.play[0])[1]);
 
-  /* One person. Every key of his part is compared with the one before: has a foot come down, does he turn, bow, sit down, fall, move his arms, or is he moved along? */
+  /* One person. When his feet come down is known from their plan (feet.js). For the rest every key of his part is compared with the one before: does he turn, bow, sit down, fall, move his arms, or is he moved along? */
   function figure(a, tall, { add, blows, steps, walks, small, big }) {
     const P = a.play, s = a.size, kind = rig(a.who), beast = kind === 'beast' || kind === 'dog', gown = kind === 'robe', weight = clamp(Math.pow(s / tall, 1.1), 0.58, 1.12), pitch = +clamp(Math.pow(1.2 / s, 0.35), 0.86, 1.18).toFixed(3); // a child is light, and his paper small
     const seen = (t, p) => !hidden(a, t) && of(p, 'y') > -1500 && (a.y || 0) + of(p, 'y') / 100 * s < 8.5, face = p => ((p.turn ?? 1) < 0 ? -1 : 1);
     const apart = p => of(p, 'thF') - of(p, 'thB'), spread = p => Math.abs(apart(p)) >= 12 && of(p, 'shF') > -30 && of(p, 'shB') > -30 && Math.abs(of(p, 'y')) < 40; // all feet on the ground, one before the other
     const up = p => Math.abs(of(p, 'y')) > 40 || Math.abs(of(p, 'lean')) > 40 ? '' : ['FB', 'BF'].find(([h, o]) => of(p, 'sh' + h) < -20 && of(p, 'th' + h) > 4 && of(p, 'th' + h) < 60 && of(p, 'sh' + o) > -24)?.[0] || ''; // which leg is lifted, while the other bears him
     let walk = null, feet = 0, from = spot(a, P[0][1]), lead = 0, moved = -9, last = -9, tired = 0, glide = null, here = seen(...P[0]);
+    const tread = (t, t0, foot, len, near, x, z) => { // t0: when it was lifted; foot: 1 walking, 2 running, 0 only put somewhere else; len: how far it came
+      if (!walk || t - walk.end > 1.1) walks.push(walk = { from: 1e9, to: -1, end: t, force: 0, feet: [], x }); walk.end = t;
+      const name = foot === 2 ? 'run' : gown || len < 0.45 ? 'sweep' : 'step', v = (foot ? 0.46 + 0.38 * Math.min(1.5, len) : 0.24 + 0.4 * Math.min(1, len)) * (near ? 1 : 0.74) * weight * (kind === 'dog' ? 0.5 : 1); // a long step is louder than a short one, and one foot heavier than the other
+      const n = steps.length; add(steps, t, name, v, x, z, { walk, ...(pitch !== 1 && { speed: pitch }) });
+      if (steps.length > n) { const f = steps[n].v / (near ? 1 : 0.74); if (foot) walk.feet.push([t, f]); walk.force = Math.max(walk.force, f); walk.from = Math.min(walk.from, t0); walk.to = t; walk.x = x; } // a walk lasts for as long as it is heard, and not while he is still outside
+    };
+    const known = KT.tread?.(a), plan = beast ? null : known, falls = known ? known.falls : []; falls.forEach(([t, foot, far, h], i) => { const k = P.findLast?.(k => k[0] <= t) || P.find(k => k[0] >= t) || P[0]; if (seen(t, k[1])) tread(t, Math.max(t - 0.45, i ? falls[i - 1][0] : -9), foot === 3 ? 2 : foot, foot === 3 ? 1 : far * s, h === 'F', ...spot(a, k[1])); });
     for (let i = 1; i < P.length; i++) {
-      const [t0, p] = P[i - 1], [t1, q, flow, mark] = P[i], D = t1 - t0, [x, z] = spot(a, q), before = here; here = seen(t1, q); if (D < 0.02) continue; if (!here || !before) { from = [x, z]; walk = glide = null; continue; }
-      /* a foot. Where the cue marks it, there it is. A walk made by hand has no marks, and then it is a lifted leg that is put down; with a horse, a dog or somebody who only treads on the spot, the change of the foremost leg */
-      const leg = beast ? '' : up(p), on = beast ? '' : up(q), side = Math.sign(apart(q)), landed = leg && on !== leg && D < 0.6 && of(q, 'sh' + leg) > of(p, 'sh' + leg) + 10 && Math.abs(of(q, 'y')) < 40, other = spread(q) && side !== lead && (beast || !a.ride && D < 0.9 && t1 - moved < 1.3 && moved > 0);
-      const foot = mark || (flow ? 0 : landed ? (of(p, 'sh' + leg) < -70 ? 2 : 1) : other ? (beast && D < 0.3 ? 2 : 1) : 0); if (spread(q)) { if (!mark && side !== lead) moved = t1; lead = side; }
+      const [t0, p] = P[i - 1], [t1, q, flow, mark, way] = P[i], D = t1 - t0, [x, z] = spot(a, q), before = here; here = seen(t1, q); if (D < 0.02) continue; if (!here || !before) { from = [x, z]; walk = glide = null; continue; }
+      if (known && (mark !== undefined || way?.n)) { from = [x, z]; continue; } // on his way
+      /* a foot of somebody without a plan. Where the cue marks it, there it is. If not, it is a lifted leg that is put down; with a horse, a dog or somebody who only treads on the spot, the change of the foremost leg */
+      const leg = beast || plan ? '' : up(p), on = beast || plan ? '' : up(q), side = Math.sign(apart(q)), landed = leg && on !== leg && D < 0.6 && of(q, 'sh' + leg) > of(p, 'sh' + leg) + 10 && Math.abs(of(q, 'y')) < 40, other = !known?.hauls && spread(q) && side !== lead && (beast || !a.ride && D < 0.9 && t1 - moved < 1.3 && moved > 0);
+      const foot = plan ? 0 : mark || (flow ? 0 : landed ? (of(p, 'sh' + leg) < -70 ? 2 : 1) : other ? (beast && D < 0.3 ? 2 : 1) : 0); if (spread(q)) { if (!mark && side !== lead) moved = t1; lead = side; }
       if (foot) {
-        const far = Math.hypot(x - from[0], z - from[1]), len = far < 0.05 || far > 4 ? 0.9 : far; if (!walk || t1 - walk.end > 1.1) walks.push(walk = { from: 1e9, to: -1, end: t1, force: 0, feet: [], x }); walk.end = t1; feet++; from = [x, z];
-        const name = foot === 2 ? 'run' : gown || len < 0.45 ? 'sweep' : 'step', v = (0.46 + 0.38 * Math.min(1.5, len)) * (feet % 2 ? 1 : 0.74) * weight * (kind === 'dog' ? 0.5 : 1); // a long step is louder than a short one, and one foot heavier than the other
-        const n = steps.length; add(steps, t1, name, v, x, z, { walk, ...(pitch !== 1 && { speed: pitch }) });
-        if (steps.length > n) { const f = steps[n].v / (feet % 2 ? 1 : 0.74); walk.feet.push([t1, f]); walk.force = Math.max(walk.force, f); walk.from = Math.min(walk.from, t0); walk.to = t1; walk.x = x; } continue; // a walk lasts for as long as it is heard, and not while he is still outside
+        const far = Math.hypot(x - from[0], z - from[1]); from = [x, z]; tread(t1, t0, foot, far < 0.05 || far > 4 ? 0.9 : far, ++feet % 2, x, z); continue;
       }
       if (on && !flow) continue; if (!flow) from = [x, z]; // in the middle of a step
       const dy = of(q, 'y') - of(p, 'y'), dt = of(q, 'torso') - of(p, 'torso') + of(q, 'lean') - of(p, 'lean'), [x0] = spot(a, p), far = Math.abs(x - x0), mid = (t0 + t1) / 2;
       if (D <= 0.42) for (const h of 'FB') if (of(p, 'arm' + h) >= 115 && of(q, 'arm' + h) >= 30 && of(q, 'arm' + h) <= 112 && of(p, 'arm' + h) - of(q, 'arm' + h) + 0.6 * (of(p, 'fore' + h) - of(q, 'fore' + h)) > 75) blows.push([t1, x, z]);
       if (Math.abs(dy) > 400) { add(big, mid - 0.2, 'slide', 0.6, x, z); continue; } // let down from above, or drawn up
       if (D < 0.95 && of(q, 'y') > -180 && (of(q, 'y') < -135 && dy < -45 || D < 0.6 && dy < -140 || D < 0.45 && dy < -80 && dt < -34)) { add(big, t0 + D * 0.85, 'fall', 0.8 * weight, x, z); last = t1; continue; }
-      if (far >= 0.5 && !a.ride && (!flow || !walk || t0 - walk.end > 0.5)) { // moved along without a step: drawn, pushed, carried, or sliding
+      if (far >= 0.5 && !a.ride && (plan ? !falls.some(f => f[0] > t0 && f[0] < t1 + 0.12) : !flow || !walk || t0 - walk.end > 0.5)) { // moved along without a step: drawn, pushed, carried, or sliding
         if (glide && t0 - glide.end < 0.3) glide.long += t1 - glide.end; else { const n = small.length; add(small, t0 + 0.1, 'brush', (flow ? 0.45 : 0.7) * weight * clamp(far / D / 2, 0.6, 1.2), x, z, { who: a.who, long: D }); glide = small.length > n ? small[n] : null; } if (glide) glide.end = t1; continue;
       }
       if (flow || D < 0.045 || D > 4) continue;
@@ -220,11 +225,11 @@
   function calm(own, big, steps, walks, small) {
     const out = own.slice(), free = e => own.every(o => { const c = CLEAR[o.name]; return !c || e.t < o.t - c[0] * (e.long ? 2 : 1) || e.t > o.t + c[1]; });
     big.sort((p, q) => RANK[q.name] - RANK[p.name] || q.v - p.v || p.t - q.t); for (const e of big) if (free(e) && out.every(o => o.name === 'stir' || Math.abs(o.t - e.t) >= Math.min(ROOM[e.name], ROOM[o.name] ?? 0.3))) out.push(e);
-    const moving = out.filter(e => e.name === 'haul'), crowd = walks.filter(w => w.force > 0.12).sort((p, q) => q.force - p.force), busy = t => crowd.filter(w => w.from - 0.2 < t && w.to + 0.2 > t), rank = (w, B) => B.indexOf(w); // the foremost first
-    const feet = steps.filter(free).map(e => { const B = busy(e.t), n = rank(e.walk, B); return { ...e, n, v: e.v * ((B.length > 4 ? MANY : NEXT)[n] ?? 0) * (moving.some(h => e.t > h.t - 0.1 && e.t < h.t + h.long) ? 0.7 : 1) }; }).sort((p, q) => p.n - q.n || p.t - q.t), heard = shelf();
+    const moving = out.filter(e => e.name === 'haul'), crowd = walks.filter(w => w.force > 0.12).sort((p, q) => q.force - p.force), busy = t => crowd.filter(w => w.from - 0.2 < t && w.to + 0.2 > t), rank = (w, B) => B.indexOf(w), many = B => B.filter(w => w.feet.length).length > 4; // the foremost first; who only shifts his feet does not make a crowd
+    const feet = steps.filter(free).map(e => { const B = busy(e.t), n = rank(e.walk, B); return { ...e, n, v: e.v * ((many(B) ? MANY : NEXT)[n] ?? 0) * (moving.some(h => e.t > h.t - 0.1 && e.t < h.t + h.long) ? 0.7 : 1) }; }).sort((p, q) => p.n - q.n || p.t - q.t), heard = shelf();
     for (const e of feet) if (e.v > 0.13 && (!e.n || e.t > 1.2 && !heard.near(e.t, 0.11) && heard.near(e.t, 0.5) < 5)) { heard.put(e); out.push(e); } // two feet at once are one noise
     const under = shelf(); for (const w of crowd) if (free({ t: w.from }) && w.to - w.from > 0.6 && !rank(w, busy((w.from + w.to) / 2))) for (let t = w.from; t < w.to - 0.3; t += 1.25) { const f = Math.max(0, ...w.feet.filter(q => q[0] > t - 0.2 && q[0] < t + 1.2).map(q => q[1])); if (f > 0.3 && !under.near(t, 0.9)) { const e = { t, name: 'walk', v: f * 0.65, side: clamp(w.x / 8, -0.6, 0.6), long: clamp(w.to - t + 0.2, 0.6, 1.6) }; under.put(e); out.push(e); } } // under the steps of the foremost the rest of his paper rustles softly on
-    const end = Math.max(0, ...crowd.map(w => w.to)); for (let t = 0.8; t < end; t += 0.2) { const B = busy(t); if (B.length > 4 && free({ t }) && !own.some(o => o.name === 'stir' && Math.abs(o.t - t) < 1.2)) { out.push({ t, name: 'stir', v: clamp(0.3 + B.length * 0.025, 0.4, 0.65) * clamp(Math.max(...B.map(w => w.force)) * 1.5, 0.5, 1), side: 0 }); t += 1.4; } }
+    const end = Math.max(0, ...crowd.map(w => w.to)); for (let t = 0.8; t < end; t += 0.2) { const B = busy(t); if (many(B) && free({ t }) && !own.some(o => o.name === 'stir' && Math.abs(o.t - t) < 1.2)) { out.push({ t, name: 'stir', v: clamp(0.3 + B.length * 0.025, 0.4, 0.65) * clamp(Math.max(...B.map(w => w.force)) * 1.5, 0.5, 1), side: 0 }); t += 1.4; } }
     for (let i = out.length; i--;) if (out[i].slow && busy(out[i].t + 0.8).length) out.splice(i, 1); // the road goes by under the feet of those who walk on it, and they are heard already
     small.sort((p, q) => q.v - p.v || p.t - q.t); const kept = shelf(), solid = shelf(out.filter(o => !o.walk && o.name !== 'walk' && o.name !== 'stir'));
     for (const e of small) if (e.t > 1 && !kept.near(e.t, 0.17) && !solid.near(e.t, 0.25) && kept.near(e.t, 0.5) + heard.near(e.t, 0.5) < 4 && free(e) && !moving.some(h => e.t > h.t - 0.1 && e.t < h.t + h.long * 0.8 && e.v < 0.6)) { kept.put(e); out.push(e); }

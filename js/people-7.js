@@ -37,11 +37,11 @@
   const mutt = (tone, patch) => {
     const leg = { box: [-18, -92, 40, 108], draw: p => p.piece(blob([[-11, 10], [2, 14], [11, 6], [7, -30], [5, -66], [17, -72], [15, -80, 1], [-6, -80, 1], [-7, -50]]), { tone, dir: 88, puff: 8, edge: 2.2 }) };
     const hind = { box: [-26, -204, 56, 224], draw: p => p.piece(blob([[-18, 14], [6, 18], [16, -10], [7, -80], [-9, -120], [0, -172], [14, -182], [12, -196, 1], [-12, -196, 1], [-18, -130], [-13, -80]]), { tone, dir: 88, puff: 9, edge: 2.2 }) };
-    return { id: null, spot: '#fff', rig: 'dog', leg: 0.4, parts: {
-      armB: { ...leg, on: 'torso', at: [92, 6], z: -2 }, thB: { ...hind, on: 'root', at: [-4, -4], z: -2 },
+    return { id: null, spot: '#fff', rig: 'dog', leg: 0.4, sole: 0.04, parts: {
+      armB: { ...leg, on: 'torso', at: [92, 0], z: -2 }, thB: { ...hind, on: 'root', at: [-4, -4], z: -2 },
       tails: { box: [-60, -10, 76, 90], on: 'root', at: [-8, 14], z: -1, draw: p => p.piece(blob([[6, -4], [-16, 6], [-36, 30], [-42, 70, 1], [-28, 38], [-8, 16], [10, 10]]), { tone, dir: 40, puff: 6, edge: 2.2 }) },
       torso: { box: [-34, -52, 160, 100], on: 'root', at: [0, 0], z: 0, draw(p) { p.piece(blob([[-20, 6], [-10, 25], [40, 20], [86, 30], [110, 18], [108, -16], [84, -30], [30, -16], [-12, -20]]), { tone, dir: 8, puff: 22, edge: 2.4 }); for (const [x, y, w, h] of patch) p.cut(oval(x, y, w, h), { tone: 1, dir: 20 }); } },
-      thF: { ...hind, on: 'root', at: [4, -4], z: 1 }, armF: { ...leg, on: 'torso', at: [98, 4], z: 1 },
+      thF: { ...hind, on: 'root', at: [4, -4], z: 1 }, armF: { ...leg, on: 'torso', at: [98, -2], z: 1 },
       head: { box: [-36, -34, 112, 90], on: 'torso', at: [106, 26], z: 2, face: 1, draw(p) {
         p.piece(blob([[-22, -14], [-24, 14], [-8, 32], [16, 30], [32, 18], [58, 12], [62, 1], [54, -8], [26, -10], [6, -24]]), { tone, dir: 20, puff: 15, edge: 2.4 }); p.piece(blob([[-14, 28], [-26, 14], [-28, -14], [-16, -18, 1], [-6, 2], [2, 26]]), { tone: tone * 0.7, dir: 80, puff: 6, edge: 2.4 });
         p.piece(oval(59, 8, 6, 5), { tone: 0.02, edge: 1.6 }); p.cut(oval(22, 16, 4.4), { tone: 1 }); p.cut(oval(23, 16, 2), { tone: 0 }); p.line(open([[56, -2], [38, -4], [28, -2]]), 2.4);

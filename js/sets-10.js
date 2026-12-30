@@ -6,7 +6,7 @@
 (() => {
   const KT = (window.KT ||= {});
   const { Plate, blob, poly, oval, rect, seeded } = KT;
-  const { open, branch, leaf, boards, logs, folds, chair, paper, door, table, candlestick, bookcase, bed, picture, balusters, paned, put, FULL, FL, bust, nape, eagle, steed, horse, wheel, text, tree, gusts, house, armchair, sofa, pillow, cover, icon, chandelier } = KT.KIT;
+  const { open, branch, limb, leaf, boards, logs, folds, chair, paper, door, table, candlestick, bookcase, bed, picture, balusters, paned, put, FULL, FL, bust, nape, eagle, steed, horse, wheel, text, tree, gusts, house, armchair, sofa, pillow, cover, icon, chandelier } = KT.KIT;
 
   /* the same helpers at another place and size */
   const off = (p, dx, dy, s, draw) => { const q = Object.create(p); Object.assign(q, { x0: (p.x0 - dx) / s, y0: (p.y0 - dy) / s, w: p.w / s, h: p.h / s, ppu: p.ppu * s }); p.g.save(); p.g.translate(dx, dy); p.g.scale(s, s); draw(q); p.g.restore(); };
@@ -209,7 +209,7 @@
     return f;
   };
   function chariot(p) { p.piece(blob([[-8.8, 5.0, 1], [-9.3, 7.0], [-8.7, 8.6, 1], [-6.9, 8.2], [-4.4, 8.4], [-2.2, 8.0, 1], [-1.7, 6.4], [-2.4, 5.0, 1]]), { tone: 0.95, dir: 0, puff: 0.5, edge: 0.08 }); p.line(open([[-8.6, 7.7], [-6.8, 7.4], [-4.4, 7.56], [-2.2, 7.2]]), 0.1); p.line(open([[-8.5, 5.6], [-2.4, 5.6]]), 0.1); eagle(p, -5.5, 6.3, 0.52, 0.5); p.line(open([[-2.0, 5.2], [0.2, 5.0], [4.6, 5.2]]), 0.14, 0.9, 0); p.line(open([[-2.4, 7.6], [0.6, 7.0], [3.4, 6.9]]), 0.06, 0.95); }
-  function standAside(p, x, y, s, m) { const q = (u, v, c) => [x + u * s * m, y + v * s, c], B = a => blob(a.map(z => q(...z))), o = { tone: 0.12, dir: 90, edge: 0.06 }; p.piece(B([[-0.34, 0, 1], [-0.3, 1.3], [-0.44, 2.4], [-0.1, 2.72], [0.34, 2.5], [0.4, 1.3], [0.56, 0, 1], [0.24, 0, 1], [0.06, 1.1], [-0.06, 0, 1]]), o); p.piece(oval(...q(0.02, 3.06).slice(0, 2), 0.3 * s, 0.34 * s), { ...o, tone: 0.8 }); p.piece(B([[-0.4, 3.24, 1], [0.44, 3.32, 1], [0.44, 3.42, 1], [0.24, 3.4, 1], [0.2, 4.0, 1], [-0.28, 3.96, 1], [-0.24, 3.34, 1], [-0.4, 3.32, 1]]), o); p.line(open([q(-0.2, 2.3).slice(0, 2), q(-0.8, 2.0).slice(0, 2), q(-1.2, 2.6).slice(0, 2)]), 0.2 * s, 0.12); }
+  function standAside(p, x, y, s, m) { const q = (u, v, c) => [x + u * s * m, y + v * s, c], B = a => blob(a.map(z => q(...z))), o = { tone: 0.12, dir: 90, edge: 0.06 }; for (const [i, a, f] of [[0, -0.12, -0.2], [1, 0.2, 0.36]]) limb(p, [q(a, 1.5), q((a + f) / 2, 0.76), q(f, 0.04)], 0.17 * s, 0.12 * s, { ...o, far: 1, pair: i, knee: -m }); p.piece(B([[-0.33, 1.15, 1], [-0.3, 1.4], [-0.44, 2.4], [-0.1, 2.72], [0.34, 2.5], [0.4, 1.4], [0.42, 1.15, 1]]), o); p.piece(oval(...q(0.02, 3.06).slice(0, 2), 0.3 * s, 0.34 * s), { ...o, tone: 0.8 }); p.piece(B([[-0.4, 3.24, 1], [0.44, 3.32, 1], [0.44, 3.42, 1], [0.24, 3.4, 1], [0.2, 4.0, 1], [-0.28, 3.96, 1], [-0.24, 3.34, 1], [-0.4, 3.32, 1]]), o); p.line(open([q(-0.2, 2.3).slice(0, 2), q(-0.8, 2.0).slice(0, 2), q(-1.2, 2.6).slice(0, 2)]), 0.2 * s, 0.12); }
 
   /* "there are invisible threads binding the counsel for the defense with the jury" (XII.14) */
   const threads = () => put(-3.05, [-10.6, 1.6, 15.4, 4.4], p => { for (let i = 0; i < 12; i++) { const row = i > 5, x = (row ? -8.9 : -9.2) + (i % 6) * 0.88, y = row ? 3.98 : 2.86, a = 3.0, b = 3.1 + i * 0.05; p.line(open([[a, b], [(a + x) / 2, (b + y) / 2 - 0.5 + (i % 4) * 0.1], [x + 0.3, y]]), 0.026, 1, 0); } }, { id: 'cthreads', hinge: 3.0, self: 0.8, spot: '#ffe9b0', spotK: 0.6 });

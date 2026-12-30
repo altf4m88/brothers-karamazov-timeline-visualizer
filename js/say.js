@@ -14,7 +14,7 @@
     const N = Math.ceil(cue.length * 20) + 4, m = new Float32Array(N);
     const add = (t0, t1, much, flow, on) => { const d = t1 - t0; if (d < 0.05 || much < 0.01) return; for (let i = Math.max(0, Math.ceil(t0 * 20)); i < N && i <= t1 * 20; i++) { const t = i / 20; if (on && (t < on[0] || t >= on[1])) continue; const u = (t - t0) / d, v = 6 * u * (1 - u); m[i] += much / d * (flow ? 0.65 + 0.35 * v : v); } };
     for (const a of cue.cast) for (let i = 1; i < a.play.length; i++) {
-      const [t0, p] = a.play[i - 1], [t1, q, flow] = a.play[i]; if ((p.y || 0) < -1900 || (q.y || 0) < -1900) continue; let much = 0;
+      const [t0, p, , step] = a.play[i - 1], [t1, q, flow, foot, way] = a.play[i]; if ((p.y || 0) < -1900 || (q.y || 0) < -1900) continue; let much = step !== undefined || foot !== undefined ? 1.4 : way?.n ? 2 * way.n : 0; // the legs of somebody on his way (feet.js); a dog has his whole way in one piece
       for (const j of new Set([...Object.keys(p), ...Object.keys(q)])) { const d = Math.abs((q[j] || 0) - (p[j] || 0)); much += j === 'x' || j === 'y' ? d * a.size * 0.03 : j === 'z' || j === 'turn' ? d : d / 60; } // whoever turns round is a card seen edge-on for a moment: nobody may stop there
       add(t0, t1, much, flow, a.on);
     }

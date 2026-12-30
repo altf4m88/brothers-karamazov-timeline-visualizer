@@ -34,6 +34,22 @@
     pts.forEach((q, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, w = w0 + (w1 - w0) * i / (pts.length - 1); const nx = -(b[1] - a[1]) / d * w, ny = (b[0] - a[0]) / d * w; L.push([q[0] + nx, q[1] + ny]); R.unshift([q[0] - nx, q[1] - ny]); });
     p.piece(blob([...L, ...R]), { tone: o.tone ?? 0.5, dir: o.dir ?? 90, puff: Math.max(w0, 0.05), edge: 0.03 });
   }
+  /* ---------- what moves by itself on a plate that travels; the stage turns it (walk, in stage.js) ---------- */
+  /* a small plate for such a part, just where it would have been drawn, also when the drawing is shifted, smaller or the other way round */
+  function own(p, pts, r, draw) {
+    const B = p.base.inverse().multiply(p.g.getTransform()), at = ([x, y]) => [B.a * x + B.e, B.d * y + B.f], k = Math.abs(B.d), P = pts.map(at), X = P.map(q => q[0]), Y = P.map(q => q[1]), x = Math.min(...X) - r * k, y = Math.min(...Y) - r * k;
+    const q = new Plate(x, y, Math.max(...X) - x + r * k, Math.max(...Y) - y + r * k, p.base.a), v = Object.create(q); q.g.transform(B.a, 0, 0, B.d, B.e, B.f);
+    draw(Object.assign(v, { x0: Math.min((q.x0 - B.e) / B.a, (q.x0 + q.w - B.e) / B.a), y0: (q.y0 - B.f) / B.d, w: q.w / k, h: q.h / k, ppu: q.ppu * k })); return { q, at, k, side: Math.sign(B.a) };
+  }
+  /* A leg of two pieces: hip, knee and foot as they are drawn. far: it is behind the body; pair: 0 or 1, the legs of a pair go forward together; knee: the side to which it bends; stands: where the foot is when he stands, if it is drawn in the middle of a step; runs: { at, r, from } the foot goes round and round, as in a gallop; bits: other drawings for the two pieces. */
+  function limb(p, [a, b, c], w0, w1, { far = false, pair = 0, knee = 1, stands, runs, foot, bits, ...o } = {}) {
+    const wm = (w0 + w1) / 2, mid = (m, n) => [(m[0] + n[0]) / 2, (m[1] + n[1]) / 2], up = own(p, [a, b], w0 + 0.08, bits ? bits[0] : q => branch(q, [a, mid(a, b), b], w0, wm, o)), low = own(p, [b, c], w0 + 0.08, bits ? bits[1] : q => { branch(q, [b, mid(b, c), c], wm, w1, o); foot?.(q); });
+    p.parts.push({ a: up.at(a), b: up.at(b), c: up.at(c), stands: up.at(stands || c), far, pair, knee: knee * up.side, runs: runs && { at: up.at(runs.at), r: runs.r.map(v => v * up.k), from: runs.from, side: up.side }, up: up.q, low: low.q });
+  }
+  /* a leg in one piece, thick or very small: hip and foot, and how far the drawing reaches round them */
+  function stump(p, a, c, r, draw, { far = false, pair = 0 } = {}) { const up = own(p, [a, c], r, draw); p.parts.push({ a: up.at(a), c: up.at(c), stands: up.at(c), far, pair, up: up.q }); }
+  /* a wheel: it turns as far as the plate goes */
+  function turning(p, x, y, R, draw) { const up = own(p, [[x - R, y - R], [x + R, y + R]], 0.06, draw); p.parts.push({ a: up.at([x, y]), R: R * up.k, up: up.q }); }
   function folds(p, x0, x1, y0, y1, n, { tone = 0.6, r = seeded(5), hem = 0.12, sway = 0 } = {}) {
     for (let i = 0; i < n; i++) {
       const w = (x1 - x0) / n, a = x0 + i * w, d = sway * (i / n);
@@ -266,5 +282,5 @@
     for (let i = 0; i < 130; i++) p.piece(blob([[-13 + i * 0.2, -5.45, 1], [-12.84 + i * 0.2, -5.45, 1], [-12.82 + i * 0.2, -5.95], [-13.02 + i * 0.2, -5.95]]), { tone: 0.9, dir: 90, edge: 0.02, puff: 0.05 });
     return p;
   }
-  Object.assign(KT, { SETS: { cell, cana }, THEATRE: { drape, valance, apron, curtain }, STARS, seeded, KIT: { open, boards, logs, leaf, branch, folds, icon, hangingLamp, chair, pot, floorPlate, floorGrass, flower } });
+  Object.assign(KT, { SETS: { cell, cana }, THEATRE: { drape, valance, apron, curtain }, STARS, seeded, KIT: { open, boards, logs, leaf, branch, limb, stump, turning, folds, icon, hangingLamp, chair, pot, floorPlate, floorGrass, flower } });
 })();

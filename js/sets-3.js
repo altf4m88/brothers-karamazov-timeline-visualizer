@@ -2,7 +2,7 @@
 (() => {
   const KT = (window.KT ||= {});
   const { Plate, blob, poly, oval, rect, seeded } = KT;
-  const { open, boards, logs, branch, folds, icon, hangingLamp, chair, pot, paper, window_, door, table, candlestick, flames, sofa, stove, mirror, picture, beamTop, skyFlat, tree, fence, house, glowFlat, wheel, horse, FL, put, FULL, bushAt, dome, samovar, bottle, cup, plate } = KT.KIT;
+  const { open, boards, logs, branch, limb, folds, icon, hangingLamp, chair, pot, paper, window_, door, table, candlestick, flames, sofa, stove, mirror, picture, beamTop, skyFlat, tree, fence, house, glowFlat, wheel, horse, FL, put, FULL, bushAt, dome, samovar, bottle, cup, plate } = KT.KIT;
 
   /* ---------- pieces ---------- */
   /* One head in a crowd, in profile. m = 1 looks right. */
@@ -45,8 +45,8 @@
   /* A horse at full stretch, cut as one dark shape with the light caught along its back. */
   function steed(p, x, y, s, { tone = 0.1, phase = 0, dip = 0, bow = false } = {}) {
     const h = (u, v) => v - dip * Math.max(0, u - 0.4) * 0.55, q = (u, v, c) => [x + u * s, y + h(u, v) * s, c], B = a => blob(a.map(z => q(...z))), o = { tone, dir: 12, edge: 0.05 }, w = Math.sin(phase) * 0.22;
-    const leg = pts => { branch(p, pts.map(a => [x + a[0] * s, y + a[1] * s]), 0.15 * s, 0.05 * s, o); const e = pts[pts.length - 1], d = pts[pts.length - 2], a = Math.atan2(e[1] - d[1], e[0] - d[0]); p.piece(blob([[-0.03, 0.07], [0.14, 0.1, 1], [0.14, -0.1, 1], [-0.03, -0.07]].map(([u, v, c]) => [x + (e[0] + u * Math.cos(a) - v * Math.sin(a)) * s, y + (e[1] + u * Math.sin(a) + v * Math.cos(a)) * s, c])), o); };
-    leg([[0.75, 1.25], [1.3 + w, 1.0], [1.72 + w, 1.12]]); leg([[-0.85, 1.35], [-1.25 - w, 0.95], [-1.95 - w, 0.86]]);
+    const leg = (pts, far) => { const e = pts[2], d = pts[1], a = Math.atan2(e[1] - d[1], e[0] - d[0]), fore = pts[0][0] > 0; limb(p, pts.map(a => [x + a[0] * s, y + a[1] * s]), 0.15 * s, 0.05 * s, { ...o, far, knee: fore ? 1 : -1, runs: { at: [x + (fore ? 1.15 : -1.15) * s, y + (fore ? 0.65 - dip * 0.3 : 0.6) * s], r: [(fore ? 0.55 : 0.62) * s, 0.34 * s], from: (fore ? 0 : Math.PI) + phase + (far ? 0 : 0.5) }, foot: g => g.piece(blob([[-0.03, 0.07], [0.14, 0.1, 1], [0.14, -0.1, 1], [-0.03, -0.07]].map(([u, v, c]) => [x + (e[0] + u * Math.cos(a) - v * Math.sin(a)) * s, y + (e[1] + u * Math.sin(a) + v * Math.cos(a)) * s, c])), o) }); };
+    leg([[0.75, 1.25], [1.3 + w, 1.0], [1.72 + w, 1.12]], true); leg([[-0.85, 1.35], [-1.25 - w, 0.95], [-1.95 - w, 0.86]], true);
     p.piece(B([[-1.05, 1.62], [-1.5, 1.86], [-2.1, 1.7], [-2.75, 1.86, 1], [-2.3, 1.5], [-2.55, 1.36, 1], [-1.9, 1.38], [-1.4, 1.46], [-1.05, 1.36]]), { ...o, dir: 170 });
     p.piece(B([[-1.16, 1.5], [-0.98, 1.8], [-0.4, 1.74], [0.2, 1.72], [0.62, 1.92], [0.98, 2.34], [1.28, 2.66], [1.34, 2.94, 1], [1.46, 2.68], [1.74, 2.46], [2.06, 2.16], [2.04, 2.0], [1.84, 1.97], [1.56, 2.16], [1.36, 2.12], [1.18, 1.72], [1.1, 1.32], [0.8, 1.04], [0.2, 1.06], [-0.44, 1.2], [-0.84, 1.14]]), { ...o, puff: 0.3 * s });
     p.piece(B([[1.34, 2.74], [1.02, 2.72], [0.6, 2.98, 1], [0.78, 2.6], [0.3, 2.72, 1], [0.56, 2.36], [0.02, 2.36, 1], [0.42, 2.02], [0.72, 1.98], [1.04, 2.36]]), { ...o, tone: tone * 0.6, dir: 165 });

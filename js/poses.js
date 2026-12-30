@@ -46,48 +46,43 @@
     limp: { torso: -8, head: -24, armF: 12, foreF: 6, armB: 6, foreB: 4 },
   };
   const P = (...a) => Object.assign({}, ...a.map(p => typeof p === 'string' ? (POSE[p] || (() => { throw new Error('no pose ' + p); })()) : p));
-  const A = (who, x, z, o, ...play) => ({ who, x, z, size: 1.2, ...o, play: stepped(play.map(([t, ...p]) => [t, P(...p)]), who, o.size ?? 1.2, o) });
+  const A = (who, x, z, o, ...play) => ({ who, x, z, size: 1.2, ...o, play: stepped(play.map(([t, ...p]) => [t, P(...p.filter(q => !Array.isArray(q))), ...(p.find(Array.isArray) || [])]), who, o.size ?? 1.2, o) });
   /* walk from x0 to x1 (local hundredths, in the direction the puppet faces) between two times, then settle */
   function walk(t0, t1, d0, d1, base = {}) {
-    const go = (u, ...p) => [t0 + (t1 - t0) * u, ...p, { x: d0 + (d1 - d0) * u }], keep = Object.fromEntries(ARMS.filter(j => j in base).map(j => [j, base[j]]));
-    return [go(0, 'stand', base), ...gait('walk', t1 - t0, Math.abs(d1 - d0) / 100, 1, (d1 - d0) * (base.turn ?? 1) < 0).keys.map(([u, q]) => go(u, base, q, keep)), go(1, 'stand', base)];
+    const go = (u, ...p) => [t0 + (t1 - t0) * u, ...p, { x: d0 + (d1 - d0) * u }], keep = Object.fromEntries(ARMS.filter(j => j in base).map(j => [j, base[j]])), { keys, ...way } = gait('walk', t1 - t0, Math.abs(d1 - d0) / 100, 1, (d1 - d0) * (base.turn ?? 1) < 0);
+    return [go(0, 'stand', base), ...keys.map(([u, q, foot]) => go(u, base, q, keep, [1, foot])), go(1, 'stand', base, [1, , way])];
   }
   /* One actor directed by places on the stage (its own x). Keys, in order:
        [second, place, ...poses]                     there at that second
        ['walk' | 'run', second, place, ...poses]     steps from the last place, arriving then; 'walk+' and 'run+' keep the arms of the pose on the way
        ['borne', second, place, ...poses]            carried there, in that pose, in step with the people who walk
+       ['trot' | 'leap', second, place, ...poses]    a dog, trotting or in leaps
      He turns the way he goes. `turn` (1 right, -1 left), `z` (depth, added to the actor's own) and `h` (the height of the ground: a step, a bridge, a slope) hold until the next change. */
   /* How big the children are beside the grown-ups, whose size runs from 1.1 to 1.3: Ilyusha, "an undersized weakly" boy of nine, comes up to his father's shoulder; Kolya, whose great grief is "his being so short", stays below every man. */
   const GROWN = { ilyusha: 0.8, ilyushaBread: 0.8, ilyushaToy: 0.8, ilyushaBed: 0.8, ilyushaShade: 0.92, misha: 0.9, zosimaBoy: 0.84, nastya: 0.87, kostya: 0.87, ivanBoy: 0.88, alyoshaBoy: 0.9, lyuba: 0.92, fedya: 0.86, lyosha: 0.85, sevChildB: 0.92, serfBoy: 0.84, girlFive: 0.74, girlSeven: 0.84, girlHoop: 0.8, boyYard: 0.78, richardTot: 0.78, richardLad: 0.94, jobGirl: 0.84, jobBoy: 0.8, kBoy: 0.8, kGirl: 0.76, facBoy: 0.84, facGirl: 0.82, facBoyB: 0.8, facGirlB: 0.78 };
   const grown = who => GROWN[who] ?? (/^(boy|room|kolya|kartashov)/.test(who) ? 0.86 : 1);
-  /* How people get about. A step is as long as the way asks for and as the legs allow, so that the foot on the ground stays where it is while the other is lifted past it: nobody skates, and nobody treads on the spot.
-     beat, quick, slow: seconds a step takes, if it can, at the least and at the most; short, long: between these lengths the beat is kept; reach: how far the two poses carry him; lift: how the knee is raised in passing. All of it for legs of length 1. */
+  /* How people get about: how many steps to a way, how fast, and what arms and back do with them. The feet themselves are in feet.js. A step is as long as the way asks for and as the legs allow: nobody skates, and nobody treads on the spot.
+     beat, quick, slow: seconds a step takes, if it can, at the least and at the most; short, long: between these lengths the beat is kept; reach: a full stride; stand: for how much of a step the foot is on the ground before the body is over it. All of it for legs of length 1. */
   const GAIT = {
-    walk: { beat: 0.42, quick: 0.26, slow: 0.7, short: 0.6, long: 1.95, reach: 1.9, lift: [32, -66], legs: ['walkA', 'walkB'], foot: 1 },
-    run: { beat: 0.24, quick: 0.16, slow: 0.34, short: 1, long: 2.7, reach: 2.5, lift: [48, -96], legs: ['stride', 'strideB'], foot: 2 },
+    walk: { beat: 0.42, quick: 0.26, slow: 0.7, short: 0.6, long: 1.95, reach: 1.9, stand: 0.6, arms: ['walkA', 'walkB'], foot: 1 },
+    run: { beat: 0.24, quick: 0.16, slow: 0.34, short: 1, long: 2.7, reach: 2.5, stand: 0.36, arms: ['stride', 'strideB'], foot: 2 },
   };
   const LEGS = ['thF', 'shF', 'thB', 'shB', 'skU', 'skL'], SWING = ['armF', 'foreF', 'armB', 'foreB'], ARMS = ['torso', 'head', 'armF', 'foreF', 'handF', 'armB', 'foreB', 'handB'];
   const REST = KT.REST, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), limbs = {};
-  const legOf = who => limbs[who = who.split('#')[0]] ??= (() => { const d = KT.CAST[who]?.(); return !d || d.rig === 'beast' ? 0 : d.leg ?? 1; })(); // 0: it has no legs to walk with
-  /* the keys of a way: [share of the time, pose of the legs, foot], a foot (1 walking, 2 running) where one comes down. side: which leg goes first; back: he steps backwards */
+  const legOf = who => limbs[who = who.split('#')[0]] ??= (() => { const d = KT.CAST[who]?.(); return !d || d.rig === 'beast' || d.rig === 'dog' ? 0 : d.leg ?? 1; })(); // 0: it has no legs, or not two
+  /* a way in steps. keys: [share of the time, pose, foot], foot 1 (walking) or 2 (running) where one comes down, else 0; n steps; lead: the foot that goes first. side: whose turn it is; back: he steps backwards */
   function gait(how, seconds, far, side, back) {
     let g = GAIT[how], n = Math.max(1, Math.round(seconds / g.beat)); const spot = far < 0.02; // on the spot: then it is the scenery that goes by
     if (!spot && far / n > g.long) n = Math.max(n, Math.min(Math.ceil(far / g.long), Math.floor(seconds / g.quick)));
     else if (!spot && far / n < g.short) n = Math.max(1, Math.min(n, Math.max(Math.round(far / g.short), Math.ceil(seconds / g.slow))));
     if (far / n > g.long * 1.05) g = GAIT.run; // so long a step is taken at a run
-    const f = spot ? 1 : clamp(far / n / g.reach, 0.14, 1.12), up = clamp(0.3 + 0.9 * f, 0.3, 1), beat = seconds / n, keys = [];
-    const spread = i => { const w = POSE[g.legs[(side + i) % 2]], o = { y: 0 }; for (const j of LEGS) o[j] = REST[j] + ((w[j] ?? REST[j]) - REST[j]) * f; for (const j of SWING) o[j] = POSE.stand[j] + ((w[j] ?? POSE.stand[j]) - POSE.stand[j]) * up; o.torso = (w.torso || 0) * Math.min(1, f + 0.2); return o; };
-    const still = { ...POSE.stand, y: 0 }; for (const j of LEGS) still[j] = REST[j];
-    const pass = (i, w, v, k) => { // between two spreads, or between one and standing still: A bears him, B goes by
-      const A = ((side + i) % 2 === 0) !== !!back ? 'F' : 'B', B = A === 'F' ? 'B' : 'F', o = { y: 3 * up }; for (const j in v) if (j !== 'y') o[j] = ((w[j] ?? 0) + (v[j] ?? 0)) / 2;
-      if (k === 1) { o['th' + A] = 1; o['sh' + A] = -3; } o['th' + B] = g.lift[0] * up * k; o['sh' + B] = g.lift[1] * up * k; return o;
-    };
+    const f = spot ? 1 : clamp(far / n / g.reach, 0.14, 1.12), up = clamp(0.3 + 0.9 * f, 0.3, 1), keys = [];
+    const spread = i => { const w = POSE[g.arms[(side + i) % 2]], o = { y: 0 }; for (const j of LEGS) o[j] = REST[j]; for (const j of SWING) o[j] = POSE.stand[j] + ((w[j] ?? POSE.stand[j]) - POSE.stand[j]) * up; o.torso = (w.torso || 0) * Math.min(1, f + 0.2); return o; }; // the arm goes forward with the other leg
     for (let i = 1; i <= n; i++) {
-      if (i > 1) keys.push([(i - 1) / n, pass(i - 1, spread(i - 1), spread(i), 1)]); else if (beat > 0.2) keys.push([0.3 / n, pass(0, still, spread(1), 0.7)]);
-      keys.push([(i - 0.4) / n, spread(i), g.foot]);
+      if (i > 1) { const a = spread(i - 1), b = spread(i), o = {}; for (const j in a) o[j] = (a[j] + b[j]) / 2; keys.push([(i - g.stand - 0.5) / n, o, 0]); }
+      keys.push([(i - g.stand) / n, spread(i), g.foot]);
     }
-    if (beat > 0.3) keys.push([(n - 0.2) / n, pass(n, spread(n), still, 0.7)]);
-    return { keys, n };
+    return { keys, n, foot: g.foot, lead: (side % 2 === 0) !== !!back ? 'F' : 'B', back: !!back };
   }
   const of = (p, j) => p[j] ?? REST[j], soft = k => (k = clamp(k, 0, 1)) * k * (3 - 2 * k);
   const upright = p => Math.abs(of(p, 'thF')) < 13 && Math.abs(of(p, 'thB')) < 13 && Math.abs(of(p, 'shF')) < 20 && Math.abs(of(p, 'shB')) < 20 && Math.abs(of(p, 'lean')) < 25;
@@ -97,13 +92,13 @@
     const taken = (t0, t1) => (o.glides || []).some(([a, b]) => t0 > a - 0.02 && t1 < b + 0.02);
     const out = [play[0]]; let side = 0;
     for (let i = 1; i < play.length; i++) {
-      const [t0, a] = play[i - 1], [t1, b, flow] = play[i], dx = of(b, 'x') - of(a, 'x'), far = Math.hypot(dx / 100, (of(b, 'z') - of(a, 'z')) / size) / leg, D = t1 - t0;
+      const [t0, a, , , , g0] = play[i - 1], [t1, b, flow, , , g1] = play[i], dx = of(b, 'x') - of(a, 'x'), far = Math.hypot(dx / 100, (of(b, 'z') - of(a, 'z')) / size) / leg, D = t1 - t0;
       if (!flow && far > 0.3 && !taken(t0, t1) && D > 0.11 && D < 9 && Math.abs(of(a, 'y') - of(b, 'y')) < 16 && upright(a) && upright(b)) {
-        const T = Math.min(D, Math.max(1, Math.round(far / 0.7)) * 0.75), how = far / T > 3.4 ? 'run' : 'walk', { keys, n } = gait(how, T, far, side, dx * of(b, 'turn') < 0); side = (side + n) % 2;
+        const T = Math.min(D, Math.max(1, Math.round(far / 0.7)) * 0.75), how = far / T > 3.4 ? 'run' : 'walk', { keys, ...way } = gait(how, T, far, side, dx * of(b, 'turn') < 0); side = (side + way.n) % 2; way.far = far * leg;
         const mix = u => { const o = {}, k = soft(u * T / D); for (const j in REST) o[j] = of(a, j) + (of(b, j) - of(a, j)) * k; o.x = of(a, 'x') + dx * u; o.z = of(a, 'z') + (of(b, 'z') - of(a, 'z')) * u; o.turn = of(b, 'turn'); return o; };
-        for (const [u, q, foot] of keys) { const m = mix(u); for (const j of LEGS) m[j] = q[j]; m.y += q.y; out.push([t0 + T * u, m, 1, foot]); }
-        if (T < D - 0.1) out.push([t0 + T, mix(1), 1]);
-        out.push([t1, b, T < D - 0.1 ? 0 : 1]);
+        const floor = u => g0 == null ? undefined : g0 + (g1 - g0) * soft(u * T / D);
+        for (const [u, q, foot] of keys) { const m = mix(u); for (const j of LEGS) m[j] = q[j]; out.push([t0 + T * u, m, 1, foot, , floor(u)]); }
+        if (T < D - 0.1) out.push([t0 + T, mix(1), 1, , way, floor(1)], [t1, b, 0, , , g1]); else out.push([t1, b, 1, , way, g1]);
       } else out.push(play[i]);
     }
     return out;
@@ -136,22 +131,24 @@
   const STEPS = { walk: 0.42, run: 0.22, borne: 0.42 };
   function M(who, z, o, ...keys) {
     const size = +((o.size ?? 1.2) * grown(who.split('#')[0])).toFixed(3), keyed = []; let t = 0, x = 0, turn = 1, dz = 0, dh = 0, side = 1;
-    const put = (T, X, { h, ...p }, flow, foot) => { keyed.push([T, { ...p, y: (p.y || 0) + dh / size * 100, x: X / size * 100, turn, z: dz }, flow, foot]); t = T; x = X; };
+    const put = (T, X, { h, ...p }, flow, foot, way) => { keyed.push([T, { ...p, y: (p.y || 0) + dh / size * 100, x: X / size * 100, turn, z: dz }, flow, foot, way, dh / size * 100]); t = T; x = X; }; // a key of a play: [second, pose, flows on evenly, foot (only in the middle of a way), the way that ends here, how high the ground is]
     for (const k of keys) {
       if (typeof k[0] === 'number') { const p = P(...k.slice(2)); const first = keyed.length && (p.turn ?? turn) !== turn && k[0] - t > 0.45; dz = p.z ?? dz; if (first) put(k[0] - 0.3, k[1], p); turn = p.turn ?? turn; dh = p.h ?? dh; put(k[0], k[1], p); continue; } // he turns quickly, at the end
       const [name, T, X, ...ps] = k, p = P(...ps), how = name.replace('+', ''), t0 = t, x0 = x, z0 = dz, z1 = p.z ?? dz, h0 = dh, h1 = p.h ?? dh, keep = name.endsWith('+') ? Object.fromEntries(ARMS.filter(j => j in p).map(j => [j, p[j]])) : {};
       turn = p.turn ?? (X < x0 ? -1 : X > x0 ? 1 : turn);
-      const go = (u, q, foot) => { dz = z0 + (z1 - z0) * u; dh = h0 + (h1 - h0) * u; put(t0 + (T - t0) * u, x0 + (X - x0) * u, q, 1, foot); }, leg = legOf(who) || 1;
-      if (how === 'borne') { const n = Math.max(2, Math.round((T - t0) / STEPS.borne)); for (let i = 1; i <= n; i++) go(i / n, p); continue; }
-      const { keys: way, n } = gait(how, T - t0, Math.hypot(X - x0, z1 - z0) / size / leg, side, (X - x0) * turn < 0); side = (side + n) % 2; // the other leg goes on where this one stops
+      const go = (u, q, foot, way) => { dz = z0 + (z1 - z0) * u; dh = h0 + (h1 - h0) * u; put(t0 + (T - t0) * u, x0 + (X - x0) * u, q, 1, foot, way); }, leg = legOf(who) || 1, far = Math.hypot(X - x0, z1 - z0) / size;
+      if (how === 'borne') { const n = Math.max(2, Math.round((T - t0) / STEPS.borne)); for (let i = 1; i <= n; i++) go(i / n, p, undefined, 'borne'); continue; }
+      if (how === 'leap') { go(1, p, undefined, { n: Math.max(1, Math.min(Math.round(Math.max((T - t0) / 0.4, far / 3)), Math.floor((T - t0) / 0.28))), leap: 1 }); continue; }
+      if (how === 'trot') { const n = Math.max(1, Math.round((T - t0) / clamp(0.45 * (T - t0) / Math.max(0.01, far), 0.19, 0.3))); go(1, p, undefined, { n, side }); side = (side + n) % 2; continue; }
+      const { keys: steps, ...way } = gait(how, T - t0, far / leg, side, (X - x0) * turn < 0); side = (side + way.n) % 2; way.far = far; // the other leg goes on where this one stops
       const a = { ...keyed[keyed.length - 1]?.[1] }, D = T - t0, on = upright(a) && Math.abs((a.y || 0) - h0 / size * 100) < 20, off = upright(p) && Math.abs(p.y || 0) < 20, faced = a.turn ?? turn, now = turn; a.y = (a.y || 0) - h0 / size * 100;
-      for (const [u, q, foot] of way) {
+      for (const [u, q, foot] of steps) {
         if ((!on && u * D < 0.34) || (!off && (1 - u) * D < 0.34)) continue; // he gets up first, and goes down at the end
         const o = { ...q, ...keep }, w = Math.min(1, u * D / 0.45, (1 - u) * D / 0.45), k = soft(u); // the arms, the head and the back pass from what he did before into the walk, and out of it into what he does next
         for (const j in REST) if (!LEGS.includes(j) && j !== 'x' && j !== 'z' && j !== 'turn') { const r = of(a, j) + (of(p, j) - of(a, j)) * k; o[j] = r + ((o[j] ?? REST[j]) - r) * w; }
         turn = faced + (now - faced) * soft(u * D / 0.36); go(u, o, foot);
       }
-      turn = now; go(1, p);
+      turn = now; go(1, p, undefined, way);
     }
     const play = stepped(keyed, who, size, o);
     /* the bandaged finger is on his left hand: the far one when he faces right, the near one when he faces left */
@@ -183,6 +180,8 @@
     for (const id in doors) { const w = doors[id], at = t => { let v = w[0][1]; for (const [T, W] of w) if (T <= t) v = W; return v; }; o[id] = [...y.map(([t, v]) => [t, { y: v, w: at(t) }]), ...w.filter(([T]) => !y.some(([t]) => t === T)).map(([T, W]) => { let v = y[0][1]; for (const [t, Y] of y) if (t <= T) v = Y; return [T, { y: v, w: W }]; })].sort((a, b) => a[0] - b[0]); }
     if (floor) o[floor] = [...(came ? [[0, { y: -6 }], [came + (drop ? TRIP - 0.41 : 0), { y: -6 }], [came + (drop ? TRIP - 0.4 : 0.01), {}]] : [[0, {}]]), ...(went ? [[went, {}], [went + 0.01, { y: -6 }]] : []), ...(again ? [[again + TRIP - 0.41, { y: -6 }], [again + TRIP - 0.4, {}]] : [])];
   } return o; };
+  /* a floor that goes by under the people, together with the scenery: [second, how far], ... */
+  const roll = (moves, id, ...xs) => { const at = (l, t) => { let v = l[0][1]; for (const [T, V] of l) if (T <= t) v = V; return v; }, own = moves[id] || [[0, {}]]; moves[id] = [...own.map(([t, v]) => [t, { ...v, x: at(xs, t) }]), ...xs.map(([t, x]) => [t, { ...at(own, t), x }])].sort((a, b) => a[0] - b[0]); return moves; };
   /* more keys for rooms that are already moved by rooms(): they rise a little, or sink, while they are in use */
   const also = (moves, ids, ...keys) => { for (const id of ids) moves[id] = [...(moves[id] || [[0, {}]]), ...keys.map(([t, v]) => [t, { ...v }])].sort((a, b) => a[0] - b[0]); return moves; };
   const GOLD = [1, 0.72, 0.34], DAY = [1, 0.97, 0.9], COLD = [0.74, 0.83, 1], DAWN = [1, 0.8, 0.74], DUSK = [1, 0.62, 0.36], SNOWY = [0.93, 0.96, 1];
@@ -192,5 +191,5 @@
     side: (k = 1.1, color = DAY, at = [-8, 7, 1], reach = 9, o = {}) => ({ at, k, reach, color, ...o }),
     night: [0.78, 0.85, 1, 0.09], dim: [1, 0.92, 0.82, 0.12], room: [1, 0.95, 0.88, 0.18], day: [1, 0.98, 0.94, 0.26], grey: [0.92, 0.95, 1, 0.26],
   };
-  Object.assign(KT, { POSE, P, A, M, calm, calmed, beat, walk, deep, drive, lift, rooms, also, RISE, TRIP, L, HUES: { GOLD, DAY, COLD, DAWN, DUSK, SNOWY } });
+  Object.assign(KT, { POSE, P, A, M, calm, calmed, beat, walk, deep, drive, lift, rooms, also, roll, RISE, TRIP, L, HUES: { GOLD, DAY, COLD, DAWN, DUSK, SNOWY } });
 })();

@@ -50,7 +50,7 @@
       const g = this.g = c.getContext('2d');
       g.setTransform(ppu, 0, 0, -ppu, -x0 * ppu, (y0 + h) * ppu); // y points up
       g.lineJoin = g.lineCap = 'round';
-      this.angle = 0;
+      this.angle = 0; this.base = g.getTransform(); this.parts = []; // parts: legs and wheels that move by themselves (limb, stump and turning in sets.js)
     }
     /* A tone is a number, or [x1,y1,t1, x2,y2,t2, ...] along a line, or {r:[x,y,r0,t0,r1,t1]} around a point. */
     style(ch, t) {

@@ -276,7 +276,7 @@
   }
   const DEMONS = { ldevA: [-7.0, 0], ldevB: [-5.0, 3.2], ldevC: [-0.7, 0], ldevD: [2.3, 0], ldevE: [-1.1, 3.2], ldevF: [-5.0, 0], ldevG: [3.9, 0] };
   /* where the devils of the dream are: [second, how far in]; 0 = away, 1 = close to her */
-  KT.demons = (...keys) => Object.fromEntries(Object.entries(DEMONS).map(([id, [x, y]], i) => [id, keys.map(([t, k], n) => { const late = n ? 0.1 * (i % 3) : 0, side = x < -3 ? -1 : 1; return [t + late, k <= 0 ? { x: x + side * 1.5, y: -12 } : { x: x + side * 1.5 * (1 - k), y: y + (k > 0.9 ? 0.2 : 0), r: side * (k > 0.9 ? 0.16 : -0.08) }]; })]));
+  KT.demons = (...keys) => Object.fromEntries(Object.entries(DEMONS).map(([id, [x, y]], i) => [id, keys.map(([t, k], n) => { const late = n ? 0.1 * (i % 3) : 0, side = x < -3 ? -1 : 1; return [t + late, k <= 0 ? { x: x + side * 1.5, y: -12 } : { x: x + side * 1.5 * (1 - k), y: y + (k > 0.9 ? 0.2 : 0), r: side * (k > 0.9 ? 0.16 : -0.08), hop: n && k > 0 && Math.abs(k - keys[n - 1][1]) > 0.3 && keys[n - 1][1] > 0 ? 0.4 : 0 }]; })])); // they come and go in leaps
 
   /* ---------- XI.4: the prison gate at dusk, the room for visitors, and the mine that Dmitri imagines beneath it ---------- */
   function gateFront() {
@@ -349,7 +349,7 @@
     glow.forEach((g, i) => f.push(...glowFlat(g, -3.73).map(q => ({ ...q, id: 'vglow' + 'ABC'[i] }))));
     f.push(...lampPost('vpostA', 17), ...lampPost('vpostB', 37));
     f.push(put(-3.4, [58.4, 2.4, 1.6, 3.0], p => { p.line(open([[58.9, 4.9], [59.5, 4.9], [59.5, 4.6]]), 0.09, 0.95, 0); p.line(open([[59.5, 4.6], [59.5, 3.2]]), 0.05, 0.95, 90); p.piece(oval(59.5, 3.1, 0.13), { tone: 1, puff: 0.06, edge: 0.04 }); p.piece(blob([[59.3, 4.62], [59.18, 4.2, 1], [59.82, 4.2, 1], [59.7, 4.62]]), { tone: 1, dir: 90, puff: 0.08, edge: 0.05 }); }, { id: 'vbell' }));
-    f.push(scraps('vbitsA', -2.7, 5, 8), scraps('vbitsB', -2.6, 8, 8), scraps('vbitsC', -2.5, 12, 7), earth('vfloor', 69, 0.34, -3.7));
+    f.push(scraps('vbitsA', -2.7, 5, 8), scraps('vbitsB', -2.6, 8, 8), scraps('vbitsC', -2.5, 12, 7), { ...earth('vfloor', 69, 0.34, -3.7), rolls: [0, 2] });
     return f;
   }
   FRONT.longStreet = ['vsky', 'vfar', 'vA', 'vB', 'vC', 'vglowA', 'vglowB', 'vglowC', 'vpostA', 'vpostAL', 'vpostB', 'vpostBL', 'vbell'];
@@ -478,7 +478,7 @@
     f.push(put(-6.4, [-7.5, 4.9, 1.2, 1.0], p => p.piece(blob([[-7.3, 5.06, 1], [-7.26, 5.2], [-7.08, 5.24], [-7.04, 5.62], [-6.8, 5.7], [-6.56, 5.62], [-6.52, 5.24], [-6.36, 5.2], [-6.3, 5.06, 1]]), { tone: 0.4, dir: 0, puff: 0.12, edge: 0.05 }), { id: 'yround', self: 0.2 })); // Alyosha's hat on the peg
     f.push(put(-4.9, [-7.0, 1.1, 1.9, 1.2], p => pillow(p, -6.8, 1.25, 1.4, 0.8), { id: 'ypillow', self: 0.3 }));
     f.push({ ...beamTop(8.9, 0.35), id: 'ybeam' });
-    return { flats: f, floor: FL.wood(91, 0.34) };
+    return { flats: f, floor: FL.wood(91, 0.34), rolls: [0, 1] };
   }
   KT.FEVER = ['ydark', 'ywall', 'ywallB', 'ypane', 'ydoor', 'ycoat', 'ysofaL', 'ysofaR', 'ytable', 'ycandB', 'yflameB', 'ysamo', 'yglass', 'ychair', 'ydress', 'ybed', 'ychairB', 'ynight', 'ynightL'];
 

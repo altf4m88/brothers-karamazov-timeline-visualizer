@@ -15,8 +15,8 @@
 
   /* ---------- V.4: the hounds ---------- */
   const PACK = [[-7.4, 0.2], [-5.6, 0.05], [-8.6, 0.0], [-3.4, 0.14], [-6.6, -0.1], [-4.4, -0.16]];
-  /* riders: they come in from the left, the horse nodding from step to step; and how high a puppet has to be lifted to sit on mount() of the size s */
-  const ridesIn = (a, b, x, n = 6) => [[0, { x: x - 11 }], ...Array.from({ length: n + 1 }, (_, i) => [+(a + (b - a) * i / n).toFixed(2), { x: x - 11 * (1 - i / n), y: i % 2 ? 0.14 : 0 }]), [38.0, { x }], [38.01, GONE]];
+  /* riders: they come in from the left; and how high a puppet has to be lifted to sit on mount() of the size s */
+  const ridesIn = (a, b, x) => [[0, { x: x - 11 }], [a, { x: x - 11 }], [b, { x }], [38.0, { x }], [38.01, GONE]];
   const SEAT = (s, size, leg = 1) => +(1.96 * s - (1.96 * leg + 0.16) * size).toFixed(3);
   const pack = Object.fromEntries(PACK.flatMap(([x, y], i) => { const t = 27.3 + i * 0.13; return [['hs' + i, [[0, { x: x - 9, y }], [15.2, { x: x - 9, y }], [17.6 + i * 0.2, { x, y }], [t, { x, y }], [t + 0.01, GONE]]], ['hr' + i, [[0, GONE], [t, GONE], [t + 0.01, { x, y }], [t + 0.9, { x: x + 4.4, y }], [t + 2.4, { x: 17 + (i % 3), y }], [t + 2.41, GONE]]]]; }));
 

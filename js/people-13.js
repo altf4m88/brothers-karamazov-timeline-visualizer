@@ -12,7 +12,7 @@
     const turn = (pts, d) => { const c = Math.cos(d * Math.PI / 180), s = Math.sin(d * Math.PI / 180); return pts.map(([x, y, e]) => [x * c - y * s, x * s + y * c, e]); };
     const limb = (p, pts, w) => { const o = open(S(pts)); if (rim) p.line(o, (w + 3.6) * k, 1); p.line(o, w * k, ink); };
     /* m: 1 the right side, -1 the left. rest: what the pose "stand" adds to this joint, taken off again here. */
-    const leg = (m, pts, rest, spines) => { const q = turn(pts.map(([x, y, e]) => [x * m, y, e]), -rest), xs = q.map(a => a[0]), ys = q.map(a => a[1]), a = Math.min(...xs) - 12, b = Math.min(...ys) - 12; return { box: [a * k, b * k, (Math.max(...xs) + 12 - a) * k, (Math.max(...ys) + 12 - b) * k], draw(p) {
+    const leg = (m, pts, rest, spines) => { const q = turn(pts.map(([x, y, e]) => [x * m, y, e]), -rest), xs = q.map(a => a[0]), ys = q.map(a => a[1]), a = Math.min(...xs) - 12, b = Math.min(...ys) - 12; return { tip: S(q)[3].slice(0, 2), box: [a * k, b * k, (Math.max(...xs) + 12 - a) * k, (Math.max(...ys) + 12 - b) * k], draw(p) {
       for (const [i, t, l] of spines) { const [x0, y0] = q[i], [x1, y1] = q[i + 1], x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, d = Math.hypot(x1 - x0, y1 - y0); for (const s of [-1, 1]) limb(p, [[x, y], [x - (y1 - y0) / d * l * s + (x1 - x0) / d * 4, y + (x1 - x0) / d * l * s + (y1 - y0) / d * 4]], 1.2); }
       limb(p, q.slice(0, 2), 7.4); limb(p, q.slice(1, 3), 5); limb(p, q.slice(2), 2.8); if (rim) p.line(open(S(q.slice(0, 2).map(([x, y]) => [x, y + 1]))), 1.3 * k, 0.8);
     } }; };

@@ -70,7 +70,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [67.2, 'He cannot do anything about the death. So he clings to what he can still do: a flower, a candle, a crust of bread.'],
     [73.6, 'When they close the coffin, he snatches a few of the flowers from it.', 75.7],
     [78, 'Katerina has paid for the grave. He bends so low over it that the boys catch hold of his coat.', 85],
-    [86.3, 'The grave is filled in. The boys remind him of the bread.'],
+    [86.3, 'The grave is filled in. The boys remind him of the bread.', 86.45],
     [89.2, 'He crumbles it over the grave, as his son had asked him to. “Come, fly down, birds, fly down, sparrows!”', 92.2],
     [93.7, 'Somebody offers to hold his flowers for him. No! He is afraid that they want to take them away.'],
     [96.4, 'Then all at once, almost calm, he starts for home.'],

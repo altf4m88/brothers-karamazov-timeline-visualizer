@@ -2,7 +2,7 @@
 (() => {
   const KT = (window.KT ||= {});
   const { Plate, blob, poly, oval, rect, seeded } = KT;
-  const { open, boards, logs, leaf, branch, folds, icon, hangingLamp, chair, floorPlate, floorGrass } = KT.KIT;
+  const { open, boards, logs, leaf, branch, folds, icon, hangingLamp, chair, floorPlate, floorGrass, limb, turning } = KT.KIT;
 
   /* ---------- rooms ---------- */
   /* A papered wall: stripes with a small printed flower, over a wooden dado. */
@@ -121,19 +121,25 @@
     return glow;
   }
   const glowFlat = (rects, z) => { if (!rects.length) return []; const p = new Plate(-14, 0, 28, 11, 60); for (const [a, b, w, h] of rects) { p.piece(rect(a, b, w, h), { tone: 0.95, dir: 90 }); p.piece(rect(a + w / 2 - 0.03, b, 0.06, h), { tone: 0.05 }); p.piece(rect(a, b + h * 0.6, w, 0.06), { tone: 0.05 }); } return [{ p, z, self: 0.95, spot: '#ffc45a', spotK: 0.95, from: 'up' }]; };
-  function wheel(p, x, y, R) { p.piece(oval(x, y, R), { tone: 0.75, dir: 45, edge: 0.05 }); p.hole(oval(x, y, R * 0.8)); for (let i = 0; i < 10; i++) { const a = i * 0.6283; p.piece(poly([[x - Math.sin(a) * 0.04, y + Math.cos(a) * 0.04], [x + Math.cos(a) * R * 0.86 - Math.sin(a) * 0.035, y + Math.sin(a) * R * 0.86 + Math.cos(a) * 0.035], [x + Math.cos(a) * R * 0.86 + Math.sin(a) * 0.035, y + Math.sin(a) * R * 0.86 - Math.cos(a) * 0.035], [x + Math.sin(a) * 0.04, y - Math.cos(a) * 0.04]]), { tone: 0.8, dir: a * 57 }); } p.piece(oval(x, y, R * 0.2), { tone: 1, dir: 0, puff: 0.08, edge: 0.04 }); }
-  /* A horse facing right (m = 1) or left (m = -1), feet at y. */
-  function horse(p, x, y, s, { m = 1, gallop = false, tone = 0.6, phase = 0, bow = false, r = seeded(6) } = {}) {
-    const q = (u, v, k) => [x + u * s * m, y + v * s, k], B = pts => blob(pts.map(a => q(...a))), leg = (pts, t = tone) => { branch(p, pts.map(a => q(...a)), 0.15 * s, 0.055 * s, { tone: t, dir: 90 }); const e = pts[pts.length - 1]; p.piece(B([[e[0] - 0.09, e[1] + 0.05], [e[0] + 0.07, e[1] + 0.05], [e[0] + 0.13, e[1] - 0.1, 1], [e[0] - 0.11, e[1] - 0.1, 1]]), { tone: 0.2, dir: 0, edge: 0.03 }); };
-    const far = tone * 0.6, w = Math.sin(phase) * 0.18;
-    if (gallop) { leg([[0.62, 1.2], [1.05 + w, 0.95], [1.5 + w, 0.62]], far); leg([[-0.6, 1.2], [-0.8 - w, 0.7], [-1.35 - w, 0.62]], far); } else { leg([[0.5, 1.2], [0.52, 0.6], [0.5, 0.1]], far); leg([[-0.55, 1.2], [-0.62, 0.62], [-0.55, 0.1]], far); }
+  function wheel(p, x, y, R, turns) { // turns: on something that drives
+    if (turns) { p.hole(oval(x, y, R * 0.8)); return turning(p, x, y, R, q => wheel(q, x, y, R)); }
+    p.piece(oval(x, y, R), { tone: 0.75, dir: 45, edge: 0.05 }); p.hole(oval(x, y, R * 0.8)); for (let i = 0; i < 10; i++) { const a = i * 0.6283; p.piece(poly([[x - Math.sin(a) * 0.04, y + Math.cos(a) * 0.04], [x + Math.cos(a) * R * 0.86 - Math.sin(a) * 0.035, y + Math.sin(a) * R * 0.86 + Math.cos(a) * 0.035], [x + Math.cos(a) * R * 0.86 + Math.sin(a) * 0.035, y + Math.sin(a) * R * 0.86 - Math.cos(a) * 0.035], [x + Math.sin(a) * 0.04, y - Math.cos(a) * 0.04]]), { tone: 0.8, dir: a * 57 }); } p.piece(oval(x, y, R * 0.2), { tone: 1, dir: 0, puff: 0.08, edge: 0.04 }); }
+  /* A horse facing right (m = 1) or left (m = -1), feet at y. Its legs hang on it, so that it can walk; walks: false for one in a picture. */
+  function horse(p, x, y, s, { m = 1, gallop = false, tone = 0.6, phase = 0, bow = false, walks = true, r = seeded(6) } = {}) {
+    const q = (u, v, k) => [x + u * s * m, y + v * s, k], B = pts => blob(pts.map(a => q(...a))), leg = (pts, pair, far) => {
+      const e = pts[2], fore = pts[0][0] > 0, P = pts.map(a => q(...a)), o = { tone: far ? tone * 0.6 : tone, dir: 90 }, foot = g => g.piece(B([[e[0] - 0.09, e[1] + 0.05], [e[0] + 0.07, e[1] + 0.05], [e[0] + 0.13, e[1] - 0.1, 1], [e[0] - 0.11, e[1] - 0.1, 1]]), { tone: 0.2, dir: 0, edge: 0.03 });
+      if (!walks) { branch(p, P, 0.15 * s, 0.055 * s, o); foot(p); return; }
+      limb(p, P, 0.15 * s, 0.055 * s, { ...o, far, pair, knee: fore ? m : -m, foot, runs: gallop && { at: q(fore ? 0.93 : -0.85, 0.45), r: [0.58 * s * m, 0.33 * s], from: (fore ? 0 : Math.PI) + phase + (far ? 0 : 0.5) } });
+    };
+    const w = Math.sin(phase) * 0.18;
+    if (gallop) { leg([[0.62, 1.2], [1.05 + w, 0.95], [1.5 + w, 0.62]], 0, true); leg([[-0.6, 1.2], [-0.8 - w, 0.7], [-1.35 - w, 0.62]], 1, true); } else { leg([[0.5, 1.2], [0.52, 0.6], [0.5, 0.1]], 0, true); leg([[-0.55, 1.2], [-0.62, 0.62], [-0.55, 0.1]], 1, true); }
     p.piece(B([[-0.92, 1.6], [-1.3, 1.45], [-1.65, gallop ? 1.5 : 0.95], [-1.8, gallop ? 1.2 : 0.4, 1], [-1.4, gallop ? 1.1 : 0.5], [-1.1, 1.15]]), { tone: tone * 0.8, dir: 20 * m, puff: 0.15 * s, edge: 0.04 });
     p.piece(B([[-1.0, 1.35], [-0.88, 1.78], [-0.3, 1.76], [0.3, 1.8], [0.8, 1.8], [1.02, 1.35], [0.62, 1.0], [0, 0.96], [-0.6, 1.04]]), { tone, dir: 10, puff: 0.5 * s, edge: 0.05 });
     p.piece(B([[0.42, 1.72], [0.78, 2.2], [1.08, 2.62], [1.36, 2.52], [1.24, 2.0], [1.04, 1.4], [0.7, 1.16]]), { tone, dir: 60 * m, puff: 0.25 * s, edge: 0.05 });
     p.piece(B([[1.04, 2.6], [1.12, 2.92, 1], [1.24, 2.74], [1.32, 2.94, 1], [1.4, 2.7], [1.66, 2.44], [1.96, 2.06], [1.9, 1.88], [1.68, 1.9], [1.46, 2.14], [1.18, 2.3]]), { tone: tone * 1.15, dir: -35 * m, puff: 0.16 * s, edge: 0.05 });
     p.cut(oval(...q(1.46, 2.46).slice(0, 2), 0.045 * s), { tone: 0 }); p.cut(oval(...q(1.86, 2.02).slice(0, 2), 0.035 * s), { tone: 0 });
     for (let i = 0; i < 9; i++) { const u = i / 8, a = 0.5 + u * 0.62, b = 1.86 + u * 0.96; p.piece(B([[a, b], [a - 0.3 - (gallop ? 0.2 : 0), b - 0.05 + (gallop ? 0.12 : -0.2), 1], [a + 0.02, b - 0.18]]), { tone: tone * 0.6, dir: 160 * m, edge: 0.025 }); }
-    if (gallop) { leg([[0.78, 1.18], [1.3 - w, 1.05], [1.62 - w, 1.32]]); leg([[-0.72, 1.24], [-1.1 + w, 0.85], [-1.6 + w, 0.92]]); } else { leg([[0.78, 1.2], [0.8, 0.62], [0.78, 0.1]]); leg([[-0.78, 1.25], [-0.86, 0.68], [-0.78, 0.1]]); }
+    if (gallop) { leg([[0.78, 1.18], [1.3 - w, 1.05], [1.62 - w, 1.32]], 1); leg([[-0.72, 1.24], [-1.1 + w, 0.85], [-1.6 + w, 0.92]], 0); } else { leg([[0.78, 1.2], [0.8, 0.62], [0.78, 0.1]], 1); leg([[-0.78, 1.25], [-0.86, 0.68], [-0.78, 0.1]], 0); }
     const line = (a, k = 0.05) => p.line(open(a.map(z => q(...z).slice(0, 2))), k * s, 0.02), hi = (a, k = 0.03) => p.line(open(a.map(z => q(...z).slice(0, 2))), k * s, 1, 0);
     line([[1.6, 2.5], [1.42, 2.2]]); line([[1.78, 2.28], [1.6, 2.02]]); line([[0.98, 1.95], [0.94, 1.5], [0.82, 1.1]], 0.12); hi([[0.98, 1.95], [0.94, 1.5], [0.82, 1.1]]); line([[0.1, 1.8], [0.08, 0.96]], 0.07);
     if (bow) { const c = [[0.55, 1.6], [0.5, 2.6], [0.82, 3.3], [1.2, 3.32], [1.5, 2.6], [1.42, 1.62]]; p.line(open(c.map(z => q(...z).slice(0, 2))), 0.15 * s, 1, 30); p.line(open(c.map(z => q(...z).slice(0, 2))), 0.04 * s, 0); const b = q(1.0, 3.12); p.piece(blob([[b[0], b[1] + 0.12, 1], [b[0] + 0.12 * s, b[1] - 0.1], [b[0] + 0.15 * s, b[1] - 0.24, 1], [b[0] - 0.15 * s, b[1] - 0.24, 1], [b[0] - 0.12 * s, b[1] - 0.1]]), { tone: 1, dir: 0, puff: 0.08, edge: 0.03 }); }

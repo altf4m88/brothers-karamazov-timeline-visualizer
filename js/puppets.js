@@ -58,8 +58,7 @@
           folds: g => { for (const [x0, x1, c] of [[-22, -30, '#000'], [-10, -14, '#fff'], [2, 0, '#000'], [12, 16, '#fff'], [22, 28, '#000']]) { g.strokeStyle = c; g.lineWidth = 6; g.stroke(open([[x0 * w, 24], [(x0 + x1) / 2 * w, -40], [x1 * w, -122]])); } },
         });
       } },
-      skL: { box: [-74, -132, 148, 168], draw(p) {
-        if (o.shoes !== false) for (const x of [-12, 14]) p.piece(blob([[x - 14, -94], [x + 10, -94], [x + 30, -108], [x + 29, -116, 1], [x - 15, -116, 1]]), { tone: 0.5, dir: 4, puff: 8, edge: 1.5 });
+      skL: { box: [-74, -132, 148, 168], soles: [14, -12], shoe: { box: [-24, -124, 62, 38], draw: p => p.piece(blob([[-14, -94], [10, -94], [30, -108], [29, -116, 1], [-15, -116, 1]]), { tone: 0.5, dir: 4, puff: 8, edge: 1.5 }) }, draw(p) {
         p.piece(blob([[-37 * w, 20], [0, 34], [37 * w, 20], [42 * w, -40], [50 * w, -104, 1], [20, -109], [-14, -105], [-50 * w, -106, 1], [-42 * w, -38]]), {
           tone: t, dir: 88, puff: 30, edge: 2,
           folds: g => { for (const [x0, x1, c] of [[-27, -40, '#000'], [-15, -22, '#fff'], [-3, -6, '#000'], [10, 14, '#fff'], [23, 34, '#000']]) { g.strokeStyle = c; g.lineWidth = 7; g.stroke(open([[x0 * w, 22], [(x0 + x1) / 2 * w, -40], [x1 * w, -106]])); } },
@@ -283,22 +282,34 @@
   const SPOTS = { crown: ['head', 0.02, 0.95], hair: ['head', -0.1, 0.86], brow: ['head', 0.34, 0.66], eye: ['head', 0.28, 0.51], nose: ['head', 0.5, 0.33], cheek: ['head', 0.2, 0.25], ear: ['head', -0.08, 0.44], lips: ['head', 0.44, 0.18], chin: ['head', 0.36, -0.02], beard: ['head', 0.4, -0.12], throat: ['head', 0.18, -0.1], nape: ['head', -0.22, 0.05],
     shoulder: ['torso', -0.05, 1.02], chest: ['torso', 0.24, 0.75], belly: ['torso', 0.3, 0.2], back: ['torso', -0.3, 0.7], waist: ['torso', -0.28, 0.15], upperF: ['armF', 0.05, -0.4], elbowF: ['foreF', 0, 0], elbowB: ['foreB', 0, 0], wristF: ['handF', 0, 0.02], wristB: ['handB', 0, 0.02], handF: ['handF', 0, -0.18], handB: ['handB', 0, -0.18], knee: ['shF', 0.05, 0.05], foot: ['shF', 0.3, -1.1], hem: ['skL', 0.36, -1.0], lap: ['torso', 0.5, 0.06], bridle: ['poll', 0.6, -0.55] };
 
+  const ANKLE = KT.ANKLE = 0.9; // the ankle, below the knee, for a leg of length 1
   const plateCache = new Map(), CHIN = 12; // hundredths above the place where the neck sits
+  /* A shin with its shoe is one piece of paper that gives at the ankle: rows of points across it, and the lower ones turn. With a stocking or whatever else he wears there. */
+  function shank(THREE, [x, y, w, h]) {
+    const rows = [y + h, -76, -83, -90, -97, y], geo = new THREE.PlaneGeometry(w / 100, 1, 1, rows.length - 1), { position: p, uv } = geo.attributes; geo.userData.rows = rows.map(v => v / 100); geo.userData.x = x / 100; geo.userData.w = w / 100;
+    rows.forEach((v, i) => { for (const j of [0, 1]) { p.setXYZ(i * 2 + j, (x + j * w) / 100, v / 100, 0); uv.setXY(i * 2 + j, j, (v - y) / h); } }); geo.computeBoundingSphere(); geo.boundingSphere.radius += 0.3; return geo;
+  }
+  function foot(geo, e, s) { // e: how far the shoe is turned, in radians; s: how much shorter or longer the leg is drawn
+    const { rows, x, w } = geo.userData, p = geo.attributes.position; if (Math.abs((geo.userData.e || 0) - e) < 1e-3) return; geo.userData.e = e;
+    rows.forEach((v, i) => { let k = Math.min(1, Math.max(0, (-0.76 - v) / 0.21)); k = k * k * (3 - 2 * k) * e; const c = Math.cos(k), n = Math.sin(k), y = (v + ANKLE) * s; for (const j of [0, 1]) { const X = x + j * w; p.setXY(i * 2 + j, X * c - y * n, (X * n + y * c) / s - ANKLE); } }); p.needsUpdate = true;
+  }
   function build(THREE, lights, name, { freq = 21, ppu = 2.2, spotK = 0.8 } = {}) {
-    const def = CAST[name](), group = new THREE.Group(), nodes = { root: new THREE.Group() }, mats = [];
+    const def = CAST[name](), group = new THREE.Group(), nodes = { root: new THREE.Group() }, mats = [], parts = { ...def.parts }, { skU, skL } = parts, ankles = { F: [], B: [] };
+    /* a robe or a dress: two shoes that go their own way under the hem, and the skirt a second time behind the first, for the far leg: seen only when a step opens it */
+    if (skU && skL?.shoe) { const shoe = { ...skL.shoe, on: 'root', at: [0, 0] }; Object.assign(parts, { shoeF: { ...shoe, z: -1.2 }, shoeB: { ...shoe, z: -2.1, like: 'shoeF' }, skUB: { ...skU, z: -1.5, like: 'skU' }, skLB: { ...skL, on: 'skUB', z: -1.8, like: 'skL' } }); }
     group.add(nodes.root);
     const legs = 196 * def.leg;
-    nodes.root.position.y = legs / 100 + 0.16;
-    const names = Object.keys(def.parts);
+    const root = legs / 100 + (def.sole ?? 0.16); nodes.root.position.y = root; // sole: from the end of the legs to the ground
+    const names = Object.keys(parts);
     for (const k of names) nodes[k] = new THREE.Group();
     for (const k of names) {
-      const d = def.parts[k], key = name + ':' + k;
+      const d = parts[k], key = name + ':' + (d.like || k);
       let plate = plateCache.get(key);
       if (!plate) { plate = new Plate(...d.box, ppu); d.draw(plate); plateCache.set(key, plate); }
-      const mat = KT.plateMaterial(THREE, lights, plate, { unit: 0.01, freq: d.face ? freq * 1.12 : freq, bump: d.face ? 5.5 : 4.5, curve: d.face ? 3.2 : 2.4, rim: 0.9, spot: typeof d.spot === 'string' ? d.spot : def.spot, spotK: d.spot ? d.spotK ?? spotK : 0, self: d.glow, seed: k.length * 3.7 }); // glow: it shines by itself
-      const geo = new THREE.PlaneGeometry(d.box[2] / 100, d.box[3] / 100);
-      geo.translate((d.box[0] + d.box[2] / 2) / 100, (d.box[1] + d.box[3] / 2) / 100, 0);
-      const m = new THREE.Mesh(geo, mat);
+      const twin = d.like && nodes[d.like].userData.mesh.material, mat = twin ? new THREE.ShaderMaterial({ vertexShader: twin.vertexShader, fragmentShader: twin.fragmentShader, side: twin.side, alphaToCoverage: true, uniforms: { ...twin.uniforms, dim: { value: 0.62 } } }) : KT.plateMaterial(THREE, lights, plate, { unit: 0.01, freq: d.face ? freq * 1.12 : freq, bump: d.face ? 5.5 : 4.5, curve: d.face ? 3.2 : 2.4, rim: 0.9, spot: typeof d.spot === 'string' ? d.spot : def.spot, spotK: d.spot ? d.spotK ?? spotK : 0, self: d.glow, seed: k.length * 3.7 }); // glow: it shines by itself
+      const side = def.rig === 'coat' && d.box[1] <= -100 && (/^sh[FB]$/.exec(k) || /^sh[FB]$/.exec(d.on))?.[0].slice(-1), geo = side ? shank(THREE, d.box) : new THREE.PlaneGeometry(d.box[2] / 100, d.box[3] / 100);
+      if (!side) geo.translate((d.box[0] + d.box[2] / 2) / 100, (d.box[1] + d.box[3] / 2) / 100, 0);
+      const m = new THREE.Mesh(geo, mat); if (side) ankles[side].push(geo);
       m.position.z = d.z * 0.012; m.renderOrder = d.z;
       mats.push(mat);
       nodes[k].add(m); nodes[k].userData.mesh = m;
@@ -315,19 +326,41 @@
       const [bx, by, bw, bh] = def.parts.head.box, low = (CHIN - by) / bh, g = new THREE.PlaneGeometry(bw / 100, bh * (1 - low) / 100), uv = g.attributes.uv;
       g.translate((bx + bw / 2) / 100, (by + bh * (1 + low) / 2) / 100, 0); for (let i = 0; i < uv.count; i++) uv.setY(i, low + uv.getY(i) * (1 - low));
       face = new THREE.Mesh(g, nodes.head.userData.mesh.material); face.visible = false; face.renderOrder = 4.8; face.position.z = 4.8 * 0.012; nodes.head.add(face);
-      for (const k of names) for (let j = def.parts[k].on; j && j !== 'root'; j = def.parts[j].on) if (j === 'head') { if (def.parts[k].z > 0.6) worn.push([nodes[k].userData.mesh, def.parts[k].z]); break; }
+      for (const k of names) for (let j = parts[k].on; j && j !== 'root'; j = parts[j].on) if (j === 'head') { if (parts[k].z > 0.6) worn.push([nodes[k].userData.mesh, parts[k].z]); break; }
     }
-    const now = { ...REST }, hanging = names.filter(k => def.parts[k].hang !== undefined && /^hand/.test(def.parts[k].on)).map(k => [nodes[k], def.parts[k].on.slice(-1), def.parts[k].hang]); // a lantern, a bag, a pail hangs straight down from the hand, a candle and a glass stand upright, whatever the arm does; hang: how far it tips when it is lifted to the mouth
+    /* cloth is not a board: it turns with the leg when somebody sits or kneels, but when he walks it only slants, and its hem stays level with the floor. k: how far it goes to the front, for each unit downwards */
+    const { sin, cos } = Math, R = Math.PI / 180, A = nodes.shoeF && -nodes.skL.position.y, B = 1.16 * def.leg, S = ANKLE * def.leg, under = nodes.shoeF && { F: skL.soles[0] / 100, B: skL.soles[1] / 100 }, slant = new THREE.Matrix4();
+    const fall = (n, deg, k) => { n.rotation.z = deg * R; n.updateMatrix(); if (k) n.matrix.multiply(slant.makeShear(0, 0, -k, 0, 0, 0)); };
+    if (nodes.shoeF) for (const k of ['skU', 'skL', 'skUB', 'skLB']) nodes[k].matrixAutoUpdate = false;
+    const now = { ...REST }, hanging = names.filter(k => parts[k].hang !== undefined && /^hand/.test(parts[k].on)).map(k => [nodes[k], parts[k].on.slice(-1), parts[k].hang]); // a lantern, a bag, a pail hangs straight down from the hand, a candle and a glass stand upright, whatever the arm does; hang: how far it tips when it is lifted to the mouth
     const api = {
       def, group, nodes, mats, now, legs: legs / 100,
       pose(p) {
         Object.assign(now, p);
-        nodes.root.position.set(now.x / 100, legs / 100 + 0.16 + now.y / 100, 0);
+        nodes.root.position.set(now.x / 100, root + now.y / 100, 0);
         nodes.root.rotation.z = now.lean * now.turn * Math.PI / 180; nodes.root.scale.x = Math.abs(now.turn) < 0.05 ? 0.05 : now.turn;
         for (const j in JOINT) if (nodes[j] && now[j] !== undefined) nodes[j].rotation.z = now[j] * Math.PI / 180;
+        if (nodes.shoeF) { // the shoes under the hem
+          fall(nodes.skU, now.skU, 0); fall(nodes.skL, now.skL, 0); nodes.skUB.visible = false; const a = now.skU * R, b = a + now.skL * R;
+          for (const h of 'FB') { const n = nodes['shoe' + h]; n.position.set(under[h] + A * sin(a), -A * cos(a), 0); n.rotation.z = b; n.visible = nodes.skU.visible && nodes.skL.visible; }
+        }
         const high = now.armF > 112 && now.foreF < 70;
         if (face && high !== raised) { raised = face.visible = high; for (const [m, z] of worn) { m.renderOrder = high ? 4.8 + z * 0.2 : z; m.position.z = m.renderOrder * 0.012; } }
         for (const [n, s, tip] of hanging) { const up = now.lean + now.torso + now['arm' + s] + now['fore' + s], k = Math.min(1, Math.max(0, (now['fore' + s] - 88) / 24)) * Math.min(1, Math.max(0, (up - 128) / 22)); n.rotation.z = (tip * k - up - now['hand' + s]) * Math.PI / 180; }
+        return api;
+      },
+      /* how he stands: f is what KT.footing says of both legs, k how far it counts (a puppet let down on its strings dangles) */
+      tread(f, k = 1) {
+        if (def.rig === 'dog') { for (const j of ['armF', 'armB', 'thF', 'thB']) { const n = nodes[j], [x, y] = def.parts[j].at, a = now[j] * R, q = f?.[j], b = a + ((q ? q.a : a) - a) * k, up = q ? q.up * k : 0; n.rotation.z = b; n.position.set(x / 100 - up * sin(b), y / 100 + up * cos(b), 0); } if (f) { nodes.tails.rotation.z += f.wag * k; nodes.torso.rotation.z += f.rear * k; } return api; } // up: how far a leg is drawn up into the body
+        if (def.rig === 'beast') { for (const j in f) { const n = nodes[j], [a, out] = f[j], { at: [x, y], tip } = def.parts[j]; n.rotation.z += (a - n.rotation.z) * k; if (tip) { const b = n.rotation.z + Math.atan2(tip[1], tip[0]); n.position.set(x / 100 + out * k * cos(b), y / 100 + out * k * sin(b), 0); } } return api; } // out: how far the leg of an insect is drawn out of the body
+        const w = h => f?.[h] ? k : 0, p = {};
+        if (!nodes.shoeF) { for (const h of 'FB') { if (w(h)) for (const [j, v] of [['th' + h, f[h].th], ['sh' + h, f[h].sh]]) p[j] = now[j] + (v - now[j]) * w(h); for (const g of ankles[h]) foot(g, w(h) && f[h].foot * R * k, def.leg); } return w('F') || w('B') ? api.pose(p) : api; }
+        if (!f) return api;
+        api.pose(p); const a = now.skU * R, b = a + now.skL * R, hangs = d => { const q = Math.min(1, Math.max(0, (40 - Math.abs(d)) / 25)); return q * q * (3 - 2 * q); }, c = hangs(b / R) * hangs(now.lean) * k, C = c * hangs(now.skU), s = 1 - hangs(now.skU); // as far as it hangs down, below the knee and above it: not when he kneels or lies. s: he sits
+        const off = h => [f[h].x - under[h] - A * sin(a) - S * sin(b), f[h].y + A * cos(a) + S * cos(b)]; // from the place where the shoe is drawn, under the middle of the hem
+        const folds = [...'FB'].map(h => { if (!f[h]) return [0, 0]; const u = 0.4 * sin(f[h].th * R) * C, hem = Math.max(-0.36 - 0.9 * s, Math.min(0.3 + 0.9 * s, (0.42 + 0.54 * s) * off(h)[0])) * c; return [u, (hem - u * A) / B - u]; }), [[u, v], [U, V]] = folds; // the knee pushes the cloth, and the hem comes after
+        fall(nodes.skU, now.skU, u); fall(nodes.skL, now.skL, v); fall(nodes.skUB, now.skU, U); fall(nodes.skLB, now.skL, V); nodes.skUB.visible = nodes.skU.visible && nodes.skL.visible && Math.abs(u - U) + Math.abs(v - V) > 0.01;
+        for (const h of 'FB') { const n = nodes['shoe' + h], g = w(h), r = f[h] && f[h].tip * R; if (!g) continue; const [x, y] = off(h), l = 1 - Math.min(1, (0.35 + 1.4 * c) / (Math.hypot(x, y) + 1e-6)); /* a robe that falls or kneels takes the shoe along */ n.position.x += (f[h].x - l * x - S * sin(r) - n.position.x) * g; n.position.y += (f[h].y - l * y + S * cos(r) - n.position.y) * g; n.rotation.z += (r - n.rotation.z) * g; }
         return api;
       },
       mix(a, b, t) { const o = {}; for (const k in REST) { const u = a[k] ?? REST[k], v = b[k] ?? REST[k]; o[k] = u + (v - u) * t; } return api.pose(o); }, // every joint, every frame: nothing may carry over

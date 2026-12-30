@@ -50,7 +50,7 @@
       paper(p, -13, 0, 26, 12.4, { tone: 0.5, motif: 'stripe', dado: 1.5, step: 1.1, r: seeded(6) });
       for (const [x, y, g] of [[-5.9, 5.3, 1], [-2.7, 5.3, -1], [0.5, 5.3, 1], [3.6, 5.6, 1]]) { // the horses, in black frames
         const w = x > 3 ? 1.9 : 2.7, h = x > 3 ? 1.6 : 2.0; p.piece(rect(x - 0.18, y - 0.18, w + 0.36, h + 0.36), { tone: 0.06, dir: 0, puff: 0.08, edge: 0.06 }); p.piece(rect(x, y, w, h), { tone: 0.95, dir: 0, edge: 0.03 }); p.cut(rect(x, y, w, h * 0.3), { tone: 0.55, dir: 0 });
-        horse(p, x + w * 0.5 - g * 0.05, y + 0.2 * h / 2, x > 3 ? 0.4 : 0.52, { m: g, gallop: x < 3, tone: 0.24, r: seeded(5) });
+        horse(p, x + w * 0.5 - g * 0.05, y + 0.2 * h / 2, x > 3 ? 0.4 : 0.52, { m: g, gallop: x < 3, tone: 0.24, walks: false, r: seeded(5) });
       }
       wayIn(p); wayIn(p, -9.3, 2.2, 5.1);
     }, { id: 'uwall' }), dark('udark', 5.6, 4.4), put(-3.98, [-10.6, 0, 4.6, 6.4], p => { paper(p, -10.6, 0, 4.6, 6.4, { tone: 0.95, motif: 'flower', dado: 1.2, step: 1.2, r: seeded(4) }); }, { id: 'uladies', self: 0.35 }));
@@ -84,7 +84,7 @@
         p.piece(blob([[o + 0.4, 1.0, 1], [o + 0.2, 1.9], [o + 0.6, 2.7], [o + 1.7, 2.9, 1], [o + 1.5, 2.0], [o + 3.0, 1.9], [o + 3.5, 1.3, 1], [o + 3.0, 0.72], [o + 0.9, 0.7]]), { tone: 0.3, dir: 12, puff: 0.3, edge: 0.06 });
         p.piece(poly([[o + 3.0, 1.0], [o + 4.0, 1.0], [o + 4.0, 1.62], [o + 3.0, 1.62]]), { tone: 0.42, dir: 90, edge: 0.06 }); p.line(open([[o + 3.96, 1.1], [o + 4.5, 0.86]]), 0.08, 0.7, 5); // the box on which the driver sits, and the board under his feet
         for (const [x, h, w, up] of [[1.7, 3.1, 0.34, 0], [2.5, 3.0, 0.32, 0], [3.5, 3.3, 0.34, 0.22]]) { if (up) p.piece(blob([[o + x + 0.1, 1.94, 1], [o + x + 0.72, 1.9], [o + x + 0.86, 1.62], [o + x + 0.8, 1.02, 1], [o + x + 0.56, 1.02, 1], [o + x + 0.5, 1.56], [o + x - 0.1, 1.6, 1]]), { tone: 0.24, dir: 80, edge: 0.05 }); p.piece(blob([[o + x - w, up ? 1.6 : 1.7, 1], [o + x - w, 2.4 + up], [o + x, 2.72 + up], [o + x + w, 2.4 + up], [o + x + w, up ? 1.6 : 1.7, 1]]), { tone: 0.2, dir: 88, puff: 0.14, edge: 0.05 }); p.piece(oval(o + x + 0.04, h - 0.18, 0.2, 0.24), { tone: 0.75, dir: 20, puff: 0.08, edge: 0.04 }); p.piece(blob([[o + x - 0.24, h - 0.02, 1], [o + x - 0.18, h + 0.26], [o + x + 0.2, h + 0.26], [o + x + 0.34, h - 0.02, 1]]), { tone: 0.12, dir: 0, puff: 0.06, edge: 0.04 }); }
-        p.line(open([[o + 3.3, 1.2], [o + 6.0, 1.5]]), 0.08, 0.8, 5); p.line(open([[o + 3.6, 2.1], [o + 7.4, 2.4]]), 0.035, 0.9, 5); for (const [x, R] of [[1.1, 0.68], [3.0, 0.56]]) wheel(p, o + x, R, R);
+        p.line(open([[o + 3.3, 1.2], [o + 6.0, 1.5]]), 0.08, 0.8, 5); p.line(open([[o + 3.6, 2.1], [o + 7.4, 2.4]]), 0.035, 0.9, 5); for (const [x, R] of [[1.1, 0.68], [3.0, 0.56]]) wheel(p, o + x, R, R, true);
       }
     }, { id: 'ocars', jog: { rate: 9, up: 0.05, tip: 0.004 } }));
     f.push(earth('ofloor', 29));
@@ -118,7 +118,7 @@
     p.piece(blob([[x, 0.92, 1], [x - 0.25, 1.92, 1], [x + 0.4, 1.76], [x + 2, 1.62], [x + 3.6, 1.74], [x + 4.15, 1.94, 1], [x + 4, 0.92, 1], [x + 2, 0.84]]), { tone, dir: 6, puff: 0.26, edge: 0.06 });
     for (const a of [0.5, 1.25, 2, 2.75, 3.5]) p.line(open([[x + a, 0.92], [x + a + (a - 2) * 0.05, 1.7]]), 0.06);
     const r = seeded(4); for (let i = 0; i < 26; i++) leaf(p, x + 0.2 + r() * 3.6, 1.62 + r() * 0.3, 0.4 + r() * 0.4, r() * 3.1, { tone: 0.8 });
-    wheel(p, x + 0.8, 0.66, 0.66); wheel(p, x + 3.25, 0.66, 0.66);
+    wheel(p, x + 0.8, 0.66, 0.66, true); wheel(p, x + 3.25, 0.66, 0.66, true);
   };
 
   /* His dream: "Not far off was a village, he could see the black huts, and half the huts were burnt down, there were only the charred beams sticking up ... there were peasant women drawn up along the road ... a whole row, all thin and wan" (IX.8) */

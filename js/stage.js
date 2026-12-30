@@ -20,14 +20,26 @@
 
     /* ---------- building ---------- */
     const lineFreq = z => 13.5 * BASE / (BASE - z);
+    /* a floor that goes by under the people (rolls: [from, to]) lies there several times, every other time mirrored, so that it has no end and no seam */
+    const rollsOn = (m, w, [a, b]) => { for (let d = a; d <= b; d++) if (d) { const c = new THREE.Mesh(m.geometry, m.material); c.position.x = d * w; if (d % 2) c.scale.x = -1; m.add(c); } };
+    /* the parts that move by themselves are plates of their own: a leg hangs from the hip, its lower half from the knee, a wheel from its axle (limb, stump and turning in sets.js) */
+    function hang(m, p, look) {
+      const bit = (q, at, from, z) => { const g = new THREE.Group(), c = new THREE.Mesh(new THREE.PlaneGeometry(q.w, q.h), KT.plateMaterial(THREE, lights, q, look)); g.position.set(at[0] - from[0], at[1] - from[1], z); c.position.set(q.x0 + q.w / 2 - at[0], q.y0 + q.h / 2 - at[1], 0); g.add(c); return g; };
+      const to = (a, b) => [Math.hypot(b[0] - a[0], b[1] - a[1]), Math.atan2(b[1] - a[1], b[0] - a[0])];
+      return p.parts.map(l => {
+        const up = bit(l.up, l.a, [p.x0 + p.w / 2, p.y0 + p.h / 2], l.far ? -0.012 * l.far : 0.012), at = up.position.clone(); m.add(up); if (l.R) return { ...l, up, at };
+        const [la, ra] = to(l.a, l.b || l.c); if (!l.low) return { ...l, up, at, la, lb: 0, ra };
+        const low = bit(l.low, l.b, l.a, -0.003), [lb, rb] = to(l.b, l.c); up.add(low); return { ...l, up, low, at, la, lb, ra, rb };
+      });
+    }
     function flat(f) {
-      const p = f.p, g = new THREE.PlaneGeometry(p.w, p.h), z = f.z;
-      const m = new THREE.Mesh(g, KT.plateMaterial(THREE, lights, p, { freq: f.freq ?? lineFreq(z), self: f.self, curve: f.curve ?? 3.2, bump: 6, spot: f.spot, spotK: f.spotK, rim: 0.7, seed: (z * 13.7) % 17 }));
+      const p = f.p, g = new THREE.PlaneGeometry(p.w, p.h), z = f.z, look = { freq: f.freq ?? lineFreq(z), self: f.self, curve: f.curve ?? 3.2, bump: 6, spot: f.spot, spotK: f.spotK, rim: 0.7, seed: (z * 13.7) % 17 };
+      const m = new THREE.Mesh(g, KT.plateMaterial(THREE, lights, p, look)), parts = p.parts.length ? hang(m, p, look) : null;
       const node = new THREE.Group();
       node.add(m);
-      if (f.floor !== undefined) { m.rotation.x = -Math.PI / 2; m.position.set(p.x0 + p.w / 2 + (f.shift || 0), f.floor, z + p.h / 2); }
+      if (f.floor !== undefined) { m.rotation.x = -Math.PI / 2; m.position.set(p.x0 + p.w / 2 + (f.shift || 0), f.floor, z + p.h / 2); if (f.rolls) rollsOn(m, p.w, f.rolls); }
       else { const k = f.scale || 1; m.scale.setScalar(k); m.position.set((p.x0 + p.w / 2) * k + (f.shift || 0), (p.y0 + p.h / 2) * k, z); }
-      node.userData = { from: f.from, z, id: f.id, drift: f.drift, jog: f.jog, near: f.near, grows: f.grows, mesh: m, home: m.position.clone(), plate: p, k: f.scale || 1, hinge: f.hinge === undefined ? undefined : f.hinge * (f.scale || 1) + (f.shift || 0) };
+      node.userData = { from: f.from, z, id: f.id, drift: f.drift, jog: f.jog, near: f.near, on: f.on, stride: f.stride, grows: f.grows, parts, mesh: m, home: m.position.clone(), plate: p, k: f.scale || 1, hinge: f.hinge === undefined ? undefined : f.hinge * (f.scale || 1) + (f.shift || 0) };
       return node;
     }
     /* What reaches the end of the stage goes on, mirrored, beyond it: on a wide screen or with the view turned aside one would otherwise see past it. Not where a neighbour stands already. */
@@ -52,7 +64,7 @@
       group.add(...nodes);
       const fl = new THREE.Mesh(new THREE.PlaneGeometry(def.floor.w, def.floor.h), KT.plateMaterial(THREE, lights, def.floor, { freq: 9, bump: 3, curve: 1.5 }));
       fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0, -def.floor.h / 2 + 0.2);
-      const floor = new THREE.Group(); floor.add(fl); floor.userData = { from: 'down', z: -20 }; nodes.unshift(floor); group.add(floor);
+      const floor = new THREE.Group(); floor.add(fl); floor.userData = { from: 'down', z: -20, id: 'mainfloor', mesh: fl, home: fl.position.clone(), k: 1 }; if (def.rolls) rollsOn(fl, def.floor.w, def.rolls); nodes.unshift(floor); group.add(floor);
       group.visible = false; scene.add(group);
       const s = { group, nodes }; built.set(name, s); return s;
     }
@@ -67,25 +79,57 @@
     }
 
     const JUMP = 0.045; // two keys closer together than this are a jump: nothing is ever drawn half-way between the two places
-    const track = (keys, time) => { // [[seconds, {x, y, r, w, s}], ...]; w: width of a door that turns on its hinge, 1 shut, 0 edge-on; s: size of something that spreads from the middle of its plate (grows: true)
+    const track = (keys, time) => { // [[seconds, {x, y, r, w, s, hop}], ...]; w: width of a door that turns on its hinge, 1 shut, 0 edge-on; s: size of something that spreads from the middle of its plate (grows: true); hop: how high it jumps on its way to this key
       if (time <= keys[0][0]) return keys[0][1];
-      for (let i = 1; i < keys.length; i++) if (time < keys[i][0]) { const d = keys[i][0] - keys[i - 1][0], k = d < JUMP ? 0 : ease((time - keys[i - 1][0]) / d), a = keys[i - 1][1], b = keys[i][1], o = {}; for (const n of ['x', 'y', 'r']) o[n] = lerp(a[n] || 0, b[n] || 0, k); o.w = lerp(a.w ?? 1, b.w ?? 1, k); o.s = lerp(a.s ?? 1, b.s ?? 1, k); return o; }
+      for (let i = 1; i < keys.length; i++) if (time < keys[i][0]) { const d = keys[i][0] - keys[i - 1][0], q = (time - keys[i - 1][0]) / d, k = d < JUMP ? 0 : ease(q), a = keys[i - 1][1], b = keys[i][1], o = {}; for (const n of ['x', 'y', 'r']) o[n] = lerp(a[n] || 0, b[n] || 0, k); o.w = lerp(a.w ?? 1, b.w ?? 1, k); o.s = lerp(a.s ?? 1, b.s ?? 1, k); if (b.hop) { o.y += b.hop * 4 * q * (1 - q); o.r += b.hop * 0.45 * Math.cos(Math.PI * q) * Math.sign((b.x || 0) - (a.x || 0)); } return o; }
       return keys[keys.length - 1][1];
     };
     const upTo = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
     const going = (cue, time) => !cue.stop ? 1 : Array.isArray(cue.stop[0]) ? cue.stop.reduce((k, [a, b = 1e6]) => k * (1 - upTo(time, a, a + 0.5) * (1 - upTo(time, b, b + 0.5))), 1) : 1 - upTo(time, ...cue.stop); // stop: [from, to]: the horses are pulled up, nothing jogs any more; [[from, till], ...]: they stand still in between
+    /* An animal that is one flat plate walks as people do: a hoof that stands stays where it is while the body goes on, and the other two go forward. Every way is cut into steps of about the same length. on: a piece of land that goes by (drift) under him. */
+    const gone = (u, cue, t) => cue.moves?.[u.id] ? track(cue.moves[u.id], t).x || 0 : 0;
+    function ways(u, cue) {
+      const leg = Math.max(0, ...u.parts.map(l => l.R ? 0 : l.la + l.lb)) * u.k, K = cue.moves?.[u.id] || [], W = [], step = v => Math.min(0.95 * leg, Math.max(0.6 * leg, 0.3 * v)), up = w => { w.up = Math.min(0.17 * leg, 0.24 * w.d); return w; }; let w = null;
+      if (u.on) { const v = cur.nodes.find(n => n.userData.id === u.on).userData.drift.v; return [up({ v, dir: -Math.sign(v), d: step(Math.abs(v)) })]; }
+      for (let i = 1; i < K.length; i++) { const a = K[i - 1][1].x || 0, d = (K[i][1].x || 0) - a; if (K[i][0] - K[i - 1][0] < JUMP || Math.abs(d) < 0.03) w = null; else if (w && w.dir === Math.sign(d)) { w.t1 = K[i][0]; w.D += Math.abs(d); } else W.push(w = { t0: K[i - 1][0], t1: K[i][0], x0: a, dir: Math.sign(d), D: Math.abs(d) }); }
+      for (const w of W) { w.d = w.D / Math.max(1, Math.round(w.D / (u.stride || step(w.D / (w.t1 - w.t0))))); up(w); }
+      return W;
+    }
+    function aim(l, x, y) { // the foot of this leg goes to x, y on the plate, and the knee bends as far as it must
+      const dx = x - l.a[0], dy = y - l.a[1], D = Math.hypot(dx, dy), dir = Math.atan2(dy, dx); if (!l.low) { l.up.rotation.z = dir - l.ra; l.up.position.set(l.at.x + Math.cos(dir) * (D - l.la), l.at.y + Math.sin(dir) * (D - l.la), l.at.z); return; }
+      const d = Math.min(l.la + l.lb - 1e-4, Math.max(Math.abs(l.la - l.lb) + 1e-3, D)), a = dir + Math.acos(Math.max(-1, Math.min(1, (l.la ** 2 + d * d - l.lb ** 2) / (2 * l.la * d)))) * l.knee;
+      l.up.rotation.z = a - l.ra; l.low.rotation.z = Math.atan2(Math.sin(dir) * d - Math.sin(a) * l.la, Math.cos(dir) * d - Math.cos(a) * l.la) - l.rb - l.up.rotation.z;
+    }
+    function walk(u, cue, time, floor, go, run) { // floor: how high the ground is on which it walks
+      if (u.ways?.cue !== cue) u.ways = { cue, list: ways(u, cue) };
+      const M = u.mesh, sx = Math.abs(M.scale.x) < 0.05 ? 0.05 : M.scale.x, sy = u.k, x0 = u.plate.x0 + u.plate.w / 2, y0 = u.plate.y0 + u.plate.h / 2, X = gone(u, cue, time), w = u.ways.list.find(q => q.v || time > q.t0 && time < q.t1), step = [[0, 0], [0, 0]]; let low = 0;
+      if (w) { // from 0 to D; on land that goes by there is no beginning and no end
+        const s = w.v ? (X - w.v * go) * w.dir : Math.min(w.D, Math.max(0, (X - w.x0) * w.dir)), on = q => w.v ? q : Math.min(w.D, Math.max(0, q)), j = Math.floor(s / w.d + 0.5), a = on((j - 0.5) * w.d), k = (s - a) / Math.max(1e-6, on((j + 0.5) * w.d) - a), n = Math.abs(j) % 2;
+        step[n] = [w.dir * (lerp(on((j - 1) * w.d), on((j + 1) * w.d), ease(k)) - s), Math.sin(Math.PI * k) * w.up]; step[1 - n] = [w.dir * (on(j * w.d) - s), 0];
+      }
+      for (const l of u.parts) if (!l.R && !l.runs && !step[l.pair][1]) low = Math.max(low, (l.a[1] - l.stands[1]) * sy - Math.sqrt(Math.max(0, ((l.la + l.lb) * sy * 0.998) ** 2 - ((l.stands[0] - l.a[0]) * sx + step[l.pair][0]) ** 2))); // the legs are apart, so the body comes down
+      M.position.y -= low; const c = Math.cos(M.rotation.z), n = Math.sin(M.rotation.z);
+      if (u.jog?.goes) { u.spun = (u.spun || 0) + Math.min(0.1, Math.max(0, go - (u.clock ?? go))) * u.jog.goes * run; u.clock = go; }
+      for (const l of u.parts) {
+        if (l.R) l.up.rotation.z = -(X + (u.spun || 0)) / (l.R * sy) * Math.sign(sx);
+        else if (l.runs) { const f = l.runs.from + go * (u.jog?.rate || 0) * 2; aim(l, l.runs.at[0] + Math.cos(f) * l.runs.r[0] * l.runs.side, l.runs.at[1] - Math.sin(f) * l.runs.r[1]); }
+        else { const px = (l.stands[0] - x0) * sx + step[l.pair][0], py = floor + (l.stands[1] - y0) * sy + step[l.pair][1] - M.position.y; aim(l, x0 + (px * c + py * n) / sx, y0 + (py * c - px * n) / sy); }
+      }
+    }
+    const asDrawn = u => { for (const l of u.parts || []) { l.up.rotation.z = 0; l.up.position.copy(l.at); if (l.low) l.low.rotation.z = 0; } u.spun = 0; };
     function moveFlats(cue, time, t) {
       const run = going(cue, time);
       for (const n of cur.nodes) {
-        const u = n.userData; if (!u.mesh || !(u.drift || u.jog || u.near || (cue.moves && cue.moves[u.id]))) continue;
+        const u = n.userData; if (!u.mesh || !(u.drift || u.jog || u.near || u.on || (cue.moves && cue.moves[u.id]))) continue;
         const m = cue.moves && cue.moves[u.id] ? track(cue.moves[u.id], time) : {}, go = still ? 0 : t;
         let x = m.x || 0, y = m.y || 0, r = m.r || 0;
         if (u.near && view.phone) x -= Math.sign(u.home.x) * u.near; // closer to the middle on a narrow screen
         if (u.drift) { const e = u.drift.every, d = ((go * u.drift.v) % e + e) % e - e; if (u.drift.fall) { y -= d + e; x += (d + e) * (u.drift.slant || 0); } else x += d; } // fall: rain, a plate taller than what is seen of it by one repeat
-        if (u.jog) { const p = go * u.jog.rate + (u.jog.phase || 0); y += Math.abs(Math.sin(p)) * u.jog.up * run; r += Math.sin(p * 2) * (u.jog.tip || 0) * run; }
+        if (u.jog) { const p = go * u.jog.rate + (u.jog.phase || 0); y += Math.abs(Math.sin(p)) * u.jog.up * run * (u.parts?.some(l => l.stands && !l.runs) ? -1 : 1); r += Math.sin(p * 2) * (u.jog.tip || 0) * run; }
         const w = m.w ?? 1, hx = u.hinge ?? u.home.x;
         if (u.sides) for (const c of u.sides) c.visible = Math.abs(x + n.position.x) < 6;
         u.mesh.position.set(hx + (u.home.x - hx) * w + x, u.home.y + y, u.home.z); u.mesh.rotation.z = r; if (u.hinge !== undefined) u.mesh.scale.x = u.k * w; if (u.grows) { const q = m.s ?? 1; u.mesh.visible = q > 0.01; u.mesh.scale.setScalar(u.k * Math.max(0.01, q)); }
+        if (u.parts) walk(u, cue, time, u.home.y + (m.y || 0), go, run);
       }
     }
 
@@ -284,7 +328,7 @@
         for (const w of c.calm ||= KT.calm(c.play)) if (lp > w.from && lp < w.to) a.puppet.pose({ [w.joint]: KT.calmed(c.play, w, lp) });
         if (hang > 0.001) { const n = a.puppet.now, m = {}; for (const j in LIMP) m[j] = lerp(n[j], LIMP[j] + Math.sin(t * 6 + i) * 8, hang); a.puppet.pose(m); }
         else if (idle) a.puppet.pose({ lean: a.puppet.now.lean + Math.sin(t * 1.1 + i * 2) * 0.35 * (c.still ? 0 : 1), head: a.puppet.now.head + Math.sin(t * 0.8 + i * 1.7) * 0.9 });
-        const g = a.puppet.group, s = c.size;
+        const g = a.puppet.group, s = c.size; a.feet = hang < 1 && KT.tread(c); a.at = [lp, hang]; if (a.feet) a.puppet.pose({ y: a.puppet.now.y - 100 * (1 - hang) * KT.sink(a.feet, lp) }); a.x0 = a.puppet.now.x;
         const bob = c.jog && !still ? Math.abs(Math.sin(t * c.jog.rate + (c.jog.phase || 0))) * c.jog.up * going(KT.CUES[state.id], time) : 0;
         if (c.when) for (const part in c.when) { const n = a.puppet.nodes[part], w = c.when[part]; let v = false; for (let j = 0; j < w.length; j += 2) v ||= time >= w[j] && time < (w[j + 1] ?? 1e9); if (n) n.visible = v; } // [from, to, from, to ...]
         const z = c.z + a.puppet.now.z; // a pose may step into the depth of the stage: through a doorway, into a coach
@@ -296,6 +340,7 @@
         a.puppet.shadow.visible &&= (c.y || 0) > -0.5 && (c.y || 0) < 0.8 && drop < 0.05 && a.puppet.now.y < 60 && a.puppet.now.y > (KT.CUES[state.id].pit ? -120 : -330) && !c.carry && !c.pin; // nor does anybody who waits under the floor
       });
       touches(time); keepApart();
+      for (const a of actors) if (a.on) { const n = a.puppet.now; a.puppet.tread(a.feet && KT.footing(a.feet, a.at[0], n, (n.x - a.x0) / 100 * (n.turn < 0 ? -1 : 1)), 1 - a.at[1]); } // last of all the legs: the feet stay where they stand, whatever the rest of him does
       for (const a of actors) if (a.cue.carry) { const q = carried(a, time); if (q) a.puppet.group.position.set(...q); }
       for (const a of actors) if (a.cue.pin && a.on) pinned(a, time);
     }
@@ -349,7 +394,7 @@
       if (cur && cur !== s) { if (old) placeSet(old, 0, true); old = cur; setOut = 1; } else if (cur === s) old = null;
       cur = s; state.id = id; steps = KT.steps(id); state.time = state.run = state.step = state.read = rate = setIn = lower = 0; state.held = still;
       at ??= instant && !shut ? cue.length : still ? picture(0) : 0; instant ||= still || shut; // behind the closed curtain the scene is simply set, ready to start
-      for (const { userData: u } of s.nodes) if (u.mesh) { u.mesh.position.copy(u.home); u.mesh.rotation.z = 0; if (u.hinge !== undefined) u.mesh.scale.x = u.k; if (u.grows) { u.mesh.visible = true; u.mesh.scale.setScalar(u.k); } if (u.sides) for (const c of u.sides) c.visible = true; } // nothing stays where another scene in the same set has moved it
+      for (const { userData: u } of s.nodes) if (u.mesh) { u.mesh.position.copy(u.home); u.mesh.rotation.z = 0; asDrawn(u); if (u.hinge !== undefined) u.mesh.scale.x = u.k; if (u.grows) { u.mesh.visible = true; u.mesh.scale.setScalar(u.k); } if (u.sides) for (const c of u.sides) c.visible = true; } // nothing stays where another scene in the same set has moved it
       cast(cue);
       if (instant) { if (old) { placeSet(old, 0, true); old = null; } setIn = lower = 1; state.time = state.run = at; while (state.step < steps.length - 1 && at >= steps[state.step].end) state.step++; STR.forEach(q => { q.amt = actors.some(a => a.id === q.id) ? 1 : 0; }); }
       placeSet(s, setIn);

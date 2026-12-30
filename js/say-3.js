@@ -57,7 +57,7 @@ Object.assign((window.KT.SAY ||= {}), {
   d2qc: [
     [0, 'The next one comes from Switzerland, a peaceful, educated country. A boy of six is given away by his own parents.'],
     [5.2, 'Shepherds take him, as one takes a thing. He is called Richard, and he is to work for them.'],
-    [10.2, 'They teach him nothing. At seven he herds the sheep, in cold and rain, almost without clothes.'],
+    [10.2, 'They teach him nothing. At seven he herds the sheep, in cold and rain, almost without clothes.', 10.5],
     [14.8, 'The pigs get their mash, because fat pigs bring in money. That a boy has to eat too does not seem necessary to anybody.', 17.2],
     [19.5, 'He longs to eat what the pigs eat. When he takes some of it, he is beaten.'],
     [24.7, 'So he spends his whole childhood. Nobody is ashamed of it. The boy was given to them, so they think that they have every right.', 28.3],

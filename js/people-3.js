@@ -48,11 +48,11 @@
   const tuft = (p, x, y, i, s = 1) => p.piece(blob([[x - 6 * s, y + 5 * s], [x + 6 * s, y + 3 * s], [x - (4 + i % 3 * 2) * s, y - 15 * s, 1]]), { tone: 0.35 + (i % 5) * 0.14, dir: 70 + (i % 5) * 9, edge: 1.3 });
   const leg = { box: [-18, -92, 40, 108], draw(p) { p.piece(blob([[-13, 10], [2, 14], [13, 6], [9, -30], [6, -66], [18, -72], [16, -80, 1], [-6, -80, 1], [-8, -50]]), { tone: 0.6, dir: 88, puff: 9, edge: 2.2 }); for (let i = 0; i < 6; i++) tuft(p, -4 + (i * 7 % 12), 4 - i * 9, i, 0.7); } };
   const hind = { box: [-26, -204, 56, 224], draw(p) { p.piece(blob([[-20, 14], [6, 18], [18, -10], [8, -80], [-8, -120], [2, -172], [16, -182], [14, -196, 1], [-12, -196, 1], [-18, -130], [-14, -80]]), { tone: 0.6, dir: 88, puff: 10, edge: 2.2 }); for (let i = 0; i < 7; i++) tuft(p, -8 + (i * 7 % 16), 6 - i * 20, i, 0.8); } };
-  const perezvon = () => ({ id: null, spot: '#fff', rig: 'dog', leg: 0.4, parts: {
-    armB: { ...leg, on: 'torso', at: [92, 6], z: -2 }, thB: { ...hind, on: 'root', at: [-4, -4], z: -2 },
+  const perezvon = () => ({ id: null, spot: '#fff', rig: 'dog', leg: 0.4, sole: 0.04, parts: {
+    armB: { ...leg, on: 'torso', at: [92, 0], z: -2 }, thB: { ...hind, on: 'root', at: [-4, -4], z: -2 },
     tails: { box: [-74, -10, 88, 96], on: 'root', at: [-8, 14], z: -1, draw(p) { p.piece(blob([[6, -4], [-20, 2], [-46, 24], [-54, 56], [-44, 76, 1], [-34, 50], [-18, 28], [10, 12]]), { tone: 0.7, dir: 40, puff: 9, edge: 2.4 }); for (let i = 0; i < 12; i++) { const u = i / 11; tuft(p, 2 - u * 46, 8 + u * u * 56, i, 0.9); } } },
     torso: { box: [-34, -52, 160, 100], on: 'root', at: [0, 0], z: 0, draw(p) { p.piece(blob([[-22, 6], [-10, 28], [40, 24], [86, 34], [110, 20], [108, -16], [84, -32], [30, -20], [-12, -22]]), { tone: 0.55, dir: 12, puff: 22, edge: 2.4 }); for (let i = 0; i < 52; i++) tuft(p, -18 + (i * 37 % 124), 26 - (i * 23 % 46), i); } },
-    thF: { ...hind, on: 'root', at: [4, -4], z: 1 }, armF: { ...leg, on: 'torso', at: [98, 4], z: 1 },
+    thF: { ...hind, on: 'root', at: [4, -4], z: 1 }, armF: { ...leg, on: 'torso', at: [98, -2], z: 1 },
     head: { box: [-36, -34, 112, 90], on: 'torso', at: [106, 26], z: 2, face: 1, draw(p) {
       p.piece(blob([[-24, -14], [-26, 16], [-8, 36], [18, 34], [32, 20], [58, 14], [62, 2], [54, -8], [26, -10], [6, -26]]), { tone: 0.6, dir: 20, puff: 16, edge: 2.4 }); for (let i = 0; i < 22; i++) tuft(p, -20 + (i * 17 % 44), 30 - (i * 13 % 44), i, 0.8);
       p.piece(blob([[-16, 32], [-30, 16], [-30, -12], [-18, -18, 1], [-6, 2], [0, 28]]), { tone: 0.35, dir: 80, puff: 7, edge: 2.4 }); p.cut(poly([[-31, 2], [-23, -2], [-31, -7]]), { tone: 0 });

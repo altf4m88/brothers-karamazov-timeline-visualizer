@@ -198,20 +198,20 @@
     f.push(put(-2.2, [-1.6, -0.3, 3.2, 1.2], p => { p.line(open([[-0.75, 0.2], [0.55, 0.32]]), 0.17, 1, 6); p.piece(oval(-0.86, 0.19, 0.2, 0.17), { tone: 1, dir: 0, puff: 0.1, edge: 0.05 }); p.piece(oval(0.64, 0.33, 0.13), { tone: 1, dir: 0, puff: 0.06, edge: 0.04 }); }, { id: 'pestle', spot: '#e2b04c', spotK: 1 }));
     { const { pool, drops, trail, INK } = KT.BLOOD; f.push(pool('gpool', -1.5, -2.2, [3.0, 1.5], 17, { shine: 0.24 }), drops('gdrops', [[-3.5, -1.9, 0.16], [-3.0, -1.5, 0.12], [-4.1, -2.2, 0.1], [-2.6, -1.9, 0.13]], 5), put(-2.19, [-1.6, -0.3, 3.2, 1.2], p => { p.piece(oval(-0.86, 0.19, 0.21, 0.18), { tone: 1, dir: 0 }); p.piece(oval(-0.6, 0.23, 0.14, 0.09), { tone: 1, dir: 0 }); }, { id: 'pestleRed', ...INK }));
       f.push(trail('gtrail', [5.2, -2.1], [-0.6, -2.0], 0.36, 23), pool('gfence', 5.7, -2.2, [2.0, 0.9], 29, { shine: 0 }), pool('gpool2', -1.9, -2.1, [2.4, 1.2], 37, { shine: 0.2 })); } // where he fell, how he crept away, and where he was found (IX.1)
-    return { flats: f, floor: FL.grass(15) };
+    return { flats: f, floor: FL.grass(15), rolls: [0, 1] };
   }
   FRONT.lodge = ['gwall', 'gdark', 'gdoor', 'gsteps', 'gwicket', 'ggate'];
 
   /* A country cart with three horses, heads to the right; the five flats move together (KT.CART) */
   const CART = ['nagA', 'nagB', 'nagC', 'cartBack', 'cartFront'];
   function threeHorses({ gallop = false } = {}) {
-    const jog = (rate, up, phase, tip) => (gallop ? { jog: { rate, up, phase, tip } } : {});
+    const jog = (rate, up, phase, tip) => (gallop ? { jog: { rate, up, phase, tip, goes: 7 } } : {}); // goes: how fast the road runs under the wheels
     return [
       put(-4.0, [0.4, 0, 9.8, 6.6], p => horse(p, 5.55, gallop ? 0.75 : 0.3, 1.36, { gallop, tone: 0.85, phase: 2 }), { id: 'nagA', ...jog(7.2, 0.2, 1.2, 0.02), from: 'right' }),
       put(-3.4, [0.0, 0, 9.6, 6.6], p => horse(p, 4.6, gallop ? 0.3 : 0.1, 1.46, { gallop, tone: 0.5, phase: 0.6, bow: true }), { id: 'nagB', ...jog(7.2, 0.16, 0, 0.015), from: 'right' }),
       put(-3.7, [-8.6, 0.6, 7.4, 3.2], p => { p.piece(blob([[-8.2, 1.3, 1], [-8.45, 2.9, 1], [-2.0, 2.5, 1], [-1.5, 1.3, 1]]), { tone: 0.3, dir: 90, edge: 0.05 }); }, { id: 'cartBack', ...jog(9, 0.1, 0, 0.012), from: 'left' }),
       put(-2.9, [-0.4, 0, 9.6, 6.4], p => horse(p, 3.3, -0.05, 1.46, { gallop, tone: 0.9, phase: -0.8 }), { id: 'nagC', ...jog(7.2, 0.2, 2.1, 0.02), from: 'right' }),
-      put(-2.75, [-8.8, 0, 11.5, 3.6], p => { p.piece(blob([[-8.3, 1.05, 1], [-8.6, 2.5, 1], [-7.9, 2.35], [-5, 2.0], [-2.1, 2.1, 1], [-1.4, 1.1, 1], [-5, 0.95]]), { tone: 0.75, dir: 6, puff: 0.3, edge: 0.06 }); for (const x of [-7.4, -6.2, -5.0, -3.8, -2.7]) p.line(open([[x, 1.05], [x - 0.1, 2.15]]), 0.06); wheel(p, -6.9, 0.85, 0.85); wheel(p, -2.8, 0.85, 0.85); p.line(open([[-1.6, 1.35], [2.4, 1.9]]), 0.14, 0.9, 8); const r = seeded(2); for (let i = 0; i < 40; i++) leaf(p, -7.8 + r() * 4.8, 2.0 + r() * 0.35, 0.5 + r() * 0.5, r() * 3.1, { tone: 0.75 }); }, { id: 'cartFront', ...jog(9, 0.1, 0, 0.012), from: 'left' }),
+      put(-2.75, [-8.8, 0, 11.5, 3.6], p => { p.piece(blob([[-8.3, 1.05, 1], [-8.6, 2.5, 1], [-7.9, 2.35], [-5, 2.0], [-2.1, 2.1, 1], [-1.4, 1.1, 1], [-5, 0.95]]), { tone: 0.75, dir: 6, puff: 0.3, edge: 0.06 }); for (const x of [-7.4, -6.2, -5.0, -3.8, -2.7]) p.line(open([[x, 1.05], [x - 0.1, 2.15]]), 0.06); wheel(p, -6.9, 0.85, 0.85, true); wheel(p, -2.8, 0.85, 0.85, true); p.line(open([[-1.6, 1.35], [2.4, 1.9]]), 0.14, 0.9, 8); const r = seeded(2); for (let i = 0; i < 40; i++) leaf(p, -7.8 + r() * 4.8, 2.0 + r() * 0.35, 0.5 + r() * 0.5, r() * 3.1, { tone: 0.75 }); }, { id: 'cartFront', ...jog(9, 0.1, 0, 0.012), from: 'left' }),
     ];
   }
   const roadFront = (id, seed = 8, z = -4.45, depth = 4.7) => { const p = new Plate(-14, 0, 28, depth, 60), r = seeded(seed); p.piece(rect(-14, 0, 28, depth), { tone: 0.3, dir: 0 }); for (let i = 0; i < 420; i++) { const x = -14 + r() * 28, y = r() * depth; p.piece(oval(x, y, 0.12 + r() * 0.14, 0.05 + r() * 0.05), { tone: 0.3 + r() * 0.4, dir: 0, puff: 0.05, edge: 0.02 }); } return { p, z, floor: 0.04, id, from: 'down' }; };

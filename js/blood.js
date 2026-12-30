@@ -122,10 +122,10 @@
   /* the strokes on its flank, in the order in which they fall: from the haunch, slantwise over the ribs */
   const STROKES = [[[-40, 54], [-16, 30], [4, -10]], [[18, 68], [46, 40], [70, -8]], [[62, 54], [94, 28], [118, -26]], [[106, 60], [136, 32], [158, -22]], [[-14, 66], [38, 24], [96, -2]], [[44, 58], [102, 18], [152, -6]], [[154, 74], [122, 38], [80, -30]]];
   const scar = (i, r = seeded(40 + i)) => ({ on: 'torso', at: [0, 0], z: 1.2 + i * 0.01, ...WORN, box: [-60, -90, 240, 190], draw: p => weal(p, r, STROKES[i], 5.4 + (i % 3) * 0.8, { runs: [[0.4, 16 + i % 3 * 7, 0.42], [0.74, 24 - i % 2 * 9, 0.48]], core: false, dir: 30 + i * 17 }) });
-  const nag = () => ({ id: null, spot: '#fff', rig: 'beast', leg: 1.25, parts: {
+  const nag = () => ({ id: null, spot: '#fff', rig: 'beast', leg: 1.33, sole: 0, hooves: { thF: [[8.5, -94], -0.02], thB: [[8.5, -94], -0.32], armF: [[9.5, -119], 1.8], armB: [[9.5, -119], 1.6] }, parts: {
     tails: { box: [-72, -190, 96, 214], on: 'root', at: [-50, 46], z: -1, draw(p) { p.piece(blob([[-4, 12], [9, 2], [2, -40], [-2, -92], [-8, -156, 1], [-18, -118], [-28, -168, 1], [-34, -104], [-32, -44], [-20, -2]]), { tone: 0.3, dir: 86, puff: 11, edge: 2.4 }); for (const x of [-22, -14, -6]) p.line(open([[x * 0.4, 0], [x - 4, -60], [x - 6, -120]]), 1.8, 0.7); } },
     thB: { ...thigh(HIDE * 0.5), on: 'root', at: [10, -4], z: -2 }, shB: { ...hock(HIDE * 0.5), on: 'thB', at: [-20, -102], z: -2.1 },
-    armB: { ...upper(HIDE * 0.5), on: 'torso', at: [190, -18], z: -2 }, foreB: { ...cannon(HIDE * 0.5), on: 'armB', at: [1, -102], z: -2.1 },
+    armB: { ...upper(HIDE * 0.5), on: 'torso', at: [190, -18], z: -2, scale: 1.085 }, foreB: { ...cannon(HIDE * 0.5), on: 'armB', at: [1, -102], z: -2.1 },
     duga: { box: [120, -10, 170, 250], on: 'torso', at: [0, 0], z: -0.6, draw(p) { const a = [[148, 8], [146, 104], [168, 186], [206, 210], [244, 180], [260, 104], [250, 12]]; p.line(open(a), 17, 0); p.line(open(a), 12, 0.85, 30); p.line(open(a.map(([x, y]) => [x - 2, y - 2])), 1.6, 0); } },
     torso: { box: [-96, -84, 344, 196], on: 'root', at: [0, 0], z: 0, draw(p) {
       p.piece(blob([[-60, 22], [-52, 54], [-22, 70], [10, 78, 1], [40, 57], [86, 47], [124, 56], [156, 81], [188, 78], [215, 36], [214, -8], [190, -42], [148, -52], [104, -45], [58, -24], [24, -10], [-8, -34], [-46, -20]]), { tone: HIDE, dir: 6, puff: 36, edge: 6, folds: g => { g.lineWidth = 6; for (const x of RIBS) { g.strokeStyle = '#fff'; g.stroke(open([[x, 40], [x + 11, 6], [x + 3, -34]])); g.strokeStyle = '#000'; g.stroke(open([[x + 7, 40], [x + 18, 6], [x + 10, -34]])); } } });
@@ -137,7 +137,7 @@
       strap(p, [[134, 62], [142, 8], [136, -52]], 8); strap(p, [[138, 4], [60, 12], [-10, 6], [-58, 14]], 6); strap(p, [[-20, 70], [-24, 40], [-14, 6]], 4); // the harness
     } },
     thF: { ...thigh(HIDE), on: 'root', at: [-6, -4], z: 1 }, shF: { ...hock(HIDE), on: 'thF', at: [-20, -102], z: 0.9 },
-    armF: { ...upper(HIDE), on: 'torso', at: [176, -20], z: 1 }, foreF: { ...cannon(HIDE), on: 'armF', at: [1, -102], z: 0.9 },
+    armF: { ...upper(HIDE), on: 'torso', at: [176, -20], z: 1, scale: 1.085 }, foreF: { ...cannon(HIDE), on: 'armF', at: [1, -102], z: 0.9 },
     head: { box: [-64, -80, 200, 196], on: 'torso', at: [184, 42], z: 1.6, draw(p) {
       p.piece(blob([[-36, 28], [-6, 46], [34, 66], [72, 90], [94, 96], [114, 82], [106, 58], [78, 34], [52, 2], [34, -36], [14, -58], [-12, -52], [-34, -14]]), { tone: HIDE, dir: 48, puff: 22, edge: 6 }); p.line(open([[90, 60], [58, 26], [30, -20]]), 2.4); p.line(open([[70, 62], [36, 28], [8, -20]]), 2);
       const r = seeded(9); for (let i = 0; i < 20; i++) { const u = i / 19, x = 92 - u * 122, y = 98 - u * 66, l = 30 + r() * 26; p.piece(blob([[x - 6, y + 3], [x + 6, y + 4], [x - 1, y - l * 0.6], [x - 10 - r() * 8, y - l, 1], [x - 10, y - l * 0.5]]), { tone: 0.12 + r() * 0.24, dir: 92, puff: 3, edge: 1.4 }); }
@@ -165,11 +165,11 @@
   KT.NAG = {
     stand: { head: -16, poll: 12, armF: 2, foreF: 0, armB: -4, foreB: 0, thF: 4, shF: 2, thB: -8, shB: 6, tails: 0 },
     tired: { head: -40, poll: 26, torso: -1, armF: 4, foreF: -3, armB: -6, foreB: 0, thF: 6, shF: 0, thB: -8, shB: 8, tails: 0 },
-    strain: { x: 0, y: -10, torso: -4, head: -46, poll: 44, armF: -22, foreF: 4, armB: 14, foreB: -10, thF: -24, shF: 8, thB: 8, shB: -6, tails: 10 },
+    strain: { x: 0, y: -6, torso: -2, head: -46, poll: 44, armF: -22, foreF: 4, armB: 14, foreB: -10, thF: -24, shF: 8, thB: 8, shB: -6, tails: 10 },
     down: { y: -34, torso: -30, head: -14, poll: 44, armF: 42, foreF: -100, armB: 30, foreB: -92, thF: 24, shF: -40, thB: 8, shB: -26, tails: 4 }, // on its knees
     hit: { y: -14, torso: 3, head: 14, poll: 40, armF: 18, foreF: -26, armB: 8, foreB: -14, thF: 26, shF: -40, thB: 14, shB: -30, tails: -26 },
     gasp: { head: -30, poll: 34, torso: 0, armF: 10, foreF: -10, armB: -10, foreB: 2, thF: 10, shF: -8, thB: -12, shB: 10, tails: -6 },
-    stepA: { y: 2, torso: -5, head: -38, poll: 48, armF: 26, foreF: -22, armB: -22, foreB: 2, thF: -24, shF: 4, thB: 22, shB: -26, tails: 14 },
-    stepB: { y: -6, torso: -1, head: -48, poll: 34, armF: -24, foreF: 2, armB: 24, foreB: -24, thF: 22, shF: -28, thB: -24, shB: 6, tails: -10 },
+    stepA: { y: 0, torso: -1.6, head: -38, poll: 48, armF: 26, foreF: -22, armB: -22, foreB: 2, thF: -24, shF: 4, thB: 22, shB: -26, tails: 14 },
+    stepB: { y: -3, torso: -0.4, head: -48, poll: 34, armF: -24, foreF: 2, armB: 24, foreB: -24, thF: 22, shF: -28, thB: -24, shB: 6, tails: -10 },
   };
 })();

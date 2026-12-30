@@ -2,7 +2,7 @@
 (() => {
   const KT = (window.KT ||= {});
   const { Plate, blob, poly, oval, rect, seeded } = KT;
-  const { open, boards, leaf, branch, chair, paper, window_, table, tree, house, horse, FL, put, FULL, skyFlat, beamTop, dome, cup, bed, folds, icon, text, flying, imp, earth, fence, bushAt } = KT.KIT;
+  const { open, boards, leaf, branch, limb, chair, paper, window_, table, tree, house, horse, FL, put, FULL, skyFlat, beamTop, dome, cup, bed, folds, icon, text, flying, imp, earth, fence, bushAt } = KT.KIT;
   const L = (p, pts, w = 0.06, tone = 1, dir = 0) => p.line(open(pts), w, tone, dir);
 
   /* the brothers' table: two chairs, cups, a teapot */
@@ -76,13 +76,13 @@
   }
 
   /* ---------- V.4: "a capital day for hunting" ---------- */
-  const hound = (p, x, y, s, { tone = 0.12, run = true, ph = 0 } = {}) => {
+  const hound = (p, x, y, s, { tone = 0.12, run = true, ph = 0, first = 0 } = {}) => { // first: which legs it puts forward first
     const q = (u, v, c) => [x + u * s, y + v * s, c], B = a => blob(a.map(z => q(...z))), o = { tone, dir: 10, edge: 0.05 }, w = Math.sin(ph) * 0.3;
-    const leg = pts => branch(p, pts.map(a => q(...a)), 0.09 * s, 0.035 * s, o);
-    if (run) { leg([[0.55, 0.8], [1.0 + w, 0.6], [1.45 + w, 0.62]]); leg([[-0.75, 0.86], [-1.15 - w, 0.5], [-1.6 - w, 0.5]]); } else { leg([[0.5, 0.8], [0.52, 0.4], [0.56, 0.02]]); leg([[-0.7, 0.8], [-0.86, 0.42], [-0.72, 0.02]]); }
+    const leg = (pts, pair, far) => { const fore = pts[0][0] > 0; limb(p, pts.map(a => q(...a)), 0.09 * s, 0.035 * s, { ...o, far, pair: (pair + first) % 2, knee: fore ? 1 : -1, runs: run && { at: q(fore ? 0.92 : -0.95, 0.37), r: [0.37 * s, 0.23 * s], from: (fore ? 0 : Math.PI) + ph + (far ? 0 : 0.5) } }); };
+    if (run) { leg([[0.55, 0.8], [1.0 + w, 0.6], [1.45 + w, 0.62]], 0, true); leg([[-0.75, 0.86], [-1.15 - w, 0.5], [-1.6 - w, 0.5]], 1, true); } else { leg([[0.5, 0.8], [0.52, 0.4], [0.56, 0.02]], 0, true); leg([[-0.7, 0.8], [-0.86, 0.42], [-0.72, 0.02]], 1, true); }
     p.line(open([[-0.9, 0.98], [-1.4, 1.14], [-1.8, run ? 1.04 : 1.34]].map(z => q(...z).slice(0, 2))), 0.07 * s, tone);
     p.piece(B([[-1.02, 0.92], [-0.8, 1.16], [-0.2, 1.1], [0.36, 1.18], [0.76, 1.42], [1.02, 1.5], [1.3, 1.38], [1.62, 1.24, 1], [1.56, 1.14], [1.24, 1.12], [0.98, 1.1], [0.84, 0.76], [0.5, 0.6], [0, 0.8], [-0.5, 0.82], [-0.86, 0.66]]), { ...o, puff: 0.16 * s }); p.piece(B([[0.98, 1.46], [0.76, 1.3], [0.74, 1.06], [0.94, 1.14]]), { ...o, tone: tone * 0.5 });
-    if (run) { leg([[0.66, 0.78], [1.15 - w, 0.72], [1.5 - w, 0.92]]); leg([[-0.7, 0.86], [-0.8 + w, 0.46], [-1.3 + w, 0.26]]); } else { leg([[0.66, 0.8], [0.7, 0.4], [0.72, 0.02]]); leg([[-0.82, 0.84], [-1.0, 0.44], [-0.88, 0.02]]); }
+    if (run) { leg([[0.66, 0.78], [1.15 - w, 0.72], [1.5 - w, 0.92]], 1); leg([[-0.7, 0.86], [-0.8 + w, 0.46], [-1.3 + w, 0.26]], 0); } else { leg([[0.66, 0.8], [0.7, 0.4], [0.72, 0.02]], 1); leg([[-0.82, 0.84], [-1.0, 0.44], [-0.88, 0.02]], 0); }
     p.line(open([[-0.8, 1.12], [-0.2, 1.07], [0.36, 1.15], [0.8, 1.42]].map(z => q(...z).slice(0, 2))), 0.03 * s, 1); p.cut(oval(...q(1.14, 1.36).slice(0, 2), 0.035 * s), { tone: 1 });
   };
   /* a saddled horse that a puppet can sit on: the seat is at [0, 1.86 s], the reins end where his far hand is */
@@ -97,11 +97,12 @@
   /* one that comes back, its head low; red: only what is on it */
   const comesBack = (p, s, { tone = 0.95, red = false } = {}) => {
     const q = (u, v, c) => [-u * s, v * s, c], B = a => blob(a.map(z => q(...z))), o = { tone, dir: 10, edge: 0.05 }, N = a => a.map(z => q(...z).slice(0, 2)), legs = { near: [[[0.6, 0.8], [0.78, 0.42], [1.04, 0.03]], [[-0.72, 0.86], [-0.6, 0.46], [-0.3, 0.03]]], far: [[[0.5, 0.8], [0.44, 0.42], [0.2, 0.08]], [[-0.84, 0.86], [-1.08, 0.46], [-1.36, 0.1]]] };
+    const leg = (l, far, w0, w1, more) => { const fore = l[0][0] > 0; limb(p, N(l), w0 * s, w1 * s, { far, pair: +(fore !== far), knee: fore ? -1 : 1, stands: q(l[0][0] + (fore ? 0.06 : -0.04), l[2][1]).slice(0, 2), ...more }); };
     if (red) { const { ribbon, bead } = KT.BLOOD, r = seeded(44), T = { tone: 1, dir: 0 };
       p.piece(B([[1.36, 0.93], [1.5, 0.89], [1.65, 0.79, 1], [1.56, 0.65], [1.4, 0.67], [1.24, 0.69], [1.16, 0.6, 1], [1.1, 0.71], [1.18, 0.78], [1.3, 0.8]]), T); p.piece(B([[0.94, 0.72], [0.88, 0.5, 1], [0.8, 0.62], [0.7, 0.46, 1], [0.66, 0.62], [0.74, 0.74]]), T);
-      for (const [a, b, c] of legs.near.concat([legs.far[0]])) p.piece(blob(ribbon(r, N([[b[0] * 0.8 + a[0] * 0.2, b[1] * 0.8 + a[1] * 0.2], b, [c[0], c[1] - 0.04]]), 0.15 * s, { rag: 0.7 })), T); for (const [x, y, k] of [[1.54, 0.5, 0.055], [1.42, 0.34, 0.045], [1.6, 0.2, 0.05]]) bead(p, ...q(x, y).slice(0, 2), k * s); p.line(open(N([[1.6, 0.74], [1.36, 0.75]])), 0.03 * s, 0); return; }
-    for (const l of legs.far) branch(p, N(l), 0.09 * s, 0.04 * s, { ...o, tone: tone * 0.8 }); p.line(open(N([[-0.9, 0.98], [-1.28, 0.86], [-1.56, 0.56]])), 0.075 * s, tone);
-    p.piece(B([[-1.02, 0.92], [-0.8, 1.16], [-0.2, 1.12], [0.4, 1.24], [0.78, 1.22], [1.08, 1.12], [1.34, 0.98], [1.64, 0.8, 1], [1.56, 0.67], [1.24, 0.72], [1.0, 0.78], [0.84, 0.7], [0.5, 0.6], [0, 0.8], [-0.5, 0.82], [-0.86, 0.66]]), { ...o, puff: 0.16 * s }); for (const l of legs.near) branch(p, N(l), 0.1 * s, 0.045 * s, o);
+      for (const l of legs.near.concat([legs.far[0]])) { const [a, b, c] = l, wet = z => g => g.piece(blob(ribbon(r, N(z), 0.15 * s, { rag: 0.7 })), T); leg(l, l === legs.far[0], 0.15, 0.1, { bits: [wet([[b[0] * 0.7 + a[0] * 0.3, b[1] * 0.7 + a[1] * 0.3], b]), wet([b, [c[0], c[1] - 0.04]])] }); } for (const [x, y, k] of [[1.54, 0.5, 0.055], [1.42, 0.34, 0.045], [1.6, 0.2, 0.05]]) bead(p, ...q(x, y).slice(0, 2), k * s); p.line(open(N([[1.6, 0.74], [1.36, 0.75]])), 0.03 * s, 0); return; }
+    for (const l of legs.far) leg(l, true, 0.09, 0.04, { ...o, tone: tone * 0.8 }); p.line(open(N([[-0.9, 0.98], [-1.28, 0.86], [-1.56, 0.56]])), 0.075 * s, tone);
+    p.piece(B([[-1.02, 0.92], [-0.8, 1.16], [-0.2, 1.12], [0.4, 1.24], [0.78, 1.22], [1.08, 1.12], [1.34, 0.98], [1.64, 0.8, 1], [1.56, 0.67], [1.24, 0.72], [1.0, 0.78], [0.84, 0.7], [0.5, 0.6], [0, 0.8], [-0.5, 0.82], [-0.86, 0.66]]), { ...o, puff: 0.16 * s }); for (const l of legs.near) leg(l, false, 0.1, 0.045, o);
     p.piece(B([[1.0, 1.14], [0.8, 0.98], [0.78, 0.74], [0.98, 0.84], [1.08, 1.0]]), { ...o, tone: tone * 0.45 }); p.cut(oval(...q(1.22, 0.98).slice(0, 2), 0.04 * s), { tone: 0 }); for (const x of [-0.5, -0.2, 0.1]) p.line(open(N([[x, 1.02], [x + 0.08, 0.86]])), 0.022 * s, 0.1); // its ribs
   };
   /* its paws have been in it: two or three prints on the ground, the toes towards its master */
