@@ -387,6 +387,7 @@
       const idle = Object.entries(puppets).filter(([, p]) => !actors.some(a => a.puppet === p)).sort((a, b) => a[1].used - b[1].used);
       for (const [k, p] of idle.slice(0, Math.max(0, idle.length - 14))) { scene.remove(p.group, p.shadow); p.shadow.geometry.dispose(); p.shadow.material.dispose(); p.dispose(); delete puppets[k]; }
     }
+    let wings = [], breath = 0, due = 0; // the next scene, made ready piece by piece: its set, then one person after the other, with the plan of the feet, and last its noises. It is done while everybody stands still, so that nobody stops in the middle of a step, and after a while in any case
     const picture = i => i < steps.length - 1 ? steps[i].end - 0.02 : KT.CUES[state.id].length; // for those who want no motion: how the stage looks when a step has been played
     function show(id, { instant, at } = {}) {
       const cue = KT.CUES[id], shut = veil.k === 1; if (!cue) return;
@@ -395,7 +396,7 @@
       cur = s; state.id = id; steps = KT.steps(id); state.time = state.run = state.step = state.read = rate = setIn = lower = 0; state.held = still;
       at ??= instant && !shut ? cue.length : still ? picture(0) : 0; instant ||= still || shut; // behind the closed curtain the scene is simply set, ready to start
       for (const { userData: u } of s.nodes) if (u.mesh) { u.mesh.position.copy(u.home); u.mesh.rotation.z = 0; asDrawn(u); if (u.hinge !== undefined) u.mesh.scale.x = u.k; if (u.grows) { u.mesh.visible = true; u.mesh.scale.setScalar(u.k); } if (u.sides) for (const c of u.sides) c.visible = true; } // nothing stays where another scene in the same set has moved it
-      cast(cue);
+      cast(cue); wings = []; cue.cast.forEach(KT.tread); // what isn't ready yet is made now, before anybody comes down on the strings
       if (instant) { if (old) { placeSet(old, 0, true); old = null; } setIn = lower = 1; state.time = state.run = at; while (state.step < steps.length - 1 && at >= steps[state.step].end) state.step++; STR.forEach(q => { q.amt = actors.some(a => a.id === q.id) ? 1 : 0; }); }
       placeSet(s, setIn);
     }
@@ -475,6 +476,7 @@
     let last = performance.now(), frames = 0;
     function tick(now, step, draw = true) {
       const real = step ?? Math.min(0.5, (now - last) / 1000), dt = Math.min(0.1, real); last = now; clock += dt; // where drawing is slow the play may lag, but nobody reads more slowly for that
+      if (wings.length && !stage.busy && --breath < 0 && (rate < 0.05 || clock > due)) { breath = 5; wings.shift()(); }
       if (cur) {
         const cue = KT.CUES[state.id];
         if (old) { setOut = Math.max(0, setOut - dt / 0.95); placeSet(old, setOut, true); if (!setOut) old = null; }
@@ -500,7 +502,7 @@
       if (slow > 0.7 && quality > 0.62) { quality *= 0.8; slow = 0; resize(); }
       tick(now);
     }
-    const stage = { show, step, hold, still, heads, replay: () => step(0, true), get actors() { return actors; }, curtain: drawCurtain, get covered() { return veil.k > 0; }, get done() { return !!cur && !stage.busy && veil.k === 0 && state.time >= KT.CUES[state.id].length; }, state, look, view, tick, lights, get busy() { return !!old || setIn < 1 || lower < 1; }, get frames() { return frames; }, get memory() { return { ...renderer.info.memory, sets: built.size, puppets: Object.keys(puppets).length }; }, warm: id => { const c = KT.CUES[id]; if (!c) return; buildSet(c); c.cast.forEach(q => { const p = callPuppet(q); p.group.visible = p.shadow.visible = actors.some(a => a.puppet === p); }); } };
+    const stage = { show, step, hold, still, heads, replay: () => step(0, true), get actors() { return actors; }, curtain: drawCurtain, get covered() { return veil.k > 0; }, get done() { return !!cur && !stage.busy && veil.k === 0 && state.time >= KT.CUES[state.id].length; }, state, look, view, tick, lights, get busy() { return !!old || setIn < 1 || lower < 1; }, get frames() { return frames; }, get memory() { return { ...renderer.info.memory, sets: built.size, puppets: Object.keys(puppets).length }; }, warm: id => { const c = KT.CUES[id]; due = clock + 25; wings = c ? [() => buildSet(c), ...c.cast.map(q => () => { const p = callPuppet(q); p.group.visible = p.shadow.visible = actors.some(a => a.puppet === p); KT.tread(q); }), () => KT.Score?.events(id)] : []; } };
     requestAnimationFrame(loop);
     onReady && onReady(stage);
     return stage;

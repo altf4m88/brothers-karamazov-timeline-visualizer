@@ -69,9 +69,8 @@
   const level = () => d?.master.gain.setTargetAtTime(on && !hushed ? 0.85 : 0, ctx.currentTime, 0.1), idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 500 }) : f => setTimeout(f, 60);
   const seek = t => { next = score.findIndex(e => e[0] > t); if (next < 0) next = score.length; set.clear(); }, beds = () => { if (on) d.loop(S.bedAt(id, was)); };
   const breathe = () => idle(() => { if (d.draw(5)) beds(); else breathe(); }); // the wind is drawn while the page has nothing else to do
-  function open() { // the score of this scene, and the recordings in the order in which it needs them: the large sheet for its opening and the small paper of the people, then what comes in the scene, and the background last
-    score = id ? S.events(id) : []; seek(was); const all = id && S.AMB[id] || [], need = b => b[1].split(' ').flatMap(n => BEDS[n]?.[0] || []), after = id && (KT.CUES[id]?.before || KT.PLATES?.[KT.PLATES.indexOf(id) + 1]);
-    if (after) setTimeout(() => idle(() => S.events(after)), 4000); // a long scene takes a moment to read: the next one is read while there is time
+  function open() { // the score of this scene (as a rule the stage has had it read ahead), and the recordings in the order in which it needs them: the large sheet for its opening and the small paper of the people, then what comes in the scene, and the background last
+    score = id ? S.events(id) : []; seek(was); const all = id && S.AMB[id] || [], need = b => b[1].split(' ').flatMap(n => BEDS[n]?.[0] || []);
     d.files.want([...(was ? [] : ['sheet']), 'step', 'paper', ...score.flatMap(e => P.TAKES[e[1]]?.[0] || []), ...all.flatMap(need), ...P.KEEP]);
   }
   KT.Sound = {
