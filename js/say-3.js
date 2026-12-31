@@ -179,7 +179,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [26, 'So we have corrected your work, he says. We have given them what you refused them: “miracle, mystery and authority”.'],
     [30.9, 'We have lifted a terrible gift from their hearts, their freedom. Now they are led like sheep again, and they are glad.'],
     [36.8, 'You respected them so much that you asked too much of them. A little less, says the old man, “would have been more like love”.'],
-    [42.6, 'The prisoner only looks at him, gently. That is harder to bear than anger. “Be angry. I don’t want Thy love, for I love Thee not.”', 44.6],
+    [42.6, 'The prisoner only looks at him, gently. The old man cannot bear it: “Be angry. I don’t want Thy love, for I love Thee not.”', 44.6],
   ],
   d2x: [
     [0, 'The third temptation. The devil offers him the emperor’s sword, and all the kingdoms of the earth. He could force the whole world to live in peace.'],

@@ -2,7 +2,7 @@
 Object.assign((window.KT.SAY ||= {}), {
 
   e1: [
-    [0, 'Ilyusha is dying, and he knows it. The boys he once fought are his friends now, and come to sit with him.'],
+    [0, 'Ilyusha is dying, and he knows it. The boys come to sit with him every day.'],
     [2.8, 'His father turns away, so that the child shall not see him cry.', 4.2],
     [5.6, 'But Ilyusha has seen it. “Father will cry, be with father,” he tells the boys. He thinks of those he will leave behind.'],
     [12.4, 'At night, when the boys have gone home, the captain sits by him alone.'],
@@ -96,7 +96,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [0, 'After the funeral there will be a dinner with pancakes. How strange it is, says Kolya: “such sorrow and then pancakes after it”.'],
     [4.2, 'There will be salmon, too, says Kartashov. Kolya snaps at him, and he blushes.'],
     [8.5, 'Smurov points to the big stone, where the captain wanted to bury his son.'],
-    [12.6, 'Alyosha stops. Here Ilyusha once wept in his father’s arms, on the day when Dmitri had dragged the captain by the beard.'],
+    [12.6, 'Alyosha stops. Here Ilyusha once wept in his father’s arms, on the day of the “wisp of tow”.'],
     [19.2, 'He has something to say to the boys. Soon he will leave this town, and they may not meet again for twenty years.'],
     [23.7, 'He asks them to make a compact here, at the stone: that they will never forget Ilyusha, or one another.'],
     [27.6, 'They once threw stones at him, and afterwards they grew so fond of him. He had stood up for his father alone, against the whole school.'],

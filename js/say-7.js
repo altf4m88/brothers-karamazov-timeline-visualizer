@@ -15,12 +15,12 @@ Object.assign((window.KT.SAY ||= {}), {
     [42.4, '“There is no sin, and there can be no sin on all the earth, which the Lord will not forgive to the truly repentant!”'],
     [44.6, 'He gives her the little ikon from his own neck. “If you are penitent, you love. And if you love you are of God.”', 44.65],
     [46.8, 'A healthy woman has walked five miles just to see how he is. She leaves sixty copecks for somebody poorer than herself.'],
-    [50.6, 'He blesses them all, and bows low to them. On the porch behind him stands a rich lady, who has seen everything and is in tears.'],
+    [50.6, 'He blesses them all, and bows low to them. On the porch behind him stands Madame Khokhlakova, who has seen everything and is in tears.'],
   ],
 
   d1q: [
-    [0, 'The rich lady is Madame Khokhlakova. Her daughter Lise cannot walk, and laughs at Alyosha until he blushes: they have known each other for years.'],
-    [2.6, 'Lise hands him a note. Katerina, who is engaged to his brother Dmitri, wants to see him.'],
+    [0, 'Lise sits beside her mother in an invalid chair, and laughs at Alyosha until he blushes. They have known each other for years.'],
+    [2.6, 'She hands him a note from Katerina, who wants to see him.'],
     [6.6, 'Her mother has a question for Zosima. What if she believes in God all her life, and in the end there is “nothing but the burdocks growing on my grave”?', 12.9],
     [13.4, 'There is no proof, he says, but she can become certain. “Strive to love your neighbor actively and indefatigably.”'],
     [17.4, 'Oh, but she loves mankind! She often dreams of becoming a sister of mercy. She would be ready to kiss the wounds of the sick.'],
@@ -47,7 +47,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [35.2, 'Job tears his coat and falls to the ground: “the Lord gave and the Lord has taken away. Blessed be the name of the Lord for ever and ever.”', 40.4],
     [42.8, 'The boy will never forget it. Old as he is, Zosima still cannot read this story without tears.'],
     [45.6, 'Later he heard people mock it. How could God hand over the man He loved best, “smite him with sore boils”, and “for no object except to boast to the devil!”', 51.2],
-    [51.6, 'That is close to what Ivan asked a few hours ago. Zosima does not argue. The story is great, he says, because “it is a mystery”.', 55.3],
+    [51.6, 'Zosima does not argue. The story is great, he says, because “it is a mystery”.', 55.3],
     [56.4, 'God gives Job back what he had, and years later he has other children. But how can he love them, when the first are dead?'],
     [61.6, '“But he could, he could. It’s the great mystery of human life that old grief passes gradually into quiet, tender joy.”'],
     [66.4, 'It is what he promised the mother at the porch.'],
@@ -78,8 +78,8 @@ Object.assign((window.KT.SAY ||= {}), {
     [11.6, 'The room is poor, “but bright and clean.” He heats the samovar for tea and sends for his wife, as if it were a feast day.'],
     [15.2, 'He brings his children: “Bless them, Father.” “Is it for me to bless them? I am only a humble monk. I will pray for them.”'],
     [20.8, '“And for you, Afanasy Pavlovitch, I have prayed every day since that day, for it all came from you”.'],
-    [23.4, 'That day, as a young officer, he had hit Afanasy twice in the face, and Afanasy did not even dare to raise his hands.'],
-    [27.6, 'The next morning he bowed to the ground before his own servant. His new life began there.'],
+    [23.4, 'Neither of them has forgotten those two blows in the face.'],
+    [27.6, 'And neither has forgotten the next morning, when the officer bowed to the ground. Zosima’s new life began there.'],
     [31.6, 'Afanasy cannot believe that this poor monk used to be his master, an officer. He begins to cry.'],
     [36.6, '“Why are you weeping?” says Zosima, “better rejoice over me, dear friend, whom I can never forget, for my path is a glad and joyful one.”'],
     [40.4, 'And what became of his fortune? He gave it to the monastery. So Afanasy brings out half a rouble for the monastery too.'],
@@ -90,7 +90,7 @@ Object.assign((window.KT.SAY ||= {}), {
   ],
 
   z1: [
-    [0, 'Zosima has told his friends about his life. Now he tells them what he has learned from it, and he begins with freedom.'],
+    [0, 'Now Zosima turns from his own life to the world around him. First of all: what is freedom?'],
     [3.8, 'You have desires, says the modern world, so satisfy them. “Don’t be afraid of satisfying them and even multiply your desires.”'],
     [8.6, 'Dinners, visits, carriages, rank, servants: soon a man believes that he cannot live without them.'],
     [14.4, 'Now they hold him. This is what the world calls freedom, says Zosima, and he sees “Nothing but slavery and self-destruction!”', 18.2],
@@ -104,7 +104,7 @@ Object.assign((window.KT.SAY ||= {}), {
   ],
 
   z2: [
-    [0, 'Then Zosima speaks about children, as Ivan did this afternoon. He too has seen what is done to them.'],
+    [0, 'Then Zosima speaks about children. He too has seen what is done to them.'],
     [3.6, '“I’ve seen in the factories children of nine years old, frail, rickety, bent”.'],
     [8.8, '“The stuffy workshop, the din of machinery, work all day long”: is that what the heart of a little child needs?'],
     [13.0, 'Ivan asked why God allows such things. Zosima turns to the people in front of him.'],
@@ -126,7 +126,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [34.2, 'The dead man stands in fear before God, and now he feels “that there is a fellow creature left on earth to love him too!”'],
     [41.6, 'And if you had so much pity on him, says Zosima, “how much will He have pity Who is infinitely more loving and merciful than you!”'],
     [48.6, 'So there is always somebody whom you can help, even at night, alone, on your knees.'],
-    [55.6, 'Alyosha does this already. Last night, after the fight in his father’s house, he prayed for them all: “God, have mercy upon all of them”.'],
+    [55.6, 'Last night, after the fight in his father’s house, Alyosha prayed like that for them all: “God, have mercy upon all of them”.'],
   ],
   z4: [
     [0, 'Do not be afraid of the bad things that people do, says Zosima. “Love a man even in his sin”. And then he goes much further.'],
@@ -147,8 +147,8 @@ Object.assign((window.KT.SAY ||= {}), {
     [13.6, '“If I had been righteous myself, perhaps there would have been no criminal standing before me.”'],
     [20.6, 'So take the guilt on yourself, he says, if you can: “suffer for him yourself, and let him go without reproach.”'],
     [30.0, 'Perhaps the man only laughs at you and goes away. Do not mind: “his time has not yet come, but it will come in due course.”'],
-    [38.6, 'And if a crime is so terrible that you want revenge? Alyosha knows that wish. Today Ivan told him of a general who set his dogs on a child.'],
-    [45.4, 'What did that man deserve, Ivan asked, and Alyosha said: “To be shot”. Now Zosima says of that wish: “shun above all things that feeling.”'],
+    [38.6, 'And if a crime is so terrible that you want revenge? Alyosha knows that wish. “To be shot,” he said this afternoon of the general with the dogs.'],
+    [45.4, 'Now he hears: “shun above all things that feeling.”'],
     [53.8, '“Go at once and seek suffering for yourself, as though you were yourself guilty of that wrong.”'],
     [61.4, 'He knows how strange this must sound to a judge. “Though that sounds absurd, it is true.”'],
   ],
