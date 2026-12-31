@@ -86,7 +86,7 @@
   function card(e) {
     const c = KT.CUES[e.id], cash = e.meet ? [] : money(e), out = para(e.reveal) + says(e.rquote, e.rcite);
     $('card').innerHTML = `<button id="close" type="button">Close</button><p class="soft">${esc(when(e))}${e.place ? `<br>${esc(e.place)}` : ''}</p><h2>${esc(e.title)}</h2>${para(e.text)}
-      ${e.meet ? head(e.whose, para(e.why)) + head('The name', para(e.names)) : head('Why', para(e.why)) + head('The question behind it', beside(e) && beside(e) + '<p><button class="link" data-room type="button">All ten questions, with Ivan and Zosima side by side</button></p>') + head('Who is on stage', company(e))}
+      ${e.meet ? head('The name', para(e.names)) : head('Why', para(e.why)) + head('The question behind it', beside(e) && beside(e) + '<p><button class="link" data-room type="button">All ten questions, with Ivan and Zosima side by side</button></p>') + head('Who is on stage', company(e))}
       ${says(e.quote, e.cite)}
       ${out ? secret(e) ? `<p class="soft">More about this scene comes out in ${esc(chapter(told(EV[e.revealAt])))}. <button class="link" data-tell="${e.id}" type="button">Tell me now</button></p>` : head('What comes out later', out) : ''}
       ${head('The money', cash.map(([n, t]) => `<p><b>${esc(n)}.</b> ${esc(t)}</p>`).join(''))}

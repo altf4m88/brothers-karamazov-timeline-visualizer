@@ -150,7 +150,7 @@ const CROWD = {
 };
 
 /* The introductions. Each comes before the first scene in which that person is on stage as a grown-up. who: the people; skip: scenes that do not count.
-   line: the caption. text and why: the card. names: how the name works. Nothing here gives away what happens later. */
+   line: the summary. text: on the card, what the steps do not say. names: how the name works. Nothing here gives away what happens later. */
 const MEET = [
   { id: 'meet-fy', who: ['fy'], title: 'Meet Fyodor, the father', ref: 'I.1',
     line: 'Fyodor Karamazov is the father. He starts with almost nothing and gets rich by sharp dealing. He loves money, brandy and women, and plays the fool so that people laugh with him before they can laugh at him. He will have three sons, and forget them all.',
@@ -180,7 +180,7 @@ const MEET = [
   { id: 'meet-dm', now: true, who: ['dm'], skip: ['b2', 't2'], title: 'Meet Dmitri, the eldest son', ref: 'II.6',
     line: 'Dmitri, also called Mitya, is twenty-seven and has been a soldier: strong, generous, hot-tempered, always in debt. He does shameful things, and is honestly ashamed of them. He grew up expecting a fortune, and believes his father is cheating him of it.',
     text: 'He never finished school. In the army he was promoted, fought a duel, was reduced to the ranks, and worked his way up again. A good many women have loved him. When he is moved, or drunk, he talks in poetry.',
-    names: 'Dmitri Fyodorovich Karamazov. Mitya and Mitenka are short forms of Dmitri, and the book uses Mitya all the time. It gives his age as twenty-seven in one place and twenty-eight in another.',
+    names: 'Dmitri Fyodorovich Karamazov. Mitya and Mitenka are short forms of Dmitri, and the book uses Mitya all the time.',
     quote: 'People who saw something pensive and sullen in his eyes were startled by his sudden laugh.', cite: 'Book II, ch. 6' },
   { id: 'meet-ka', now: true, who: ['ka'], title: 'Meet Katerina', ref: 'III.4',
     line: 'Katerina, also called Katya, is a colonel’s daughter: beautiful, educated and very proud. She wants to do what is noble, and she wants it to be seen. Her father commanded the battalion in which Dmitri served as a young officer.',
@@ -195,16 +195,16 @@ const MEET = [
   { id: 'meet-sn', now: true, who: ['sn'], skip: ['b10'], title: 'Meet Captain Snegiryov and Ilyusha', ref: 'IV.6',
     line: 'Snegiryov was once an officer. Now he is poor, drinks, does odd jobs for Fyodor, and makes jokes about himself before other people can. His son Ilyusha is nine, small, proud and quick to fight, and loves his father more than anyone.',
     text: 'Their cottage is old, and has sunk on one side. The captain’s wife is ill in mind and body. One of his daughters, Nina, cannot walk. The other, Varvara, had saved sixteen roubles to go back to her studies in Petersburg, and the family has lived on them since. He had to leave the army in disgrace.',
-    names: 'Nikolai Ilyich Snegiryov, and Ilyusha, short for Ilya. The 1912 translation writes Ilusha. The schoolboys call the father Wisp of Tow, after his thin beard.',
+    names: 'Nikolai Ilyich Snegiryov, and Ilyusha, short for Ilya. The 1912 translation writes Ilusha.',
     quote: 'He was spare, small and weakly built. He had reddish hair and a scanty light-colored beard, very much like a wisp of tow.', cite: 'Book IV, ch. 6' },
   { id: 'meet-sm', now: true, who: ['sm'], skip: ['b3'], title: 'Meet Smerdyakov, the cook', ref: 'III.6',
     line: 'Smerdyakov, the baby from the bathhouse, is now about twenty-four. Fyodor sent him to Moscow to be trained as a cook. He is neat, silent and scornful, and he has epilepsy. The town still says that Fyodor is his father. To the family he is a servant.',
     text: 'As a small boy he was fond of hanging cats, and of burying them with great ceremony. Grigory taught him to read, until the boy asked a clever question: if God made light on the first day, and the sun only on the fourth, where did the light come from? Grigory hit him in the face. A week later he had his first fit. Once, when Fyodor was drunk, he lost three hundred roubles in the yard. Smerdyakov picked them up and put them on his table. Since then his master trusts him completely.',
-    names: 'Pavel Fyodorovich Smerdyakov. Fyodorovich means son of Fyodor: the town added that, and Fyodor was amused. Fyodor made up the surname from the mother’s nickname, Smerdyashchaya, which means stinking.',
+    names: 'Pavel Fyodorovich Smerdyakov. Fyodorovich means son of Fyodor: the town added that, and Fyodor was amused.',
     quote: 'He was a young man of about four and twenty, remarkably unsociable and taciturn. Not that he was shy or bashful. On the contrary, he was conceited and seemed to despise everybody.', cite: 'Book III, ch. 6' },
   { id: 'meet-now', at: 'd1a', who: ['al', 'iv', 'ka', 'dm', 'gr', 'fy'], title: 'How things stand', ref: 'II.7',
     line: 'The novel opens on a day at the end of August. Dmitri is engaged to Katerina and in love with Grushenka. His father wants Grushenka too, and will not give him the money he asks for. Ivan loves Katerina. Alyosha is the one they all trust.',
-    text: 'The brothers have two mothers between them: Dmitri is Adelaida’s son, Ivan and Alyosha are Sofia’s. They grew up in different houses, and Dmitri and Ivan have only just met. The next four days fill eight of the novel’s twelve books.',
+    text: 'What you have seen so far took about twenty-eight years. The next four days fill eight of the novel’s twelve books.',
     names: '' },
   { id: 'meet-kh', who: ['kh', 'li'], title: 'Meet Madame Khokhlakova and Lise', ref: 'II.3',
     line: 'Madame Khokhlakova is a rich widow of thirty-three who talks without stopping and is carried away by every new idea. Her daughter Lise, fourteen, laughs at everybody, and has not been able to walk for six months. She has known Alyosha since she was small.',
@@ -223,7 +223,7 @@ const MEET = [
     quote: 'He was extremely vain. He knew how to make even his mother give way to him', cite: 'Book X, ch. 1' },
   { id: 'meet-la', who: ['prosecutor', 'fetyukovich'], by: 'fetyukovich', title: 'Meet the two lawyers', ref: 'XII.1',
     line: 'Ippolit Kirillovich, the prosecutor, is ill and bitter, and thinks that this case will make his name at last. Fetyukovich, who defends Dmitri, is famous all over Russia, and has come from Petersburg for the sake of his name rather than the fee.',
-    text: 'The prosecutor is thirty-five, and probably has consumption. He thinks that he was passed over in Petersburg, and is proud of his knowledge of the criminal soul. His opponent is a tall, thin man in evening dress and a white tie. His small eyes stand so close together that his face reminds people of a bird.',
+    text: 'The prosecutor is thirty-five, and probably has consumption. He thinks that he was passed over in Petersburg, and is proud of his knowledge of the criminal soul. His opponent is a tall, thin man. His small eyes stand so close together that his face reminds people of a bird. He is paid three thousand roubles, by Ivan, Katerina and Alyosha together.',
     names: 'Ippolit Kirillovich goes by his first name and his father’s name, as most people in the book do. The book never tells us his surname. The 1912 translation writes Fetyukovitch.',
     quote: 'He was vain and irritable, though he had a good intellect, and even a kind heart.', cite: 'About the prosecutor (IX.2)' },
 ];
