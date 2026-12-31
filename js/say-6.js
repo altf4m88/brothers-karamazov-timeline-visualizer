@@ -137,7 +137,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [49.8, 'Then he speaks of the son he has lost.'],
     [56.6, 'The elder sends the boy’s mother his blessing, and some words of comfort.'],
     [62.9, 'At home Dostoevsky passes them on to her.'],
-    [67.4, 'In the novel Zosima says them to a mother who has buried her little son. His name is Alexey, which is Alyosha in full.'],
+    [67.4, 'In the novel Zosima says them to a mother who has buried her little son. His name is Alexei, which is Alyosha in full.'],
   ],
 
   f3: [

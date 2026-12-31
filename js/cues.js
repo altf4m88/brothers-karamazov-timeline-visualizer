@@ -36,7 +36,7 @@
       phonePan: [[0, 1.4], [7.0, 1.4], [8.4, 4.6], [10.6, 5.0], [13.2, 1.7], [34, 1.7], [39, 1.4], [43, -2.4], [46.6, -1.6], [49, 1.4], [62, 1.7]],
       amb: [0.84, 0.91, 1, 0.15],
       lights: [{ at: [0.4, 5.0, -0.9], reach: 9.5, k: 2.3, color: GOLD, flicker: 0.06, fade: [[9.1, 1], [10.4, 0], [18.8, 0.08], [22, 0.42]] }, { at: [-2, 15, 5], reach: 17, k: 0.95, color: STAR, fade: [[0, 0.35], [9.1, 0.35], [10.4, 1]] }, { at: [1.8, 2.6, -1.2], reach: 5.5, k: 0.9, color: GOLD, fade: [[40, 0], [45, 1]] }],
-      book: ['“That voice was still ringing in his ears. He was listening, still expecting other words”. (VII.4)', '“He did not know why he embraced it. He could not have told why he longed so irresistibly to kiss it, to kiss it all.” (VII.4)', '“‘Water the earth with the tears of your joy and love those tears,’ echoed in his soul.” (VII.4)', '“There seemed to be threads from all those innumerable worlds of God, linking his soul to them”. (VII.4)', '“Within three days he left the monastery in accordance with the words of his elder, who had bidden him ‘sojourn in the world.’” (VII.4)'],
+      book: ['“That voice was still ringing in his ears. He was listening, still expecting other words”. (VII.4)', '“He did not know why he embraced it. He could not have told why he longed so irresistibly to kiss it, to kiss it all.” (VII.4)', '“Within three days he left the monastery in accordance with the words of his elder, who had bidden him ‘sojourn in the world.’” (VII.4)'],
       stars: true, threads: [32.6, 36.4],
       moves: {
         ...lift(KT.FRONT.cell, [0, {}], [9.1, {}], [10.4, { y: 19 }]), cfloor: [[0, {}], [9.2, {}], [9.21, { y: -0.4 }]],

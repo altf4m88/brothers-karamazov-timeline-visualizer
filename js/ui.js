@@ -67,7 +67,7 @@
   const thumb = e => `img/${veiled(e) || e.warn || spared(e) ? 'curtain' : e.id}.webp`; // whoever skipped a scene does not want its picture either
 
   /* ---------- the two sums of money ---------- */
-  const money = e => KT.MONEY.flatMap(m => { const b = m.beats[e.id]; return b && !(b[1] && !known(m.revealAt)) ? [[m.name, b[0]]] : []; });
+  const money = e => KT.MONEY.flatMap(m => { const b = m.beats[e.id]; return b && b[0] && !(b[1] && !known(m.revealAt)) ? [[m.name, b[0]]] : []; });
 
   /* ---------- the caption and the card ---------- */
   let stage = null, dark = false, ahead = 0, seen = 0; // dark: no 3D, everything can only be read

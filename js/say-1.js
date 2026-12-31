@@ -135,7 +135,7 @@ Object.assign((window.KT.SAY ||= {}), {
     [0, 'Sofia has been dead for three months when the widow who brought her up arrives, without warning. She knows what goes on in this house.'],
     [1.5, 'Without a word she slaps Fyodor twice, and shakes him by the hair three times. She never forgave Sofia for running away. But the boys are another matter.'],
     [4.9, 'She finds Ivan and Alyosha with the servants, unwashed, in dirty shirts. For that Grigory gets a slap as well.'],
-    [7.1, 'She wraps the boys in a rug just as they are, and takes them away with her. Fyodor lets them go without a word.'],
+    [7.1, 'She wraps the boys in a rug just as they are, and takes them away with her. Fyodor lets them go. When he thinks it over, he finds it a good thing.'],
     [11.1, 'She dies soon after, and leaves each boy a thousand roubles. An honest man, her heir, brings them up.'],
   ],
   b8: [

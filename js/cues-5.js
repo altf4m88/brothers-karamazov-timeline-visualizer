@@ -23,7 +23,7 @@
   meet('meet-gm', two('GRIGORY', 'MARFA'), null, [['cottage', 'a', 0.9], ['cradle', 'b', 0.88], ['book', 'c', 0.85]],
     [A('grigory', -1.9, -3.3, pair, [0, 'folded'], [1.2, 'folded', { head: 8 }], [1.9, 'point', { head: -4 }], [2.7, 'folded'], [4.4, 'stand', { armF: 60, foreF: 70, armB: 52, foreB: 76, head: -16 }], [END, 'stand', { armF: 60, foreF: 74, armB: 52, foreB: 78, head: -18 }]),
       A('marfa', 1.9, -3.4, { ...pair, face: -1, when: { held: [99] } }, [0, 'folded'], [1.8, 'folded', { head: 10 }], [3.0, 'lookUp', { armF: 26, foreF: 70 }], [3.7, 'heart', { head: 6 }], [5.0, 'listen'], [END, 'listen', { head: -8 }])],
-    ['“Grigory was fond of children, and was not ashamed of showing it.” (III.1)', 'He is fond of the Book of Job. (III.1)', 'Husband and wife live in a cottage of their own in the yard. (III.1)']);
+    ['“Grigory was fond of children, and was not ashamed of showing it.” (III.1)', 'Husband and wife live in a cottage of their own in the yard. (III.1)']);
 
   meet('meet-gr', one('GRUSHENKA'), 'gr', [['tugged', 'a', 1.05], ['coins', 'b'], ['iou', 'd', 0.88, '1,000']],
     [A('grushenkaLace', 0, -3.3, solo, [0, 'stand', { head: 4 }], [1.3, 'hip', { head: 10 }], [2.0, 'hip', { head: -10, torso: 4 }], [2.8, 'hip', { head: -6 }], [3.4, 'stand', { armF: 84, foreF: 40, head: -4 }], [4.2, 'stand', { armF: 78, foreF: 74, head: -12 }], [5.1, 'hip', { head: 14, torso: 6 }], [END, 'hip', { head: 10 }])],
@@ -69,7 +69,7 @@
 
   meet('meet-ko', one('KOLYA'), null, [['engine', 'a', 0.95], ['cannon', 'b', 0.88], ['slate', 'c', 0.95]],
     [A('kolya', 0, -3.3, { ...solo, size: 1.22 }, [0, 'behind', { torso: 6 }], [1.4, 'behind', { torso: 6, head: 6 }], [2.1, 'folded', { torso: 8, head: 10 }], [2.9, 'folded', { torso: 8, head: 8 }], [3.5, 'point', { head: 4 }], [4.2, 'hip', { torso: 8, head: 8 }], [5.0, 'raise', { torso: 8, head: 10 }], [5.7, 'folded', { torso: 10, head: 14 }], [END, 'folded', { torso: 10, head: 12 }])],
-    ['He bet two roubles that he would lie between the rails while the train went over him. (X.1)', 'He carries “a little bronze cannon” in his satchel. (X.2)', 'He will be fourteen “in a fortnight”. (X.4)']);
+    ['He bet two roubles that he would lie between the rails while the train went over him. (X.1)', 'He will be fourteen “in a fortnight”. (X.4)']);
 
   meet('meet-la', two('THE PROSECUTOR', 'FETYUKOVICH', 3.4, 3.2), null, [['paper', 'a', 0.92], ['laurel', 'b', 0.92], ['scales', 'c', 0.85]],
     [A('prosecutor', -1.85, -3.3, pair, [0, 'behind', { torso: 4 }], [1.4, 'talk'], [2.2, 'behind', { torso: 6, head: 6 }], [2.9, 'folded', { torso: 6, head: 8 }], [4.2, 'folded', { torso: 4, head: 4 }], [4.8, 'heart', { torso: -4, head: 6 }], [5.5, 'heart', { torso: 2, head: 8 }], [END, 'heart', { torso: 2, head: 6 }]),
