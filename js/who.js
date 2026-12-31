@@ -218,16 +218,14 @@ const MEET = [
     quote: 'He had a broad, fresh face, and clever, observant, narrow brown eyes', cite: 'Book II, ch. 2' },
   { id: 'meet-ko', who: ['ko'], title: 'Meet Kolya', ref: 'X.1',
     line: 'Kolya Krasotkin is nearly fourteen, a widow’s only son and the cleverest boy in the school. He calls himself a socialist. He once lay down between the rails and let a train pass over him, for a bet. Above all he wants not to be treated as a child.',
-    text: 'His father died before he could remember him. His mother lives for him and trembles for him, and he finds it embarrassing. The boys say that he could beat his teacher at arithmetic and history. The smaller ones adore him, as he will tell you himself.',
-    whose: 'What he wants', why: 'To be admired, especially by Alyosha, whom he has never met and pretends not to be curious about.',
+    text: 'His father died when he was a baby, and left a small bookcase. Kolya stands in front of it for hours and reads things that are not meant for his age. In April 1880, when the chapter was already being printed, Dostoevsky wrote to his editor once more: could Kolya please be made one year older?',
     names: 'Nikolai Krasotkin; Kolya is short for Nikolai. The 1912 translation writes Krassotkin.',
     quote: 'He was extremely vain. He knew how to make even his mother give way to him', cite: 'Book X, ch. 1' },
   { id: 'meet-la', who: ['prosecutor', 'fetyukovich'], by: 'fetyukovich', title: 'Meet the two lawyers', ref: 'XII.1',
     line: 'Ippolit Kirillovich, the prosecutor, is ill and bitter, and thinks that this case will make his name at last. Fetyukovich, who defends Dmitri, is famous all over Russia, and has come from Petersburg for the sake of his name rather than the fee.',
-    text: 'People say that they have been enemies since they were young lawyers in Petersburg. The prosecutor believes that he was passed over there. He is thirty-five and probably has consumption, and he takes the case to heart. When Fetyukovich defends someone, the case is remembered all over Russia.',
-    whose: 'What they want', why: 'Both want to win in front of the whole country. The prosecutor is also truly convinced that Dmitri is guilty.',
+    text: 'The prosecutor is thirty-five, and probably has consumption. He thinks that he was passed over in Petersburg, and is proud of his knowledge of the criminal soul. His opponent is a tall, thin man in evening dress and a white tie. His small eyes stand so close together that his face reminds people of a bird.',
     names: 'Ippolit Kirillovich goes by his first name and his father’s name, as most people in the book do. The book never tells us his surname. The 1912 translation writes Fetyukovitch.',
-    quote: 'they had been enemies from the beginning of their careers in Petersburg', cite: 'Book XII, ch. 1' },
+    quote: 'He was vain and irritable, though he had a good intellect, and even a kind heart.', cite: 'About the prosecutor (IX.2)' },
 ];
 
 /* The People room, in this order. */
