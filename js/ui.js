@@ -72,12 +72,12 @@
   /* ---------- the caption and the card ---------- */
   let stage = null, dark = false, ahead = 0, seen = 0; // dark: no 3D, everything can only be read
   const cast = e => [...e.chars, ...(e.secret && !secret(e) ? e.secret : [])];
-  const onStage = e => [...new Map(KT.CUES[e.id].cast.map(c => KT.whoIs(e.id, c.who)).filter(w => w && !(secret(e) && e.secret?.includes(w.id))).map(w => [w.name, w])).values()];
+  const onStage = e => { const on = new Map(); for (const c of KT.CUES[e.id].cast) { const w = KT.whoIs(e.id, c.who); if (w && !(secret(e) && e.secret?.includes(w.id)) && !(w.part && on.has(w.name))) on.set(w.name, w); } return [...on.values()]; }; // each name once: the person, and only without them a picture of them
   const says = (t, c) => t ? `<blockquote>${esc(t)}<footer>${esc(c)}</footer></blockquote>` : '', para = t => t ? `<p>${esc(t)}</p>` : '', head = (t, html) => html ? `<h3>${esc(t)}</h3>${html}` : '';
   function where(e) {
     if (!e.ref) return 'A dated event in Dostoevsky’s life, outside the novel.';
     const k = `${chapters(e)}, ${esc(titles(e))}`;
-    return e.meet ? `${k}.` : e.layer === 'emb' ? `A story told inside the novel, in ${k}.` : `${k}. ${e.timing === 'stated' ? 'The text gives the time.' : 'The time is worked out from the order of events.'}`;
+    return e.layer === 'emb' ? `A story told inside the novel, in ${k}.` : `${k}.`;
   }
   function company(e) { // everyone on stage, and those the scene is about who are somewhere else
     const on = onStage(e), off = cast(e).filter(i => !on.some(w => w.id === i)).map(i => ({ id: i, name: CH[i].name, role: 'not on stage' })), rest = KT.CROWD[e.id], all = [...on, ...off];
@@ -86,21 +86,19 @@
   function card(e) {
     const c = KT.CUES[e.id], cash = e.meet ? [] : money(e), out = para(e.reveal) + says(e.rquote, e.rcite);
     $('card').innerHTML = `<button id="close" type="button">Close</button><p class="soft">${esc(when(e))}${e.place ? `<br>${esc(e.place)}` : ''}</p><h2>${esc(e.title)}</h2>${para(e.text)}
-      ${e.meet ? head('The name', para(e.names)) : head('Why', para(e.why)) + head('The question behind it', beside(e) && beside(e) + '<p><button class="link" data-room type="button">All ten questions, with Ivan and Zosima side by side</button></p>') + head('Who is on stage', company(e))}
+      ${e.meet ? head('The name', para(e.names)) : head('Why', para(e.why)) + head(asked(e).length > 1 ? 'The questions behind it' : 'The question behind it', beside(e)) + head('Who is on stage', company(e))}
       ${says(e.quote, e.cite)}
       ${out ? secret(e) ? `<p class="soft">More about this scene comes out in ${esc(chapter(told(EV[e.revealAt])))}. <button class="link" data-tell="${e.id}" type="button">Tell me now</button></p>` : head('What comes out later', out) : ''}
       ${head('The money', cash.map(([n, t]) => `<p><b>${esc(n)}.</b> ${esc(t)}</p>`).join(''))}
       ${head(e.meet ? 'Where the book explains this' : 'Where it is in the book', `<p>${where(e)}</p>`)}
       ${head(e.ref ? 'Taken from the book' : 'What is known', `<ul>${c.book.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`)}
-      ${head('A note on the text', para(e.note))}
-      ${e.ref ? '<p class="soft">Quotations are from Constance Garnett’s 1912 translation.</p>' : ''}`;
+      ${head('A note on the text', para(e.note))}`;
   }
 
   /* ---------- Ivan and Zosima: ten questions, and what each of them says ---------- */
   const SIDE = { iv: 'Ivan', zo: 'Zosima', al: 'Alyosha' }, about = l => l[0].split(' ');
-  const asked = e => KT.SIDES.flatMap(q => { const k = Object.keys(SIDE).find(k => about(q[k]).includes(e.id)); return k ? [{ q, k, shown: about(q[k])[0] === e.id }] : []; }); // the questions a scene is about, and whose side it takes
-  const beside = e => asked(e).map(({ q, k, shown }) => `<p><i>${esc(q.q)}</i></p><ul class="who">${Object.keys(SIDE).filter(j => !(shown && j === k)).map(j => { // on the card: what the others say to it
-    const o = EV[about(q[j])[0]], here = o === e; return `<li style="--c:${HUE[j]}"><b>${SIDE[j]}.</b> ${veiled(o) ? 'Not read yet.' : esc(q[j][1])}${here ? '' : ` <button class="link" data-go="${o.id}" type="button">${esc(short(o))}</button>`}</li>`; }).join('')}</ul>`).join('');
+  const asked = e => KT.SIDES.filter(q => Object.keys(SIDE).some(k => about(q[k]).includes(e.id))); // the questions a scene is about
+  const beside = e => asked(e).map(q => `<p><i>${esc(q.q)}</i> <button class="link" data-room="${q.id}" type="button">Three answers</button></p>`).join(''); // on the card only the question: what they say to it stands once, in the room
   const triptych = q => `<section id="q-${q.id}"><h3>${esc(q.q)}</h3><ol>${Object.keys(SIDE).map(k => { const e = EV[about(q[k])[0]]; return `<li><button type="button" data-go="${e.id}"${e === RUN[at] ? ' aria-current="true"' : ''}><img src="${thumb(e)}" alt="" width="480" height="300" loading="lazy" decoding="async"><i style="--c:${HUE[k]}">${SIDE[k]}</i><b>${esc(short(e))}</b><span>${esc(veiled(e) ? 'Not read yet' : q[k][1])}</span></button></li>`; }).join('')}</ol></section>`;
   const debate = () => { $('pairs').innerHTML = KT.SIDES.map(triptych).join(''); };
 
@@ -326,7 +324,7 @@
   $('read').onclick = () => openCard($('card').hidden);
   $('names').onclick = () => set('names', !opts.names);
   $('skip').onclick = () => { tour(false); openCard(false); set('meet', false); $('next').focus({ preventScroll: true }); };
-  $('card').onclick = ev => { if (ev.target.id === 'close') openCard(false); if (ev.target.dataset.go) { openCard(false); tour(false); visit(index(ev.target.dataset.go)); } if ('room' in ev.target.dataset) room('debate', asked(RUN[at])[0].q.id); if (ev.target.dataset.tell) { peeked.add(ev.target.dataset.tell + '!'); card(RUN[at]); strip(); $('close').focus({ preventScroll: true }); } };
+  $('card').onclick = ev => { if (ev.target.id === 'close') openCard(false); if (ev.target.dataset.go) { openCard(false); tour(false); visit(index(ev.target.dataset.go)); } if (ev.target.dataset.room) room('debate', ev.target.dataset.room); if (ev.target.dataset.tell) { peeked.add(ev.target.dataset.tell + '!'); card(RUN[at]); strip(); $('close').focus({ preventScroll: true }); } };
   let tabbed = false; addEventListener('pointerdown', () => { tabbed = false; }, true); // has somebody come to this button with the Tab key?
   addEventListener('keydown', ev => {
     if (ev.key === 'Tab') tabbed = true;

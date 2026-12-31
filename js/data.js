@@ -45,7 +45,7 @@ const TITLES = {
 };
 
 /* Each scene. when: shown as the date. ref: Book.chapter. chars: the threads that meet here;
-   secret: threads that show only once the scene in revealAt is known. timing: stated in the text, or inferred.
+   secret: threads that show only once the scene in revealAt is known. timing: stated in the text, or inferred; for whoever checks the dates, the page does not show it.
    line: the summary. text: on the card, what the steps under the stage do not say. why: what moves them, where the steps leave it open. reveal: what a later scene (revealAt) brings out about this one. */
 const EVENTS = [
   // ---- Before the novel

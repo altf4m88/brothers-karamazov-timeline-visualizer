@@ -13,7 +13,7 @@ const PEOPLE = {
   adelaida: { name: 'Adelaida', role: 'Fyodor’s first wife', full: 'Adelaida Ivanovna Miusova', about: 'A rich, strong-willed girl who ran away to marry Fyodor. She is Dmitri’s mother.' },
   sofia: { name: 'Sofia', role: 'Fyodor’s second wife', full: 'Sofia Ivanovna', about: 'An orphan of sixteen who had nobody else to turn to. She is the mother of Ivan and Alyosha.' },
   lizaveta: { name: 'Lizaveta', role: 'a homeless woman', full: 'Lizaveta Smerdyashchaya, “Stinking Lizaveta”', about: 'She cannot speak, and the whole town feeds her. She is Smerdyakov’s mother.' },
-  gr: { name: 'Grushenka', role: 'Fyodor and Dmitri want her', full: 'Agrafena Alexandrovna Svetlova, called Grushenka', about: 'Twenty-two. An old merchant keeps her, and she manages her own money better than most men.' },
+  gr: { name: 'Grushenka', role: 'proud and good with money', full: 'Agrafena Alexandrovna Svetlova, called Grushenka', about: 'Twenty-two. An old merchant keeps her. Fyodor wants her, and so does his son Dmitri.' },
   ka: { name: 'Katerina', role: 'engaged to Dmitri', full: 'Katerina Ivanovna, also called Katya', about: 'A colonel’s daughter, educated and very proud. She wants to do what is noble, and to be seen doing it.' },
   grigory: { name: 'Grigory', role: 'Fyodor’s servant', full: 'Grigory Vasilievich', about: 'Honest, gloomy and stubborn. He looked after the children whom Fyodor forgot.' },
   marfa: { name: 'Marfa', role: 'Grigory’s wife', full: 'Marfa Ignatyevna', about: 'Probably cleverer than her husband. She has obeyed him all her life.' },
@@ -27,7 +27,7 @@ const PEOPLE = {
   kalganov: { name: 'Kalganov', role: 'Miusov’s young relative', full: 'Pyotr Fomich Kalganov', about: 'Twenty, well off, shy and absent-minded. He is about to go to university.' },
   maximov: { name: 'Maximov', role: 'a ruined landowner', about: 'An elderly man who has lost his estate and lives by telling funny stories against himself.' },
   kh: { name: 'Mme Khokhlakova', role: 'a rich widow', full: 'Madame Khokhlakova', about: 'Thirty-three, well-meaning, and unable to stop talking.' },
-  li: { name: 'Lise', role: 'her daughter, fourteen', full: 'Lise Khokhlakova', about: 'She cannot walk, and she laughs at everybody. Alyosha is an old friend.' },
+  li: { name: 'Lise', role: 'Khokhlakova’s daughter, fourteen', full: 'Lise Khokhlakova', about: 'She cannot walk, and she laughs at everybody. Alyosha is an old friend.' },
   samsonov: { name: 'Samsonov', role: 'a rich old merchant', full: 'Kuzma Kuzmich Samsonov', about: 'Rich, ill and merciless. He brought Grushenka to this town, and people call him her protector.' },
   fenya: { name: 'Fenya', role: 'Grushenka’s maid', tag: 'Fenya, the maid', full: 'Fedosya Markovna', about: 'She is young, easily frightened, and loyal to her mistress.' },
   marya: { name: 'Marya', role: 'the neighbour’s daughter', tag: 'The neighbour’s daughter', full: 'Marya Kondratyevna', about: 'She lives next door to Fyodor, too poor to buy bread, and too proud to sell her dresses. One of them has a train two yards long.' },
@@ -53,34 +53,34 @@ const PEOPLE = {
   prosecutor: { name: 'Ippolit Kirillovich', role: 'the prosecutor', tag: 'The prosecutor', about: 'Thirty-five, ill, and sure that nobody has ever seen how gifted he is.' },
   nelyudov: { name: 'Nelyudov', role: 'the investigating lawyer', tag: 'The investigator', full: 'Nikolai Parfenovich Nelyudov', about: 'Young, small and well dressed. He came from Petersburg only two months ago.' },
   fetyukovich: { name: 'Fetyukovich', role: 'the defence lawyer', tag: 'The defence lawyer', about: 'Famous all over Russia. He has come from Petersburg for the glory of it.' },
-  president: { name: 'The presiding judge', role: 'he runs the trial', tag: 'The judge', about: 'An educated, humane man who wants above all to have modern ideas.' },
-  foreman: { name: 'The foreman', role: 'he speaks for the jury' },
-  widow: { name: 'The general’s widow', role: 'she brought Sofia up', about: 'Rich, bad-tempered, and used to being obeyed.' },
-  student: { name: 'The student', role: 'Adelaida leaves with him' },
+  president: { name: 'The presiding judge', role: 'who runs the trial', tag: 'The judge', about: 'An educated, humane man who wants above all to have modern ideas.' },
+  foreman: { name: 'The foreman', role: 'who speaks for the jury' },
+  widow: { name: 'The general’s widow', role: 'who brought Sofia up', about: 'Rich, bad-tempered, and used to being obeyed.' },
+  student: { name: 'The student', role: 'who leaves with Adelaida' },
   nurse: { name: 'The nurse', role: '' },
-  officer: { name: 'An officer', role: 'he has left her' },
-  second: { name: 'Zosima’s second', role: 'he sees that the rules are kept' },
-  sick: { name: 'A sick woman', role: 'she shrieks in church' },
-  mother: { name: 'A mother', role: 'her little son has died' },
-  youngWidow: { name: 'A young widow', role: 'she is afraid to die' },
-  loveDoctor: { name: 'A doctor', role: 'Zosima once knew him' },
+  officer: { name: 'An officer', role: 'whom Grushenka loves' },
+  second: { name: 'Zosima’s second', role: 'who sees that the rules are kept' },
+  sick: { name: 'A sick woman', role: 'who shrieks in church' },
+  mother: { name: 'A mother', role: 'whose little son has died' },
+  youngWidow: { name: 'A young widow', role: 'who is afraid to die' },
+  loveDoctor: { name: 'A doctor', role: 'whom Zosima once knew' },
   anfim: { name: 'Father Anfim', role: 'Zosima’s old companion' },
   afanasy: { name: 'Afanasy', role: 'Zosima’s servant' },
   job: { name: 'Job', role: 'a good man in the Bible' },
-  birdLad: { name: 'A lad of eighteen', role: 'he catches birds, and hauls barges' },
-  hermit: { name: 'A saint', role: 'he lives alone in the forest' },
+  birdLad: { name: 'A lad of eighteen', role: 'who catches birds, and hauls barges' },
+  hermit: { name: 'A saint', role: 'who lives alone in the forest' },
   dives: { name: 'A rich man', role: 'from a story in the Bible' },
   lazarus: { name: 'Lazarus', role: 'a beggar at his gate' },
   markel: { name: 'Markel', role: 'Zosima’s brother, seventeen' },
   markelMother: { name: 'Their mother', role: '' },
-  rival: { name: 'His opponent', role: 'Zosima has insulted him' },
+  rival: { name: 'Zosima’s opponent', role: 'whom he has insulted' },
   mikhail: { name: 'Mikhail', role: 'a respected man of fifty', about: 'He visits the young Zosima every evening, and has something to say that he cannot say.' },
   inquisitor: { name: 'The Grand Inquisitor', role: 'a cardinal of ninety' },
-  christ: { name: 'Christ', role: 'he never says a word' },
+  christ: { name: 'Christ', role: 'who never says a word' },
   tempter: { name: 'The tempter', role: 'the devil, in the desert' },
   general: { name: 'The general', role: 'a rich landowner' },
   serfBoy: { name: 'The boy', role: 'eight years old, a serf’s child' },
-  serfMother: { name: 'His mother', role: '' },
+  serfMother: { name: 'The boy’s mother', role: '' },
   girlFive: { name: 'A girl of five', role: '' },
   wicked: { name: 'The wicked woman', role: '' },
   angel: { name: 'Her angel', role: '' },
@@ -88,14 +88,14 @@ const PEOPLE = {
   dostoevsky: { name: 'Dostoevsky', role: 'the author' },
   solovyov: { name: 'Solovyov', role: 'a young philosopher' },
   narrator: { name: 'The storyteller', role: 'a man from the town' },
-  annaD: { name: 'Anna Dostoevskaya', role: 'his wife' },
+  annaD: { name: 'Anna Dostoevskaya', role: 'Dostoevsky’s wife' },
   girlShy: { name: 'A shy girl', role: 'an official’s daughter' },
-  lyosha: { name: 'Little Alyosha', role: 'their youngest son' },
+  lyosha: { name: 'Little Alyosha', role: 'Dostoevsky’s youngest son' },
   prokhorovna: { name: 'Prokhorovna', role: 'an old nurse' },
   nerveDoctor: { name: 'Professor Uspensky', role: 'a specialist in nervous diseases' },
   amvrosy: { name: 'Father Amvrosy', role: 'the elder of Optina' },
-  lyuba: { name: 'Lyuba', role: 'his daughter, eleven' },
-  fedya: { name: 'Fedya', role: 'his son, nine' },
+  lyuba: { name: 'Lyuba', role: 'Dostoevsky’s daughter, eleven' },
+  fedya: { name: 'Fedya', role: 'Dostoevsky’s son, nine' },
 };
 
 /* Which puppet is whom. A name or a role in the second and third place replaces the usual one. Puppets not listed are part of the crowd. */
@@ -107,7 +107,7 @@ const PUPPETS = {
   babyAl: ['al', 'Alyosha, a baby'], alyoshaTot: ['al', 'Alyosha, three'], alyoshaBoy: ['al', 'Alyosha, three'], alyoshaSchool: 'al', alyosha: 'al', alyoshaWrap: 'al', alyoshaPicks: 'al', alyoshaLetter: 'al', alyoshaSip: 'al', alyoshaRoll: 'al', alyoshaOut: 'al', alyoshaCoat: 'al',
   babySm: ['sm', 'The baby', 'later called Smerdyakov'], smerdyakov: 'sm', smerdyakovNapkin: 'sm', smerdyakovGuitar: 'sm', smerdyakovBed: 'sm', smerdyakovHanky: 'sm', smerdyakovNotes: 'sm', smerdyakovPin: 'sm',
   grushenkaGirl: ['gr', 'Grushenka, seventeen', ''], grushenkaPaper: 'gr', grushenka: 'gr', grushenkaMantle: 'gr', grushenkaLace: 'gr', fenyaTray: 'fenya', fenyaCandle: 'fenya', fenyaLetter: 'fenya', rakitinEve: 'rakitin', laceLetter: 'gr', laceSip: 'gr', grushenkaBlack: 'gr',
-  katerinaShawl: ['ka', '', 'the colonel’s daughter'], katerinaVisit: ['ka', '', 'the colonel’s daughter'], katerinaNotes: 'ka', katerina: 'ka', katerinaLetter: 'ka', katerinaBlack: 'ka', katerinaBlackLetter: 'ka',
+  katerinaShawl: 'ka', katerinaVisit: ['ka', '', 'the colonel’s daughter'], katerinaNotes: 'ka', katerina: 'ka', katerinaLetter: 'ka', katerinaBlack: 'ka', katerinaBlackLetter: 'ka',
   grigory: 'grigory', grigoryTip: 'grigory', grigoryLantern: 'grigory', grigoryWash: 'grigory', grigoryHurt: 'grigory', marfa: 'marfa', marfaTowel: 'marfa', samsonov: 'samsonov', fenyaBread: 'fenya', rakitin: 'rakitin', marya: 'marya',
   zosima: 'zo', zosimaDream: ['zo', 'Zosima, in the dream', ''], zosimaStole: 'zo', zosimaCassock: 'zo', zosimaBoy: ['zo', 'Zosima as a boy', ''], zosimaOfficer: ['zo', '', 'then a young officer'], zosimaCivil: ['zo', '', 'about to become a monk'], zosimaReads: ['zo', '', 'about to become a monk'],
   zosimaPorch: 'zo', zosimaYoung: ['zo', '', 'then a young monk'], zosimaRoad: ['zo', '', 'then a wandering monk'], zosimaStars: ['zo', '', 'as Alyosha remembers him'], alyoshaTaper: 'al', alyoshaIrons: 'al', alyoshaLantern: 'al',
@@ -130,9 +130,9 @@ const PUPPETS = {
 
 /* What someone is changes as the story goes on. [scenes, person, role] or [scenes, person, role, name] */
 const CHANGES = [
-  ['b1', 'fy', 'he will be the father'], ['b1', 'adelaida', 'a rich heiress'], ['b3', 'grigory', 'Fyodor’s servant'], ['b14', 'dm', 'he watches the house'],
-  ['b7', 'dm', 'a young officer'], ['b9', 'zo', 'a monk, an elder'], ['b10', 'gr', 'she deals in debts'],
-  ['m1', 'pole', 'the officer Grushenka loved'], ['m8', 'mother', 'in Dmitri’s dream'], ['d2c', 'smurov', 'a schoolboy'], ['d2u d2j', 'christ', 'Christ, who never speaks', 'The prisoner'], ['d2v d2w d2x', 'christ', 'in the desert, long ago'], ['d2y', 'markel', 'Zosima’s brother, as he remembers him'], ['x6', 'markelMother', '', 'His mother'], ['x6', 'tempter', 'he does not believe in Job', 'The devil'], ['x7', 'anfim', 'he travels with him'], ['z2', 'anfim', 'as Zosima remembers him'],
+  ['b1', 'fy', 'later the father'], ['b1', 'adelaida', 'a rich heiress'], ['b3', 'grigory', 'Fyodor’s servant'], ['b14', 'dm', 'who watches the house'],
+  ['b7', 'dm', 'a young officer'], ['b9', 'zo', 'a monk, an elder'], ['b10', 'gr', 'who deals in debts'],
+  ['m1', 'pole', 'the officer Grushenka loved'], ['m8', 'mother', 'in Dmitri’s dream'], ['d2c', 'smurov', 'a schoolboy'], ['d2u d2j', 'christ', 'Christ, who never speaks', 'The prisoner'], ['d2v d2w d2x', 'christ', 'in the desert, long ago'], ['d2y', 'markel', 'Zosima’s brother, as he remembers him'], ['x6', 'markelMother', '', 'His mother'], ['x6', 'tempter', 'who does not believe in Job', 'The devil'], ['x7', 'anfim', 'who travels with Zosima'], ['z2', 'anfim', 'as Zosima remembers him'],
   ['m4 m6 m8 m9 g1 n3 t1 t2b t3 t4 t6 e3', 'gr', 'in love with Dmitri'], ['t1 t1b t2 t2b t3 t4 t5 t6', 'dm', 'on trial for murder'], ['e3', 'dm', 'convicted of murder'], ['g2 g5 n6 t1 t2b t3 t4 e2 e3', 'ka', 'once engaged to Dmitri'], ['n4', 'li', 'once engaged to Alyosha'], ['n2 n2b', 'il', 'the captain’s son'], ['g3 n5', 'dm', 'in prison, charged with murder'],
 ];
 
@@ -241,11 +241,12 @@ const ROOMS = [
   { name: 'In the stories people tell', ids: ['markel', 'mikhail', 'inquisitor'] },
 ];
 
-/* Who a puppet is in a given scene: { id, name, role, tag }, or null for someone in the crowd. The tag is what the label says when there is no room for the role as well. */
+/* Who a puppet is in a given scene: { id, name, role, tag, part }, or null for someone in the crowd. The tag is what the label says when there is no room for the role as well.
+   part: it shows the person at another time, or as somebody pictures them, and has its own words for that. */
 KT.whoIs = (scene, puppet) => {
   const w = PUPPETS[puppet]; if (!w) return null; // a double, “boyCap#2”, is one of the crowd
   const [id, name, role] = Array.isArray(w) ? w : [w], p = PEOPLE[id], c = CHANGES.filter(x => x[1] === id && x[0].split(' ').includes(scene)).pop() || [];
-  return { id, name: c[3] || name || p.name, role: c[2] ?? role ?? p.role, tag: c[3] || name || p.tag };
+  return { id, name: c[3] || name || p.name, role: role ?? c[2] ?? p.role, tag: c[3] || name || p.tag, part: role !== undefined };
 };
 const FACES = ROOMS.flatMap(r => r.ids); // those with a portrait, img/who-….webp
 Object.assign(KT, { PEOPLE, PUPPETS, CROWD, MEET, ROOMS, FACES });

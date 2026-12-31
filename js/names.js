@@ -74,7 +74,7 @@
       <section class="how"><h3>How the names work</h3>
       <p>Everyone in the novel has three names. Fyodor Pavlovich Karamazov is Fyodor, son of Pavel, of the Karamazov family. The middle name comes from the father, so all of Fyodor’s sons are Fyodorovich. A daughter’s middle name ends in -ovna or -evna, and a woman’s surname usually ends in -a.</p>
       <p>Friends and family use short forms, and one person can have several. Dmitri is also Mitya, Alexei is Alyosha, Katerina is Katya, and Grushenka’s real name is Agrafena. The novel moves between them without warning. This theatre keeps to one name for each person.</p>
-      <p>Quotations keep the spelling of the 1912 translation: Pavlovitch for Pavlovich, Hohlakov for Khokhlakova, Ilusha for Ilyusha.</p></section>`;
+      <p>Quotations are from Constance Garnett’s translation of 1912, and keep its spelling: Pavlovitch for Pavlovich, Hohlakov for Khokhlakova, Ilusha for Ilyusha.</p></section>`;
     if ($('everyone')) $('everyone').onclick = () => { all = true; KT.people(); $('folk').querySelector('h3').focus?.(); };
   };
 })();
