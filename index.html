@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Karamazov paper theatre</title>
+<meta name="description" content="Dostoevsky’s novel, played by paper puppets in a hundred and thirty-two scenes, in the order things happen. You need not have read it: everyone is introduced before their first scene.">
 <meta name="claude:search" content="An interactive paper theatre of the whole of The Brothers Karamazov, in the look of a black-and-white wood engraving. Jointed puppets on coloured strings act out 132 scenes step by step, in the order they happen. Everyone is introduced before their first scene, and a People page shows who is related to whom, so nobody needs to have read the novel. A thread chart shows who is in each scene, where the book tells it, and where the two sums of 3,000 roubles go. A page of ten questions sets Ivan’s case against God’s world beside what Zosima teaches and what Alyosha does. Readers can hide chapters they have not reached. A text in numbered steps follows each scene and says what happens and why; a card holds the rest and the quotations.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
 <style>
+@font-face { font-family: "Old Standard TT"; src: url("lib/old-standard-regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Old Standard TT"; font-style: italic; src: url("lib/old-standard-italic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Old Standard TT"; font-weight: 700; src: url("lib/old-standard-bold.woff2") format("woff2"); font-display: swap; }
 /* One look in both themes: a black wood block, with a caption under the picture like a plate in an old book. */
 :root {
   color-scheme: dark;
@@ -203,7 +206,6 @@ input[type="search"] { font: inherit; color: var(--ink); background: #1b1819; bo
   <div id="pairs" class="wall"></div>
   <p class="intro soft">Dostoevsky’s words are from letters to the editor of his magazine, N. A. Lyubimov, of May, June and August 1879, translated by S. S. Koteliansky (Virginia Quarterly Review, 1926). All other quotations are from Constance Garnett’s translation of the novel.</p>
 </dialog>
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
 <script src="js/data.js"></script>
 <script src="js/who.js"></script>
 <script src="js/engrave.js"></script>

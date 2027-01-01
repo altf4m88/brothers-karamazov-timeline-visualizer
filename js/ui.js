@@ -347,7 +347,7 @@
     document.body.classList.add('waiting');
   } else $('bill').hidden = true;
   go(at, { quiet: true });
-  import('three').then(THREE => {
+  import('../lib/three-0.160.0.module.min.js').then(THREE => {
     stage = KT.boot(THREE, $('stage')); KT.stage = stage; $('wait').hidden = true; stage.curtain(true, true); go(at, { quiet: true });
   }).catch(err => { console.error(err); $('bill').hidden = true; document.body.classList.remove('waiting'); $('wait').hidden = false; $('wait').textContent = 'The stage could not open: this browser did not allow 3D graphics. The scenes can still be read below.'; dark = true; $('line').classList.add('all'); $('line').removeAttribute('aria-hidden'); $('said').hidden = $('again').hidden = true; lay(RUN[at], veiled(RUN[at])); });
   KT.ui = { $, esc, HUE, EV, SC, opts, store, been, known, veiled, go, visit, enter, index, setPlace, set, when, neighbour, get RUN() { return RUN; }, get at() { return at; }, get place() { return place; }, get touring() { return touring; }, step, get steps() { return steps; }, get told() { return shown; } };
