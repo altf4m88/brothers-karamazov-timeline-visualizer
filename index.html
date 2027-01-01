@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Karamazov paper theatre</title>
-<meta name="claude:search" content="An interactive paper theatre of the whole of The Brothers Karamazov, in the look of a black-and-white wood engraving. Jointed puppets on coloured strings act out 100 scenes step by step, in the order they happen. Everyone is introduced before their first scene, and a People page shows who is related to whom, so nobody needs to have read the novel. A thread chart shows who is in each scene, where the book tells it, and where the two sums of 3,000 roubles go. Readers can hide chapters they have not reached. Each scene has a card with what happens, why, and the quotations behind it.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+<meta name="description" content="Dostoevsky’s novel, played by paper puppets in a hundred and thirty-two scenes, in the order things happen. You need not have read it: everyone is introduced before their first scene.">
+<meta name="claude:search" content="An interactive paper theatre of the whole of The Brothers Karamazov, in the look of a black-and-white wood engraving. Jointed puppets on coloured strings act out 132 scenes step by step, in the order they happen. Everyone is introduced before their first scene, and a People page shows who is related to whom, so nobody needs to have read the novel. A thread chart shows who is in each scene, where the book tells it, and where the two sums of 3,000 roubles go. A page of ten questions sets Ivan’s case against God’s world beside what Zosima teaches and what Alyosha does. Readers can hide chapters they have not reached. A text in numbered steps follows each scene and says what happens and why; a card holds the rest and the quotations.">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
 <style>
+@font-face { font-family: "Old Standard TT"; src: url("lib/old-standard-regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Old Standard TT"; font-style: italic; src: url("lib/old-standard-italic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Old Standard TT"; font-weight: 700; src: url("lib/old-standard-bold.woff2") format("woff2"); font-display: swap; }
 /* One look in both themes: a black wood block, with a caption under the picture like a plate in an old book. */
 :root {
   color-scheme: dark;
@@ -35,7 +38,7 @@ select { font: inherit; color: var(--ink); background: var(--block); border: 0; 
 select:hover { color: var(--gold); }
 .bar label { display: flex; align-items: center; gap: 2px; padding-left: 12px; color: var(--soft); white-space: nowrap; }
 /* the bill on the curtain */
-#bill { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 16px; overflow: auto; }
+#bill, #notice { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 16px; overflow: auto; }
 .bill { background: var(--ink); color: #151113; width: min(460px, 100%); padding: 30px 34px 20px; text-align: center; outline: 1px solid #151113; outline-offset: -8px; }
 .bill h2 { font-weight: 400; font-size: clamp(34px, 5vw, 50px); line-height: 1; margin: 0; text-wrap: balance; }
 .bill p { margin: 12px 0 0; text-wrap: balance; } .bill hr { border: 0; border-top: 1px solid #151113; width: 72px; margin: 16px auto 0; }
@@ -44,13 +47,24 @@ select:hover { color: var(--gold); }
 .bill .solid { background: #151113; color: var(--ink); margin-top: 18px; font-size: 19px; min-height: 50px; } .bill .solid:hover:not(:disabled) { background: #7c1a1f; color: var(--ink); }
 .bill #begin { font-style: italic; display: block; margin: 4px auto 0; }
 .bill select { background: var(--ink); color: #151113; text-decoration-color: #8d8371; font-weight: 700; }
+/* the warning, pinned on the curtain when it is down */
+#notice .bill { width: min(440px, 100%); padding-bottom: 26px; } #notice p { margin: 0; font-size: clamp(22px, 2.1vw, 26px); line-height: 1.3; outline: 0; } #notice button { display: block; width: 100%; } #w-skip { border: 1px solid #151113; margin-top: 10px; line-height: 1.25; padding-block: 8px; }
+@media (prefers-reduced-motion: no-preference) { #notice { animation: pinned 0.5s 0.9s both; } @keyframes pinned { from { opacity: 0; } } }
 .plate { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 780px) minmax(150px, 1fr); gap: 6px 24px; align-items: center; padding-block: 6px 4px; padding-left: var(--gl); padding-right: var(--gr); }
 .plate .when { margin: 0 0 1px; text-align: center; color: var(--soft); font-style: italic; }
 .plate h1 { margin: 0; font-weight: 400; font-size: clamp(23px, 2.5vw, 32px); line-height: 1.1; text-align: center; text-wrap: balance; }
-.plate .line { margin: 5px 0 0; text-align: center; text-wrap: pretty; }
-.plate .mid { min-height: 170px; text-align: center; }
+.plate .line { margin: 5px 0 0; text-align: center; text-wrap: pretty; display: grid; font-size: 19px; line-height: 1.4; }
+.line span { grid-area: 1 / 1; opacity: 0; visibility: hidden; } .line span.on { opacity: 1; visibility: visible; transition: opacity 0.35s; }
+.line.all { display: block; } .line.all span { display: block; opacity: 1; visibility: visible; margin-top: 6px; } /* no stage, nothing to wait for */
+#said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2px; position: relative; } .acts .steps button { min-width: 30px; padding: 0; color: var(--soft); position: relative; font-variant-numeric: lining-nums; font-style: normal; text-decoration: none; outline-offset: -2px; }
+.steps button::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 3px; height: 2px; background: linear-gradient(var(--gold) 0 0) 0 / calc(var(--p, 0) * 100%) 100% no-repeat, var(--rule); }
+.acts .steps .been { color: var(--ink); } .steps .been::after { background: #857b69; } .acts .steps [aria-current], .acts .steps button:hover { color: var(--gold); }
+@media (max-width: 760px), (max-aspect-ratio: 1/1), (max-height: 560px) and (min-aspect-ratio: 5/4) { .steps { flex-wrap: nowrap; justify-content: flex-start; max-width: 100%; overflow-x: auto; scrollbar-width: none; } .steps button { flex: none; } .steps.on { mask-image: linear-gradient(90deg, #000 calc(100% - 60px), transparent); } .steps.back { mask-image: linear-gradient(270deg, #000 calc(100% - 60px), transparent); } .steps.back.on { mask-image: linear-gradient(90deg, transparent, #000 60px calc(100% - 60px), transparent); } } /* one row that slides along: the caption keeps its height */
+@media (prefers-reduced-motion: no-preference) { .steps { scroll-behavior: smooth; } }
+.plate .mid { min-height: 176px; text-align: center; }
 @media (min-width: 761px) and (min-aspect-ratio: 1/1) { .plate .acts button { min-height: 28px; padding: 0 6px; } }
-.plate .acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 8px; margin-top: 2px; }
+.plate .acts { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0 8px; margin-top: 2px; } #again { min-width: 100px; }
 .acts button, .link { font-style: italic; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 5px; }
 .turn { font-size: 18px; text-align: left; line-height: 1.25; }
 .turn.next { justify-self: end; text-align: right; }
@@ -72,13 +86,17 @@ dialog .top { position: sticky; top: 0; z-index: 3; background: var(--block); di
 dialog h2:focus { outline: none; }
 dialog h2 { font-weight: 400; font-size: 30px; line-height: 1.1; margin: 0; } dialog .top [data-shut] { margin-left: auto; margin-right: -14px; font-style: italic; }
 input[type="search"] { font: inherit; color: var(--ink); background: #1b1819; border: 1px solid #6d6555; min-height: 44px; padding: 0 12px; width: 280px; border-radius: 0; appearance: none; } input::placeholder { color: var(--soft); opacity: 1; }
-#rows { padding: 6px var(--gr) 40px var(--gl); } #rows section { margin-top: 26px; } #rows h3 { font-weight: 400; font-size: 23px; margin: 0 0 8px; } #rows h3 span { font-size: 17px; color: var(--soft); margin-left: 8px; }
-#rows ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); row-gap: 22px; }
-#rows li { border-top: 1px solid #857b69; padding: 0 9px; } /* each row hangs from its own cord */
-#rows button { display: block; width: 100%; text-align: left; padding: 16px 0 0; position: relative; line-height: 1.25; } #rows button::before { content: ""; position: absolute; top: 0; left: 16%; right: 16%; height: 16px; border: solid #857b69; border-width: 0 1px; }
-#rows img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; background: #1b1819; margin-bottom: 7px; outline: 1px solid var(--rule); transform-origin: 50% -16px; } #rows b { display: block; font-weight: 400; text-wrap: balance; } #rows button span { color: var(--soft); font-size: 15.5px; }
-#rows [aria-current] img { outline: 2px solid var(--gold); } #rows [aria-current] b { color: var(--gold); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { #rows button:hover img { animation: sway 0.9s ease-out; } @keyframes sway { 20% { transform: rotate(-1.3deg); } 50% { transform: rotate(0.9deg); } 78% { transform: rotate(-0.4deg); } } }
+.wall { padding: 6px var(--gr) 40px var(--gl); } .wall section { margin-top: 26px; } .wall h3 { font-weight: 400; font-size: 23px; margin: 0 0 8px; } .wall h3 span { font-size: 17px; color: var(--soft); margin-left: 8px; }
+.wall ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); row-gap: 22px; }
+.wall li { border-top: 1px solid #857b69; padding: 0 9px; } /* each row hangs from its own cord */
+.wall button { display: block; width: 100%; text-align: left; padding: 16px 0 0; position: relative; line-height: 1.25; } .wall button::before { content: ""; position: absolute; top: 0; left: 16%; right: 16%; height: 16px; border: solid #857b69; border-width: 0 1px; }
+.wall img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; background: #1b1819; margin-bottom: 7px; outline: 1px solid var(--rule); transform-origin: 50% -16px; } .wall b { display: block; font-weight: 400; text-wrap: balance; } .wall button span { color: var(--soft); font-size: 15.5px; }
+.wall [aria-current] img { outline: 2px solid var(--gold); } .wall [aria-current] b { color: var(--gold); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .wall button:hover img { animation: sway 0.9s ease-out; } @keyframes sway { 20% { transform: rotate(-1.3deg); } 50% { transform: rotate(0.9deg); } 78% { transform: rotate(-0.4deg); } } }
+/* Ivan and Zosima: three pictures to a question */
+.intro { max-width: calc(68ch + var(--gl) + var(--gr)); margin: 0; padding: 4px var(--gr) 0 var(--gl); } .intro p { margin: 0 0 10px; } .intro.soft { padding-bottom: 48px; font-size: 15.5px; }
+#pairs { max-width: 1160px; } #pairs section { margin-top: 38px; scroll-margin-top: 62px; } #pairs h3 { font-size: 26px; } #pairs ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#pairs i { display: block; color: var(--soft); } #pairs i::before { content: ""; display: inline-block; width: 16px; height: 3px; background: var(--c); margin-right: 8px; vertical-align: 4px; } #pairs b { font-size: 20px; } #pairs button span { display: block; margin-top: 5px; color: inherit; font-size: 17px; line-height: 1.4; text-wrap: pretty; }
 .far { display: none; color: var(--soft); }
 .key { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; color: var(--soft); } .key label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; } .key input { width: 18px; height: 18px; accent-color: var(--gold); margin: 0; }
 .key i { display: inline-block; width: 26px; border-top: 2px solid var(--gold); vertical-align: 4px; margin-right: 7px; } .key i.dash { border-top-style: dashed; }
@@ -113,15 +131,18 @@ input[type="search"] { font: inherit; color: var(--ink); background: #1b1819; bo
   :root { --gl: max(16px, env(safe-area-inset-left, 0px)); --gr: max(16px, env(safe-area-inset-right, 0px)); }
   .bar { font-size: 16px; } .bar nav button { padding: 0 7px; } .bar nav { margin-left: -7px; } .bar label { display: none; } .far { display: block; }
   .tag { font-size: 14px; padding: 0 6px 2px; }
-  .plate { grid-template-columns: 1fr 1fr; padding-top: 6px; padding-bottom: 6px; gap: 0 16px; } .plate .mid { grid-column: 1 / -1; order: -1; } .plate .line { margin-top: 3px; line-height: 1.4; } .plate .mid { min-height: 250px; } #names, .acts:has(#skip:not([hidden])) #again { display: none; } .turn { font-size: 16px; padding: 0; align-self: start; }
+  .plate { grid-template-columns: 1fr 1fr; padding-top: 6px; padding-bottom: 6px; gap: 0 16px; } .plate .mid { grid-column: 1 / -1; order: -1; } .plate .line { margin-top: 3px; font-size: 18px; line-height: 1.35; } .plate .mid { min-height: 250px; } .plate .acts button { padding: 0 6px; } #names { display: none; } .turn { font-size: 16px; padding: 0; align-self: start; }
   .turn.next { padding: 0; }
   .bill { padding: 24px 22px 14px; }
   dialog .top { gap: 4px 16px; } dialog h2 { font-size: 26px; order: -2; } dialog .top [data-shut] { order: -1; } input[type="search"] { flex: 1 1 60%; }
   #folk ol { grid-template-columns: minmax(0, 1fr); } .face { width: 64px; height: 64px; } #folk li { grid-template-columns: 64px minmax(0, 1fr); } .kin b { font-size: 17px; } .kin span { font-size: 15px; }
-  #rows ol { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } #rows li { padding: 0 5px; } #rows h3 span { display: block; margin: 0; }
+  .wall ol { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .wall li { padding: 0 5px; } .wall h3 span { display: block; margin: 0; }
   .chart { grid-template-columns: 112px minmax(0, 1fr); padding-right: 0; }
+  #pairs h3 { font-size: 23px; } #pairs ol { grid-template-columns: minmax(0, 1fr); row-gap: 16px; } #pairs button { display: grid; grid-template-columns: 116px minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 13px; } #pairs button::before { left: 20px; right: auto; width: 76px; } #pairs img { grid-row: 1 / 4; margin: 0; align-self: start; } #pairs b { font-size: 18px; } #pairs button span { margin-top: 2px; font-size: 16px; line-height: 1.35; }
   #about { grid-template-columns: 104px minmax(0, 1fr); gap: 4px 12px; min-height: 0; } #about img { width: 104px; height: 65px; } #about .solid { grid-column: 1 / -1; } #about h3 { font-size: 20px; } #about .say { display: none; }
 }
+@media (max-width: 380px) { .bar nav button { padding: 0 4px; } .bar nav { margin-left: -4px; } }
+@media (max-width: 345px) { .bar { font-size: 15px; } .bar nav button { padding: 0 2px; } #notice { padding: 8px; } #notice .bill { padding: 14px 16px 16px; } #notice p { font-size: 19px; line-height: 1.25; } #notice button { font-size: 16px; min-height: 44px; } #w-skip { padding-inline: 4px; } }
 @media (max-width: 760px) and (max-height: 740px) { .plate .mid { min-height: 0; } }
 @media (max-height: 800px) and (min-aspect-ratio: 1/1) { .eras { display: none; } .plate h1 { font-size: 26px; } .plate .mid { min-height: 160px; } #strip { padding-top: 2px; } }
 @media (max-height: 850px) and (min-width: 761px) { #about { grid-template-columns: 176px minmax(0, 660px) auto; min-height: 138px; padding-block: 10px 12px; } #about img { width: 176px; height: 110px; } }
@@ -129,7 +150,7 @@ input[type="search"] { font: inherit; color: var(--ink); background: #1b1819; bo
 @media (max-height: 560px) and (min-aspect-ratio: 5/4) {
   body { grid-template-columns: minmax(0, 1fr) minmax(270px, 39%); } .bar, #strip { grid-column: 1 / -1; }
   .plate { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; align-items: start; overflow: hidden; padding: 4px var(--gr) 0 14px; gap: 0 12px; } .plate .mid { grid-column: 1 / -1; order: -1; min-height: 0; max-height: 100%; overflow-y: auto; text-align: left; }
-  .plate h1 { font-size: 22px; text-align: left; } .plate .when, .plate .line { text-align: left; font-size: 16px; line-height: 1.35; } .plate .acts { justify-content: flex-start; gap: 0 12px; } .plate .acts button { min-height: 40px; padding: 0; } .turn { padding: 0; font-size: 0; min-height: 40px; } .turn small { font-size: 16px; } /* the titles stay for screen readers */ #names, .acts:has(#skip:not([hidden])) #again { display: none; }
+  .plate h1 { font-size: 22px; text-align: left; } .plate .when, .plate .line { text-align: left; font-size: 16px; line-height: 1.35; } .plate .acts { justify-content: flex-start; gap: 0 12px; } .plate .acts button { min-height: 40px; padding: 0; } .turn { padding: 0; font-size: 0; min-height: 40px; } .turn small { font-size: 16px; } /* the titles stay for screen readers */ #names { display: none; }
   #card { width: max(270px, 39%); padding: 10px var(--gr) 24px 16px; } #card h2 { font-size: 23px; }
   .bill { width: min(560px, 100%); padding: 16px 26px 8px; } .bill h2 { font-size: 30px; } .bill hr { display: none; } .bill p { margin-top: 6px; } .bill .solid { margin-top: 10px; min-height: 44px; }
 }
@@ -139,19 +160,20 @@ input[type="search"] { font: inherit; color: var(--ink); background: #1b1819; bo
 <header class="bar">
   <p class="name">The Brothers Karamazov</p>
   <nav aria-label="Ways through the novel">
-    <button id="b-scenes" type="button">Scenes</button><button id="b-people" type="button">People</button><button id="b-threads" type="button">Threads</button><button id="b-tour" type="button" aria-pressed="false">Tour</button><button id="b-sound" type="button" aria-pressed="false">Sound</button>
+    <button id="b-scenes" type="button">Scenes</button><button id="b-people" type="button">People</button><button id="b-threads" type="button">Threads</button><button id="b-debate" type="button">Debate</button><button id="b-tour" type="button" aria-pressed="false">Tour</button><button id="b-sound" type="button" aria-pressed="false">Sound</button>
     <label><span>Show</span><select class="upto" aria-label="How much of the novel to show"></select></label>
   </nav>
 </header>
 <main id="stage" aria-label="The stage"><p id="wait">Setting the stage…</p><div id="tags" aria-hidden="true"></div>
-  <div id="bill"><div class="bill"><h2>The Brothers Karamazov</h2><hr><p>Dostoevsky’s novel, played by paper puppets in a hundred scenes, in the order things happen. You need not have read it: everyone is introduced before their first scene.</p>
+  <div id="bill"><div class="bill"><h2>The Brothers Karamazov</h2><hr><p>Dostoevsky’s novel, played by paper puppets in a hundred and thirty-two scenes, in the order things happen. You need not have read it: everyone is introduced before their first scene.</p>
     <p id="from" hidden></p><button id="raise" class="solid" type="button">Raise the curtain</button><button id="begin" type="button" hidden>Start from the beginning</button>
     <p>Still reading it? Show <select class="upto" aria-label="How much of the novel to show"></select></p></div></div>
+  <div id="notice" hidden><div class="bill"><p id="w-say" tabindex="-1"></p><button id="w-show" class="solid" type="button">Show them</button><button id="w-skip" type="button"></button></div></div>
 </main>
-<section class="plate" aria-live="polite">
+<section class="plate">
   <button class="turn" id="prev" type="button"></button>
-  <div class="mid"><p class="when" id="when"></p><h1 id="title"></h1><p class="line" id="line"></p>
-    <div class="acts" id="acts"><button id="again" type="button">Play it again</button><button id="read" type="button" aria-expanded="false" aria-controls="card">What happens and why</button><button id="names" type="button">Hide names</button><button id="skip" type="button" hidden>Skip the introductions</button></div>
+  <div class="mid"><p class="when" id="when"></p><h1 id="title" aria-live="polite"></h1><p class="line" id="line" aria-hidden="true"></p><span id="said" aria-live="polite"></span>
+    <div class="acts" id="acts"><div class="steps" id="steps" role="group" aria-label="The scene, step by step" title="Arrow keys up and down"></div><button id="again" type="button" title="Space bar">Pause</button><button id="read" type="button" aria-expanded="false" aria-controls="card">More<span> about this scene</span></button><button id="names" type="button">Hide names</button><button id="skip" type="button" hidden>Skip introductions</button></div>
     <div class="acts" id="gate" hidden><button id="g-read" type="button">I’ve read this far</button><button id="g-peek" type="button">Show it anyway</button></div></div>
   <button class="turn next" id="next" type="button"></button>
 </section>
@@ -160,7 +182,7 @@ input[type="search"] { font: inherit; color: var(--ink); background: #1b1819; bo
 <aside id="card" hidden aria-label="About this scene"></aside>
 <dialog id="scenes" aria-labelledby="h-scenes">
   <div class="top"><h2 id="h-scenes" tabindex="-1" autofocus>Scenes</h2><input id="find" type="search" placeholder="A name, a place, a book" aria-label="Search the scenes" autocomplete="off"><label class="far">Show <select class="upto" aria-label="How much of the novel to show"></select></label><span class="soft" id="found" role="status"></span><button type="button" data-shut>Close</button></div>
-  <div id="rows"></div>
+  <div id="rows" class="wall"></div>
 </dialog>
 <dialog id="people" aria-labelledby="h-people">
   <div class="top"><h2 id="h-people" tabindex="-1" autofocus>People</h2><div class="key"><label><input type="checkbox" id="o-names">Names over the puppets</label><label><input type="checkbox" id="o-meet">Introduce people before their first scene</label></div><button type="button" data-shut>Close</button></div>
@@ -171,13 +193,19 @@ input[type="search"] { font: inherit; color: var(--ink); background: #1b1819; bo
   <div class="chart"><div id="lanes"></div><div id="plot" role="slider" tabindex="0" aria-label="Scenes in the order they happen" aria-valuemin="1"></div></div>
   <div id="about"></div>
   <div class="notes">
-    <h3>The upper chart</h3><p>Each column is a scene, left to right in the order things happen. A bead means that person is there, and a cross ends the thread of someone who dies. Hollow beads are stories told inside the novel. Columns are evenly spaced, so the width says nothing about how long anything takes: twenty-eight years of family history get fourteen columns, and the three and a half days around the murder get forty-eight. The introductions are not on the chart. A death, or a secret, is marked only when you have been to the scene that tells it.</p>
-    <h3>The lower chart</h3><p>The same columns, but the height shows where Dostoevsky tells the scene, from Book I at the top to the Epilogue at the bottom. If he told it in order, the marks would run straight down to the right. The gold dashes are the places where the narrator goes back in time.</p>
+    <h3>The upper chart</h3><p>Each column is a scene, left to right in the order things happen. A bead means that person is there, and a cross ends the thread of someone who dies. Hollow beads are stories told inside the novel. Columns are evenly spaced, so the width says nothing about how long anything takes: twenty-eight years of family history get fourteen columns, and the three and a half days around the murder get eighty-one. The introductions are not on the chart. A death, or a secret, is marked only when you have been to the scene that tells it.</p>
+    <h3>The lower chart</h3><p>The same columns, but the height shows where Dostoevsky tells the scene, from Book I at the top to the Epilogue at the bottom. If he told it in order, the marks would run straight down to the right. The gold dashes are the places where the book goes back in time.</p>
     <h3>The money</h3><p>Two different sums of 3,000 roubles drive the plot, and the town confuses them. Each gold line runs under the thread of whoever has the money, with a coin at each turn of its story.</p>
-    <h3>What the text leaves open</h3><p>No year is given. The narrator says the murder happened “thirteen years ago”, which suggests about 1866. Dmitri’s visit to Samsonov and his night at the forester’s are placed on Day 2 because Book VIII speaks of “two terrible days”; the chapter does not name them. Which scenes to include, and how to divide them, was an editorial choice.</p>
+    <h3>What the text leaves open</h3><p>No year is given. The book says that the murder happened “thirteen years ago”, which suggests about 1866. Where the book gives no day or hour, the time is worked out from the order of events. Dmitri’s visit to Samsonov and his night at the forester’s are placed on Day 2 because Book VIII speaks of “two terrible days”; the chapter does not name them. Which scenes to include, and how to divide them, was an editorial choice.</p>
   </div>
 </dialog>
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+<dialog id="debate" aria-labelledby="h-debate">
+  <div class="top"><h2 id="h-debate" tabindex="-1" autofocus>Ivan and Zosima</h2><button type="button" data-shut>Close</button></div>
+  <div class="intro"><p>Ivan will not accept the world that God has made. A few hours later the dying Zosima speaks of the same things. He does not know what Ivan said in the tavern, and he refutes none of it. He does not explain the world. He says what a person can do in it. Alyosha loves them both, and answers mostly with what he does.</p>
+    <p>Dostoevsky called Ivan’s theme, the senseless suffering of children, “unassailable”. The refutation, he told his editor, “will be expressed in the last words of the dying Zosima”. “For its sake the whole novel is being written.” When that part was finished, he thought that he had “not expressed even a tenth part” of what he wanted. You can judge for yourself.</p></div>
+  <div id="pairs" class="wall"></div>
+  <p class="intro soft">Dostoevsky’s words are from letters to the editor of his magazine, N. A. Lyubimov, of May, June and August 1879, translated by S. S. Koteliansky (Virginia Quarterly Review, 1926). All other quotations are from Constance Garnett’s translation of the novel.</p>
+</dialog>
 <script src="js/data.js"></script>
 <script src="js/who.js"></script>
 <script src="js/engrave.js"></script>
@@ -191,7 +219,12 @@ input[type="search"] { font: inherit; color: var(--ink); background: #1b1819; bo
 <script src="js/people-7.js"></script>
 <script src="js/people-8.js"></script>
 <script src="js/people-9.js"></script>
+<script src="js/people-10.js"></script>
+<script src="js/people-11.js"></script>
+<script src="js/people-12.js"></script>
+<script src="js/people-13.js"></script>
 <script src="js/poses.js"></script>
+<script src="js/feet.js"></script>
 <script src="js/sets.js"></script>
 <script src="js/sets-1.js"></script>
 <script src="js/sets-2.js"></script>
@@ -205,6 +238,13 @@ input[type="search"] { font: inherit; color: var(--ink); background: #1b1819; bo
 <script src="js/sets-10.js"></script>
 <script src="js/sets-11.js"></script>
 <script src="js/sets-12.js"></script>
+<script src="js/sets-13.js"></script>
+<script src="js/sets-14.js"></script>
+<script src="js/sets-15.js"></script>
+<script src="js/sets-16.js"></script>
+<script src="js/sets-17.js"></script>
+<script src="js/sets-18.js"></script>
+<script src="js/blood.js"></script>
 <script src="js/cues.js"></script>
 <script src="js/cues-1.js"></script>
 <script src="js/cues-2.js"></script>
@@ -214,7 +254,22 @@ input[type="search"] { font: inherit; color: var(--ink); background: #1b1819; bo
 <script src="js/cues-6.js"></script>
 <script src="js/cues-7.js"></script>
 <script src="js/cues-8.js"></script>
+<script src="js/cues-9.js"></script>
+<script src="js/cues-10.js"></script>
+<script src="js/cues-11.js"></script>
+<script src="js/cues-12.js"></script>
+<script src="js/cues-13.js"></script>
+<script src="js/say.js"></script>
+<script src="js/say-1.js"></script>
+<script src="js/say-2.js"></script>
+<script src="js/say-3.js"></script>
+<script src="js/say-4.js"></script>
+<script src="js/say-5.js"></script>
+<script src="js/say-6.js"></script>
+<script src="js/say-7.js"></script>
 <script src="js/stage.js"></script>
+<script src="js/sound-paper.js"></script>
+<script src="js/sound-score.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/names.js"></script>

@@ -37,11 +37,11 @@
   const mutt = (tone, patch) => {
     const leg = { box: [-18, -92, 40, 108], draw: p => p.piece(blob([[-11, 10], [2, 14], [11, 6], [7, -30], [5, -66], [17, -72], [15, -80, 1], [-6, -80, 1], [-7, -50]]), { tone, dir: 88, puff: 8, edge: 2.2 }) };
     const hind = { box: [-26, -204, 56, 224], draw: p => p.piece(blob([[-18, 14], [6, 18], [16, -10], [7, -80], [-9, -120], [0, -172], [14, -182], [12, -196, 1], [-12, -196, 1], [-18, -130], [-13, -80]]), { tone, dir: 88, puff: 9, edge: 2.2 }) };
-    return { id: null, spot: '#fff', rig: 'dog', leg: 0.4, parts: {
-      armB: { ...leg, on: 'torso', at: [92, 6], z: -2 }, thB: { ...hind, on: 'root', at: [-4, -4], z: -2 },
+    return { id: null, spot: '#fff', rig: 'dog', leg: 0.4, sole: 0.04, parts: {
+      armB: { ...leg, on: 'torso', at: [92, 0], z: -2 }, thB: { ...hind, on: 'root', at: [-4, -4], z: -2 },
       tails: { box: [-60, -10, 76, 90], on: 'root', at: [-8, 14], z: -1, draw: p => p.piece(blob([[6, -4], [-16, 6], [-36, 30], [-42, 70, 1], [-28, 38], [-8, 16], [10, 10]]), { tone, dir: 40, puff: 6, edge: 2.2 }) },
       torso: { box: [-34, -52, 160, 100], on: 'root', at: [0, 0], z: 0, draw(p) { p.piece(blob([[-20, 6], [-10, 25], [40, 20], [86, 30], [110, 18], [108, -16], [84, -30], [30, -16], [-12, -20]]), { tone, dir: 8, puff: 22, edge: 2.4 }); for (const [x, y, w, h] of patch) p.cut(oval(x, y, w, h), { tone: 1, dir: 20 }); } },
-      thF: { ...hind, on: 'root', at: [4, -4], z: 1 }, armF: { ...leg, on: 'torso', at: [98, 4], z: 1 },
+      thF: { ...hind, on: 'root', at: [4, -4], z: 1 }, armF: { ...leg, on: 'torso', at: [98, -2], z: 1 },
       head: { box: [-36, -34, 112, 90], on: 'torso', at: [106, 26], z: 2, face: 1, draw(p) {
         p.piece(blob([[-22, -14], [-24, 14], [-8, 32], [16, 30], [32, 18], [58, 12], [62, 1], [54, -8], [26, -10], [6, -24]]), { tone, dir: 20, puff: 15, edge: 2.4 }); p.piece(blob([[-14, 28], [-26, 14], [-28, -14], [-16, -18, 1], [-6, 2], [2, 26]]), { tone: tone * 0.7, dir: 80, puff: 6, edge: 2.4 });
         p.piece(oval(59, 8, 6, 5), { tone: 0.02, edge: 1.6 }); p.cut(oval(22, 16, 4.4), { tone: 1 }); p.cut(oval(23, 16, 2), { tone: 0 }); p.line(open([[56, -2], [38, -4], [28, -2]]), 2.4);
@@ -52,20 +52,22 @@
   Object.assign(CAST, {
     /* ---------- Book X ---------- */
     /* "his wadded winter overcoat with its catskin fur collar, slung his satchel round his shoulder" (X.2); in the captain's room he keeps the coat on (X.4) */
-    kolyaRoom: () => { const r = over(child(null, null, kolyaHead(), { tone: 0.42, leg: 0.88, len: 74, extra: catskin }), 'torso', strapped); return give(r, held('cannon', { at: [6, -26], z: 4, spot: BRONZE }), { meat: held('meat', { at: [3, -30], z: 4 }).held, whistle: held('whistleBit', { at: [2, -28], z: 4 }).held, cap: { ...PROPS.cap, on: 'handF', at: [4, -24], z: 5 } }); },
-    kolyaHome: () => { const r = CAST.kolya(); return give(r, held('cannon', { at: [6, -26], z: 4, spot: BRONZE }), { whistle: held('whistleBit', { at: [2, -28], z: 4 }).held }); },
+    kolyaRoom: () => { const r = over(child(null, null, kolyaHead(), { tone: 0.42, leg: 0.88, len: 74, extra: catskin }), 'torso', strapped); return give(r, held('cannon', { at: [4, -14], z: 4, scale: 1.45, spot: BRONZE }), { meat: held('meat', { at: [3, -30], z: 4 }).held, whistle: held('whistleBit', { at: [2, -28], z: 4 }).held, cap: { ...PROPS.cap, on: 'handF', at: [4, -24], z: 5 } }); },
+    kolyaHome: () => { const r = CAST.kolya(); return give(r, held('cannon', { at: [4, -14], z: 4, scale: 1.45, spot: BRONZE }), { whistle: held('whistleBit', { at: [2, -28], z: 4 }).held }); },
     kolyaWhistle: () => { const r = CAST.kolya(); return give(r, { whistle: held('whistleBit', { at: [2, -28], z: 4 }).held }); },
     /* in the spring and in September: a school jacket, no fur */
-    kolyaSchool: () => over(child(null, null, kolyaHead({ hat: 'cap', hatTone: 0.35, smile: -0.3 }), { tone: 0.5, leg: 0.88, len: 34 }), 'torso', p => { blouse(p); strapped(p); }),
+    kolyaSchool: () => { const { spread, run, WORN } = KT.BLOOD, { seeded } = KT; return give(over(child(null, null, kolyaHead({ hat: 'cap', hatTone: 0.35, smile: -0.3 }), { tone: 0.5, leg: 0.88, len: 34 }), 'torso', p => { blouse(p); strapped(p); }), {
+      stab: { on: 'thF', at: [0, 0], z: -1.9, ...WORN, box: [-34, -130, 68, 150], draw(p) { const r = seeded(81); p.piece(blob(spread(r, [8, -58], [20, 17], { rough: 1.4 })), { tone: 1, dir: 80 }); p.line(open([[2, -57], [14, -60]]), 2.2, 0); run(p, 7, -62, 34, 5); run(p, 13, -62, 20, 4); } },
+      trick: { on: 'shF', at: [0, 0], z: -2.1, ...WORN, box: [-34, -124, 92, 146], draw(p) { run(p, 5, 2, 40, 5); run(p, 11, 0, 18, 3.6); } } }); },
     /* "He was the same sort of shaggy dog": hungry, and nobody's */
     /* "putting a tempting morsel of meat just on his nose" (X.5) */
     perezvonTrick: () => { const r = CAST.perezvon(); return give(r, { held: { ...PROPS.meat, on: 'head', at: [52, 36], z: 3 } }); },
-    ilyushaToy: () => give(CAST.ilyushaBed(), held('cannon', { at: [6, -26], z: 4, spot: BRONZE })),
+    ilyushaToy: () => give(CAST.ilyushaBed(), held('cannon', { at: [4, -14], z: 4, scale: 1.45, spot: BRONZE })),
     zhutchka: () => { const r = CAST.perezvon(); return over(r, 'torso', p => { for (let i = 0; i < 6; i++) p.line(open([[34 + i * 10, 20], [30 + i * 10, 2], [35 + i * 10, -16]]), 2.6, 0.02, 80); }); },
     muttDark: () => mutt(0.32, [[24, 0, 13, 9], [80, 6, 10, 12]]),
     /* "Nastya, the elder, a girl of eight, could read, and Kostya, the boy, aged seven, was very fond of being read to by her." (X.2) */
-    nastya: () => womanRig(null, null, kid({ hair: 'long', hairTone: 0.6, smile: 0.9, eye: 1.8, browY: 67, female: 1 }), { tone: 0.75, w: 0.64, leg: 0.5, headScale: 1.22, apron: 1, buttons: false, flounce: false }),
-    kostya: () => child(null, null, kid({ hair: 'fringe', hairTone: 0.85, nose: 4, eye: 1.9, browY: 67, smile: 1 }), { tone: 0.95, leg: 0.46, len: 26, headScale: 1.36, extra: blouse }),
+    nastya: () => womanRig(null, null, kid({ hair: 'long', hairTone: 0.6, smile: 0.9, eye: 1.8, browY: 67, female: 1 }), { tone: 0.75, w: 0.64, leg: 0.5, headScale: 1.14, apron: 1, buttons: false, flounce: false }),
+    kostya: () => child(null, null, kid({ hair: 'fringe', hairTone: 0.85, nose: 4, eye: 1.9, browY: 67, smile: 1 }), { tone: 0.95, leg: 0.46, len: 26, headScale: 1.22, extra: blouse }),
     /* "a stout woman of forty, marked with small-pox" (X.2) */
     agafya: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'kerchief', hatTone: 0.62, hair: 'none', fat: 10, nose: 9, smile: 0.7, after: pocks }), { tone: 0.55, w: 1.2, leg: 0.9, apron: 1, buttons: false, flounce: false, shawl: { tone: 0.4 }, props: { bag: { ...PROPS.provisions, on: 'handF', at: [2, -22], z: 5 } } }),
     /* "a young man ... with dark, curly hair and a long, pale face, marked with smallpox. He wore a long blue coat and a peaked cap" (X.3) */
@@ -73,7 +75,7 @@
     marketMarya: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'kerchief', hatTone: 0.95, hair: 'none', fat: 11, nose: 11, frown: 1, chin: 2 }), { tone: 0.42, w: 1.2, leg: 0.9, apron: 1, buttons: false, flounce: false, shawl: { tone: 0.75 } }),
     marketWoman: () => womanRig(null, null, head({ female: 1, hat: 'kerchief', hatTone: 0.55, hair: 'none', fat: 6, nose: 9, smile: 1.4 }), { tone: 0.62, w: 1.1, leg: 0.92, apron: 1, buttons: false, flounce: false }),
     /* "Her face was thin and yellow, and her sunken cheeks betrayed at the first glance that she was ill ... a look of surprised inquiry and yet of haughty pride ... her big brown eyes" (IV.6) */
-    captainWife: () => over(womanRig(null, null, head({ female: 1, old: 1, gaunt: 1, hat: 'lace', hair: 'bun', hairTone: 0.35, nose: 10, ny: 34, eye: 2, browY: 68, browTone: 0.12, chin: 1 }), { tone: 0.62, w: 0.96, leg: 0.88, wide: 6, buttons: false, flounce: false, shawl: { tone: 0.42 }, props: { gun: { ...PROPS.cannon, on: 'handF', at: [8, -30], z: 5, spot: BRONZE } } }), 'skL', p => { for (let i = 0; i < 26; i++) { const x = -58 + (i * 29 % 108), y = 14 - (i * 17 % 112); p.cut(oval(x, y, 3.4, 3.4), { tone: i % 2 ? 0.05 : 1 }); } }),
+    captainWife: () => over(womanRig(null, null, head({ female: 1, old: 1, gaunt: 1, hat: 'lace', hair: 'bun', hairTone: 0.35, nose: 10, ny: 34, eye: 2, browY: 68, browTone: 0.12, chin: 1 }), { tone: 0.62, w: 0.96, leg: 0.88, wide: 6, buttons: false, flounce: false, shawl: { tone: 0.42 }, props: { gun: { ...PROPS.cannon, on: 'handF', at: [6, -16], z: 5, scale: 1.45, spot: BRONZE } } }), 'skL', p => { for (let i = 0; i < 26; i++) { const x = -58 + (i * 29 % 108), y = 14 - (i * 17 % 112); p.cut(oval(x, y, 3.4, 3.4), { tone: i % 2 ? 0.05 : 1 }); } }),
     /* "a young girl of about twenty, but hunchback and crippled ... The strikingly beautiful and gentle eyes of this poor girl looked with mild serenity" (IV.6) */
     nina: () => over(womanRig(null, null, head({ female: 1, hair: 'bun', hairTone: 0.55, gaunt: 0.6, nose: 6, ny: 34, eye: 2.1, browY: 68, browW: 2, smile: 0.5 }), { tone: 0.38, w: 0.74, leg: 0.72, buttons: false, flounce: false, headScale: 1.02 }), 'torso', p => { p.piece(blob([[-24, 116], [-46, 100], [-54, 70], [-40, 44], [-26, 40], [-22, 80]]), { tone: 0.45, dir: 66, puff: 14, edge: 2.2 }); p.piece(blob([[-12, 122], [2, 134], [14, 126], [22, 104], [6, 96], [-8, 104]]), { tone: 1, dir: 20, puff: 5, edge: 1.8 }); }),
     /* the boys without coats: "All the boys leave their coats in there, because the room is small and hot" (X.4) */

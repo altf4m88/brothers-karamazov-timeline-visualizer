@@ -32,39 +32,6 @@
   const plate = (p, x, y, w = 0.5) => p.piece(oval(x, y + 0.05, w, 0.09), { tone: 1, dir: 0, edge: 0.04 });
 
   /* =====================================================================  Day 1  ===================================================================== */
-  /* The elder's cell cut open (II.2), and beside it "the wooden portico below, built on to the outer wall of the precinct", with its "crowd of about twenty peasant women" (II.3) */
-  function portico() {
-    const f = [skyFlat('day', { seed: 61 })];
-    f.push(put(-10, [2, 0, 14, 12.5], p => { p.piece(rect(4.0, 0, 8.4, 5.2), { tone: 0.95, dir: 0, puff: 0.3, edge: 0.05 }); for (const [x, y, w, h] of [[8.2, 5.2, 2.6, 3.0], [5.4, 5.2, 1.6, 2.0], [11.0, 5.2, 1.6, 2.0]]) dome(p, x, y, w, h, 0.85); for (const x of [5.2, 7.2, 9.2, 11.2]) p.piece(blob([[x - 0.32, 1.6, 1], [x - 0.32, 3.2], [x, 3.8], [x + 0.32, 3.2], [x + 0.32, 1.6, 1]]), { tone: 0.12, edge: 0.05 }); }, { self: 0.22, from: 'right' }));
-    f.push(put(-7.4, [0, 0, 16, 5.4], p => { const r = seeded(9); p.piece(rect(0, 0, 16, 4.1), { tone: 0.8, dir: 0, edge: 0.06 }); for (let i = 0; i < 8; i++) for (let j = 0; j < 14; j++) if (r() > 0.5) p.line(open([[j * 1.2 + (i % 2) * 0.6, i * 0.5], [0.7 + j * 1.2 + (i % 2) * 0.6, i * 0.5]]), 0.035); p.piece(rect(0, 4.05, 16, 0.3), { tone: 0.5, dir: 0, puff: 0.1, edge: 0.05 }); for (let i = 0; i < 8; i++) p.piece(poly([[i * 2, 4.3], [1 + i * 2, 4.9], [2 + i * 2, 4.3]]), { tone: 0.6, dir: 60, edge: 0.05 }); }, { from: 'right' }));
-    f.push(put(-5.4, [1.0, 0, 7.8, 4.6], p => flip(p, 0, () => { // the crowd, looking up at him
-      const r = seeded(7); for (const [row, y, n] of [[0, 1.05, 6], [1, 0.35, 6], [2, -0.35, 5]]) for (let i = 0; i < n; i++) { const x = -7.9 + i * 1.12 + row * 0.42, s = 0.95 + r() * 0.14, t = 0.35 + r() * 0.5; p.piece(blob([[x - 0.62, 0, 1], [x - 0.6, y + 1.0], [x - 0.42, y + 1.9], [x + 0.42, y + 1.9], [x + 0.62, y + 1.0], [x + 0.62, 0, 1]]), { tone: t * 0.8, dir: 86, puff: 0.35, edge: 0.06 }); p.piece(blob([[x - 0.4 * s, y + 1.75], [x - 0.42 * s, y + 2.4], [x, y + 2.75], [x + 0.4 * s, y + 2.45], [x + 0.3 * s, y + 2.05], [x + 0.28 * s, y + 1.7]]), { tone: Math.min(1, t * 1.4), dir: 110, puff: 0.25, edge: 0.06 }); p.piece(blob([[x + 0.1, y + 2.4], [x + 0.36, y + 2.32], [x + 0.46, y + 2.12], [x + 0.34, y + 1.85], [x + 0.1, y + 1.85]]), { tone: 1, dir: 20, puff: 0.08, edge: 0.04 }); p.cut(oval(x + 0.28, y + 2.2, 0.035), { tone: 0 }); }
-    }), { from: 'right', shift: 4.2 }));
-    // the cell, cut open
-    f.push(put(-6.0, [-14, 0, 11.4, 9.4], p => {
-      boards(p, -14, 1.3, 11.3, 7.0, { n: 11, tone: 0.42, r: seeded(19) });
-      p.g.save(); p.g.clip(poly([[-8.9, 7.0], [-7.3, 7.0], [-3.4, 1.3], [-6.6, 1.3]])); const q = seeded(4); for (let i = 0; i < 11; i++) p.cut(rect(-14, 1.3 + i * 7 / 11, 11.3, 7 / 11 - 0.03), { tone: 0.78 + q() * 0.14, dir: (q() - 0.5) * 3 }); p.g.restore();
-      p.piece(rect(-14, 0, 11.3, 1.34), { tone: 0.6, dir: 0, edge: 0.05 });
-      icon(p, -5.5, 4.0, 2.1, 2.9); icon(p, -3.25, 4.9, 0.9, 1.2, { child: false }); icon(p, -6.55, 4.9, 0.9, 1.2, { child: false });
-      window_(p, -9.5, 3.7, 1.8, 2.7, { night: false, panes: [2, 3] });
-    }, { from: 'left' }));
-    f.push(put(-5.8, [-5.4, 3.6, 2, 4], p => hangingLamp(p, -4.4, 4.05, 7.2), { from: 'left', self: 0.6, spot: '#ffc766', spotK: 0.8 }));
-    f.push(put(-4.9, [-6.2, 1.2, 4, 3.4], p => sofa(p, -5.5, 1.3, 2.7, { tone: 0.34, h: 1.45 }), { from: 'left' }));
-    f.push(put(-4.7, [-9.6, 1.2, 4.4, 2.8], p => { for (const x of [-8.5, -7.45, -6.4]) chair(p, x, 1.32, 1.06); }, { from: 'left' }));
-    // the portico
-    f.push(put(-5.0, [-3.2, 0, 9, 10.4], p => {
-      boards(p, -2.6, 1.3, 6.9, 5.6, { n: 9, vertical: true, dir: 90, tone: 0.34, r: seeded(5) }); icon(p, 2.3, 4.0, 1.3, 1.75);
-      p.piece(poly([[-3.1, 6.9], [-2.3, 9.0], [4.2, 9.0], [5.3, 6.9]]), { tone: 0.5, dir: 78, puff: 0.2, edge: 0.06 }); p.piece(rect(-3.1, 6.65, 8.5, 0.36), { tone: 0.95, dir: 0, puff: 0.12, edge: 0.05 }); for (let i = 0; i < 16; i++) p.piece(poly([[-3.0 + i * 0.52, 6.66], [-2.5 + i * 0.52, 6.66], [-2.75 + i * 0.52, 6.2]]), { tone: 0.95, dir: 90, edge: 0.035 });
-      p.piece(rect(-2.6, 0, 7.0, 1.36), { tone: 0.6, dir: 0, puff: 0.12, edge: 0.06 });
-    }, { from: 'up' }));
-    f.push(put(-4.7, [0, 1.2, 5, 5.7], p => { for (const x of [0.4, 4.05]) { p.piece(rect(x, 1.3, 0.34, 5.4), { tone: 0.9, dir: 90, puff: 0.14, edge: 0.05 }); for (const y of [2.6, 4.6, 5.9]) p.piece(oval(x + 0.17, y, 0.29, 0.18), { tone: 1, dir: 0, puff: 0.1, edge: 0.04 }); } }, { from: 'up' }));
-    f.push(put(-4.35, [-2.6, 1.2, 4, 3.8], p => invalid(p, -0.3, 1.3, 'back'), { from: 'up' }), put(-3.75, [-2.4, 1.2, 5.4, 2.4], p => invalid(p, -0.3, 1.3, 'front'), { from: 'up' }));
-    // the roof of the house, the end of the wall between the two, the floor they share, the steps
-    f.push(put(-3.7, [-14, 1.2, 12.4, 9.6], p => { p.piece(poly([[-14, 7.45], [-14, 10.6], [-3.6, 10.6], [-1.9, 7.45]]), { tone: 0.42, dir: 80, puff: 0.2, edge: 0.06 }); for (let j = 0; j < 4; j++) p.line(open([[-14, 8.1 + j * 0.62], [-2.3 - j * 0.34, 8.1 + j * 0.62]]), 0.05); p.piece(rect(-14, 7.1, 12.1, 0.42), { tone: 0.9, dir: 0, puff: 0.12, edge: 0.05 }); p.piece(rect(-2.62, 1.3, 0.38, 5.9), { tone: 0.85, dir: 90, puff: 0.14, edge: 0.05 }); }, { from: 'left' }));
-    f.push(put(-2.7, [-14, 0, 17.2, 1.4], p => { p.piece(rect(-14, 0, 17.1, 1.36), { tone: 0.66, dir: 0, puff: 0.12, edge: 0.06 }); for (let i = 0; i < 13; i++) p.line(open([[-13.2 + i * 1.3, 0], [-13.2 + i * 1.3, 1.3]]), 0.05); }, { from: 'down' }));
-    f.push(put(-2.6, [2.6, 0, 2.8, 1.3], p => { for (let i = 0; i < 3; i++) p.piece(rect(2.8, 0, 2.3 - i * 0.7, 0.42 * (i + 1)), { tone: 0.9, dir: 0, puff: 0.07, edge: 0.05 }); }, { from: 'down' }));
-    return { flats: f, floor: FL.road(12) };
-  }
   /* The elder's cell from its other side, facing "one huge ancient ikon of the Virgin" with the lamp before it (II.2) */
   function ikonwall({ night = false } = {}) {
     const f = [];
@@ -80,8 +47,8 @@
     f.push(put(-6.0, [-1.2, 3.2, 2.4, 7], p => hangingLamp(p, 0, 3.75, 9.6), { self: 0.6, spot: '#ffc766', spotK: 0.8 }));
     f.push(put(-5.9, [night ? 3.8 : 4.4, 3.4, 4, 2.6], p => pot(p, night ? 5.7 : 6.3, 3.72, 1.1, seeded(3)), {}));
     if (night) { // the bedroom, "very small, so that there was scarcely room for the four of them … to sit round Father Zossima on chairs brought from the sitting-room" (VI.1)
-      f.push(put(-5.7, [-11.6, 0, 4.4, 3], p => bed(p, -11.3, 0, 3.7, { tone: 0.8 }), { from: 'left' }));
-      f.push(put(-5.3, [-8.4, 0, 2.8, 5], p => { table(p, -7.0, 0, 1.7, 2.1, { tone: 0.6 }); candlestick(p, -7.4, 2.15, 1.1); p.piece(poly([[-7.0, 2.15], [-6.3, 2.15], [-6.35, 2.45], [-6.95, 2.45]]), { tone: 0.35, dir: 0, edge: 0.05 }); }, { from: 'left' }), flames([[-7.4, 3.27, 1.2]], -5.25));
+      f.push(put(-5.7, [-9.5, 0, 4.4, 3], p => bed(p, -9.2, 0, 3.7, { tone: 0.8 }), { from: 'left' }));
+      f.push(put(-6.0, [-10.6, 0, 2.8, 5], p => { table(p, -9.2, 0, 1.7, 2.1, { tone: 0.6 }); candlestick(p, -9.6, 2.15, 1.1); p.piece(poly([[-9.2, 2.15], [-8.5, 2.15], [-8.55, 2.45], [-9.15, 2.45]]), { tone: 0.35, dir: 0, edge: 0.05 }); }, { from: 'left' }), flames([[-9.6, 3.27, 1.2]], -5.95));
       f.push(put(-5.2, [-5.4, 0, 12, 3], p => { for (const x of [-4.5, -2.75, 3.0, 4.75]) chair(p, x, 0.02, 1.08); }, { from: 'down' }));
       f.push(put(-4.2, [-1.4, 0, 3, 3.6], p => armchair(p, 0.1, 0, 1.08, 1, 0.5), { from: 'down' }));
     } else {
@@ -115,7 +82,7 @@
     return { flats: f, floor: FL.road(14) };
   }
   /* "a tumble-down green summer-house ... Its walls were of lattice-work ... a green wooden table fixed in the ground" (III.3) */
-  function summerhouse() {
+  function summerhouse({ at = 2.1, table = at, lane = true } = {}) { // at, table: where they stand; further to the left, only its end is seen and the stage is free. lane: with the hurdle to the lane
     const f = [skyFlat('dusk', { seed: 71 })];
     f.push(put(-9.6, [-14, 0, 28, 10], p => { const r = seeded(13); house(p, 5.0, 6.6, 4.6, { cols: 3, rows: 1, roof: 2.6, tone: 0.45, r }); tree(p, -9.4, 9.0, { lean: 0.5, leaves: 3, r }); tree(p, -3.2, 8.0, { lean: -0.3, leaves: 3, r }); tree(p, 2.4, 8.6, { lean: 0.3, leaves: 3, r }); }, { self: 0.15, from: 'left' }));
     f.push(put(-7.8, [-14, 0, 28, 4], p => { fence(p, -14, 14, 2.9, { tone: 0.4, r: seeded(2) }); const r = seeded(40); for (const x of [-10, -6.8, 7.4, 10.4]) bush(p, x, 3.6, 2.6, r, { tone: 0.5, berries: 14 }); }, { from: 'right', self: 0.08 }));
@@ -124,20 +91,58 @@
       for (const x of [-5.45, -1.85, 1.6, 5.1]) p.piece(poly([[x, 0], [x + 0.34, 0], [x + 0.38, 6.1], [x + 0.04, 6.1]]), { tone: 0.6, dir: 90, puff: 0.12, edge: 0.05 });
       p.piece(poly([[-6.6, 5.75], [-4.4, 8.5], [0.2, 9.7], [4.3, 8.3], [6.5, 5.55], [6.4, 5.25], [-6.5, 5.45]]), { tone: 0.42, dir: 80, puff: 0.35, edge: 0.07 });
       const r = seeded(4); for (let j = 0; j < 4; j++) for (let i = 0; i < 17 - j * 3; i++) { const x = -6.0 + j * 1.05 + i * 0.72, y = 6.0 + j * 0.82; if (r() > 0.12) p.piece(rect(x, y, 0.68, 0.86), { tone: 0.28 + r() * 0.34, dir: 86 + r() * 8, edge: 0.05 }); else p.hole(rect(x + 0.1, y + 0.1, 0.42, 0.5)); }
-    }, { from: 'up', shift: 2.1 }));
-    f.push(put(-4.4, [-4.8, 0, 9.6, 1.5], p => { for (const [a, b] of [[-4.4, 2.6], [1.9, 2.6]]) { p.piece(rect(a, 0.92, b, 0.24), { tone: 0.8, dir: 0, puff: 0.07, edge: 0.05 }); for (const x of [a + 0.25, a + b - 0.45]) p.piece(rect(x, 0, 0.2, 0.95), { tone: 0.6, dir: 90, edge: 0.04 }); } }, { from: 'down', shift: 2.1 }));
-    f.push(put(-3.0, [-1.4, 0, 3.4, 4], p => { p.piece(rect(0.05, 0, 0.4, 1.9), { tone: 0.55, dir: 90, puff: 0.12, edge: 0.05 }); p.piece(rect(-1.0, 1.85, 2.5, 0.24), { tone: 0.85, dir: 0, puff: 0.07, edge: 0.05 }); bottle(p, 0.75, 2.1, 1.35, 0.55); p.cut(rect(0.55, 2.16, 0.4, 0.42), { tone: 0.12, dir: 0 }); }, { from: 'down', shift: 2.1 }));
-    f.push(put(-4.0, [-7.6, 0, 3.4, 4], p => { // the hurdle between the lane and the garden, seen along its length, and the log Dmitri stands on
+    }, { from: 'up', shift: at }));
+    f.push(put(-4.4, [-4.8, 0, 9.6, 1.5], p => { for (const [a, b] of [[-4.4, 2.6], [1.9, 2.6]]) { p.piece(rect(a, 0.92, b, 0.24), { tone: 0.8, dir: 0, puff: 0.07, edge: 0.05 }); for (const x of [a + 0.25, a + b - 0.45]) p.piece(rect(x, 0, 0.2, 0.95), { tone: 0.6, dir: 90, edge: 0.04 }); } }, { from: 'down', shift: at }));
+    f.push(put(-3.0, [-1.4, 0, 3.4, 4], p => { p.piece(rect(0.05, 0, 0.4, 1.9), { tone: 0.55, dir: 90, puff: 0.12, edge: 0.05 }); p.piece(rect(-1.0, 1.85, 2.5, 0.24), { tone: 0.85, dir: 0, puff: 0.07, edge: 0.05 }); bottle(p, 0.75, 2.1, 1.35, 0.55); p.cut(rect(0.55, 2.16, 0.4, 0.42), { tone: 0.12, dir: 0 }); }, { from: 'down', shift: table }));
+    if (lane) f.push(put(-4.0, [-7.6, 0, 3.4, 4], p => { // the hurdle between the lane and the garden, seen along its length, and the log Dmitri stands on
       const q = [[-7.1, 0], [-7.0, 3.3], [-6.0, 2.75], [-6.05, 0]]; p.piece(poly(q), { tone: 0.3, dir: 0, edge: 0.05 }); for (let j = 0; j < 9; j++) for (let i = 0; i < 3; i++) { const u = i / 3, v = (j + 0.2) / 9, w = 1 / 3, h0 = 3.3 - 0.55 * u, h1 = 3.3 - 0.55 * (u + w); p.piece(blob([[-7.1 + u, v * h0], [-7.1 + u + w / 2, v * h0 + ((i + j) % 2 ? 0.16 : -0.02)], [-7.1 + u + w, v * h1], [-7.1 + u + w, v * h1 + 0.24], [-7.1 + u + w / 2, v * h0 + 0.24 + ((i + j) % 2 ? 0.16 : -0.02)], [-7.1 + u, v * h0 + 0.26]]), { tone: 0.75, dir: 0, puff: 0.06, edge: 0.04 }); }
       for (const [x, h] of [[-7.15, 3.7], [-6.05, 3.05]]) p.piece(poly([[x - 0.09, 0], [x + 0.09, 0], [x + 0.07, h], [x, h + 0.16], [x - 0.07, h]]), { tone: 0.95, dir: 90, puff: 0.06, edge: 0.05 });
       p.piece(blob([[-5.75, 0.0, 1], [-5.8, 0.62], [-4.6, 0.66], [-4.55, 0.0, 1]]), { tone: 0.7, dir: 0, puff: 0.2, edge: 0.05 }); p.piece(oval(-4.62, 0.32, 0.14, 0.32), { tone: 1, dir: 20, edge: 0.05 });
     }, { from: 'left' }));
-    f.push(put(-1.2, [-12, -0.5, 24, 3.4], p => { const r = seeded(3); for (const [x, w, h] of [[-8.6, 5, 2.6], [8.6, 5, 2.4], [-5.4, 2.4, 1.0], [5.6, 2.4, 0.9]]) bush(p, x, w, h, r, { tone: 0.36, n: 90, berries: 10 }); }, { from: 'down' }));
+    f.push(put(-1.2, [-12, -0.5, 24, 3.4], p => { const r = seeded(3); for (const [x, w, h] of lane ? [[-8.6, 5, 2.6], [8.6, 5, 2.4], [-5.4, 2.4, 1.0], [5.6, 2.4, 0.9]] : [[-9.2, 4, 2.0], [9.4, 4, 2.0]]) bush(p, x, w, h, r, { tone: 0.36, n: 90, berries: 10 }); }, { from: 'down' }));
     return { flats: f, floor: FL.grass(31) };
   }
   /* Fyodor's drawing-room: white furniture "upholstered in old, red, silky material", mirrors "in elaborate white and gilt frames",
      white paper "torn in many places", a prince, a bishop (III.6). `side` turns to the corner with the ikons and their lamp. */
-  function dining({ state = 'dinner', night = true, side = false } = {}) {
+  /* What Grigory tells at table: "He refused to deny his faith, and was tortured, flayed alive, and died, praising and glorifying Christ" (III.7) */
+  function flayed(f) {
+    const X = -3.75, Y = 5.2, q = l => l.map(([a, b, c]) => [X + a, Y + b, c]), S = [1.6, 2.26];
+    f.push(card(X, Y, 3.2, 3.0, 'flay', (p, x, y, w, h) => {
+      const L = (l, k, tone = 0, dir) => p.line(open(q(l)), k, tone, dir), B = (l, o) => p.piece(blob(q(l)), o), skin = { tone: 1, edge: 0.04 };
+      p.piece(rect(x, y, w, h), { tone: 0.93, dir: 0, edge: 0.04 });
+      B([[0, 0.62, 1], [0.5, 0.94], [1.1, 0.7], [1.9, 0.66], [2.6, 1.0], [3.2, 0.74, 1], [3.2, 0.2, 1], [0, 0.2, 1]], { tone: 0.62, dir: 14, edge: 0.035 }); p.piece(poly(q([[0, 0], [3.2, 0], [3.2, 0.44], [0, 0.38]])), { tone: 0.24, dir: 3, edge: 0.035 });
+      /* the post, and a rope round his wrists */
+      p.piece(rect(x + 1.47, y + 0.3, 0.26, 2.6), { tone: 0.4, dir: 90, puff: 0.05, edge: 0.04 });
+      for (const m of [-1, 1]) { const a = [[1.6 + 0.3 * m, 1.98], [1.6 + 0.46 * m, 2.34], [1.6 + 0.12 * m, 2.7]]; L(a, 0.25); L(a, 0.17, 1, 80); B([[1.6 + 0.02 * m, 2.68], [1.6 + 0.17 * m, 2.7], [1.6 + 0.18 * m, 2.82], [1.6 + 0.06 * m, 2.92]], skin); }
+      p.piece(rect(x + 1.4, y + 2.6, 0.4, 0.11), { tone: 0.1, dir: 0, edge: 0.02 }); L([[1.42, 2.65], [1.78, 2.67]], 0.02, 1);
+      /* his trousers and boots; his cap lies on the ground */
+      B([[1.34, 1.26], [1.86, 1.26], [1.88, 0.8], [1.82, 0.42], [1.65, 0.42], [1.61, 0.94], [1.57, 0.42], [1.4, 0.42], [1.32, 0.8]], { tone: 0.3, dir: 88, puff: 0.06, edge: 0.04 });
+      for (const m of [-1, 1]) B([[1.6 + 0.03 * m, 0.46], [1.6 + 0.24 * m, 0.48], [1.6 + 0.26 * m, 0.3], [1.6 + 0.36 * m, 0.2, 1], [1.6 + 0.02 * m, 0.2, 1]], { tone: 0.04, edge: 0.03 });
+      p.piece(oval(x + 1.02, y + 0.26, 0.19, 0.09, 0.15), { tone: 0.05, edge: 0.03 }); L([[0.84, 0.22], [1.04, 0.2], [1.2, 0.27]], 0.035, 1);
+      B([[1.34, 1.24], [1.27, 1.6], [1.24, 1.96], [1.4, 2.06], [1.6, 2.02], [1.8, 2.06], [1.96, 1.96], [1.93, 1.6], [1.86, 1.24]], { ...skin, puff: 0.08 });
+      /* his face, turned up to heaven, and his mouth open */
+      p.g.save(); p.g.translate(x + S[0], y + S[1]); p.g.rotate(0.62); const H = l => blob(l);
+      p.piece(H([[-0.17, -0.2], [-0.24, 0.02], [-0.16, 0.22], [0.04, 0.26], [0.17, 0.18], [0.17, 0.08], [0.3, 0.0, 1], [0.19, -0.05], [0.2, -0.12, 1], [0.13, -0.14, 1], [0.19, -0.19, 1], [0.1, -0.28], [-0.04, -0.26]]), skin); p.piece(H([[-0.14, -0.22], [-0.28, 0.0], [-0.2, 0.26], [0.04, 0.31], [0.15, 0.22, 1], [-0.02, 0.18], [-0.07, 0.04], [-0.05, -0.08], [-0.12, -0.12]]), { tone: 0.05, dir: 60, edge: 0.02 }); p.piece(H([[0.23, -0.04], [0.1, -0.03], [0.03, -0.14], [0.13, -0.1]]), { tone: 0.03, edge: 0.02 }); p.line(blob([[0.05, 0.1], [0.12, 0.11]], true), 0.045); p.g.restore();
+      /* two men without faces */
+      const D = { tone: 0.03, edge: 0.05 };
+      B([[0.26, 0.24, 1], [0.34, 1.1], [0.36, 1.68], [0.52, 1.88], [0.72, 1.82], [0.82, 1.3], [0.92, 0.24, 1]], D); p.piece(oval(x + 0.66, y + 2.06, 0.16, 0.19, -0.2), D); L([[0.62, 1.74], [0.9, 1.5], [1.08, 1.64]], 0.15); L([[1.04, 1.6], [1.31, 1.92]], 0.1); L([[1.07, 1.63], [1.3, 1.9]], 0.05, 1);
+      B([[2.98, 0.24, 1], [3.0, 1.0], [2.92, 1.5], [2.66, 1.72], [2.46, 1.56], [2.56, 1.0], [2.44, 0.24, 1]], D); p.piece(oval(x + 2.44, y + 1.86, 0.19, 0.16, 0.5), D);
+      /* the skin, pulled down from his shoulders like a shirt; one of them drags at it */
+      for (const [a, b, c, d] of [[1.3, 1.45, 0.66, -0.2], [1.43, 1.57, 0.8, -0.04], [1.56, 1.7, 0.62, 0.04]]) p.piece(blob(q([[a, 1.28], [b, 1.28], [b + d * 0.5, 0.98], [b + d + 0.02, c], [a + d - 0.01, c + 0.05, 1], [a + d * 0.5, 0.99]])), { tone: 0.96, dir: 86, puff: 0.03, edge: 0.04 });
+      B([[1.9, 1.78, 1], [1.96, 1.56], [2.16, 1.36], [2.36, 1.3], [2.38, 1.12], [2.1, 1.1], [1.84, 1.2, 1]], { tone: 0.97, dir: 40, puff: 0.05, edge: 0.045 }); L([[2.02, 1.44], [2.2, 1.24]], 0.03); L([[1.98, 1.26], [2.2, 1.18]], 0.03); L([[2.72, 1.54], [2.6, 1.24], [2.34, 1.2]], 0.15);
+    }, -2.6));
+    f.push(put(-2.58, [X, Y, 3.2, 3.0], p => {
+      const { spread, bead, paint } = KT.BLOOD, r = seeded(37), L = (l, k, tone = 1) => p.line(open(q(l)), k, tone), B = (l, o) => p.piece(blob(q(l)), { tone: 1, dir: 0, edge: 0.03, ...o });
+      for (const m of [-1, 1]) { const M = l => l.map(([a, b, c]) => [1.6 + a * m, b, c]);
+        B(M([[0.24, 1.88], [0.38, 1.96], [0.5, 2.28], [0.4, 2.36], [0.28, 2.08]]), { tone: 0.72, dir: 90 - 24 * m, puff: 0.06 }); B(M([[0.01, 1.98], [0.2, 2.03], [0.34, 1.94], [0.3, 1.74], [0.14, 1.66], [0.01, 1.7]]), { tone: 0.7, dir: 24 * m, puff: 0.07 });
+        for (const [a, b] of [[1.68, 0.31], [1.57, 0.3], [1.46, 0.28]]) B(M([[0.1, a - 0.02], [b, a + 0.05], [b, a - 0.05], [0.1, a - 0.11]]), { tone: 0.8, dir: 30 * m, puff: 0.03 }); B(M([[0.12, 1.4], [0.27, 1.42], [0.26, 1.22], [0.12, 1.22]]), { tone: 0.62, dir: 90, puff: 0.04 });
+        for (const y of [1.6, 1.48, 1.36, 1.24]) B(M([[0.01, y], [0.11, y], [0.11, y - 0.09], [0.01, y - 0.09]]), { tone: 0.85, dir: 0, puff: 0.03, edge: 0.025 }); }
+      paint(p, r, [[q([[1.4, 1.26], [1.33, 1.02], [1.24, 0.76]]), 0.07], [q([[1.62, 1.26], [1.64, 1.0], [1.68, 0.74]]), 0.06], [q([[1.9, 1.74], [2.0, 1.52], [2.18, 1.35], [2.34, 1.29]]), 0.07]]); p.piece(blob(spread(r, q([[1.62, 0.2]])[0], [0.72, 0.12], { rough: 1.2, n: 26 })), { tone: 1, dir: 0 });
+      for (const [a, b, k] of [[1.24, 0.58, 0.05], [1.72, 0.54, 0.045], [2.1, 0.98, 0.05], [2.16, 0.78, 0.04]]) bead(p, X + a, Y + b, k); L([[1.2, 1.78], [1.3, 1.9]], 0.055);
+    }, { id: 'flayR', from: 'up', ...KT.BLOOD.INK }));
+    f.push(put(-2.56, [X + S[0] - 0.9, Y + S[1] - 0.9, 1.8, 1.8], p => { const [a, b] = [X + S[0], Y + S[1]]; p.line(oval(a, b, 0.46), 0.05, 1); for (let i = 0; i <= 14; i++) { const u = -0.35 + i / 14 * 3.84, k = i % 2 ? 0.66 : 0.8; p.line(open([[a + Math.cos(u) * 0.53, b + Math.sin(u) * 0.53], [a + Math.cos(u) * k, b + Math.sin(u) * k]]), 0.05, 1); } }, { id: 'flayS', from: 'up', spot: '#d8920f', spotK: 1, self: 0.6, grows: true })); // "they ought to make a saint of a soldier like that"
+  }
+  function dining({ state = 'dinner', night = true, side = false, tale = false } = {}) {
     const f = [], r = seeded(17), doors = state === 'doors';
     f.push(put(-6.8, FULL, p => {
       p.piece(rect(-13, 0, 26, 12.4), { tone: 0.92, dir: 90 }); for (let i = 0; i < 21; i++) p.line(open([[-13 + i * 1.3, 1.5], [-13 + i * 1.3, 12.4]]), 0.03);
@@ -169,7 +174,7 @@
       f.push(put(-3.3, [X - cw / 2 - 0.5, 0, cw + 1, 4.8], p => {
         table(p, X, 0, cw, 2.05, { tone: 1 }); const y = 2.12;
         if (state === 'coffee') { { const z = X + 1.6; p.piece(blob([[z + 0.5, y, 1], [z + 0.3, y + 0.5], [z + 0.52, y + 0.95], [z + 0.98, y + 0.95], [z + 1.2, y + 0.5], [z + 1.0, y, 1]]), { tone: 0.6, dir: 0, puff: 0.25, edge: 0.05 }); p.piece(oval(z + 0.75, y + 1.02, 0.12, 0.09), { tone: 1, edge: 0.04 }); p.line(open([[z + 0.36, y + 0.4], [z + 0.02, y + 0.6], [z - 0.08, y + 0.9]]), 0.1, 1, 0); p.line(open([[z + 1.1, y + 0.75], [z + 1.45, y + 0.62], [z + 1.16, y + 0.3]]), 0.07, 1, 0); } cup(p, X - 0.35, y); for (const [a, k] of [[-1.7, 0.1], [-1.2, -0.1]]) p.piece(poly([[X + a - 0.5, y], [X + a + 0.4, y], [X + a + 0.4 + k, y + 0.16], [X + a - 0.4 + k, y + 0.18]]), { tone: 1, dir: 0, edge: 0.04 }); plate(p, X - 2.55, y, 0.42); }
-        else { if (state !== 'brandy') bottle(p, X - 0.35, y, 1.5, 0.5); for (const d of [-1.5, 0.45, 1.5]) cup(p, X + d, y); p.piece(blob([[X + 0.85, y, 1], [X + 0.8, y + 0.4], [X + 1.05, y + 0.52], [X + 1.3, y + 0.4], [X + 1.25, y, 1]]), { tone: 0.3, dir: 0, puff: 0.1, edge: 0.04 }); candlestick(p, X - 1.0, y, 1.15); if (!side) candlestick(p, X + 2.1, y, 1.15); }
+        else { if (state !== 'brandy') bottle(p, X - 2.05, y, 1.5, 0.5); for (const d of [-1.5, 0.45, 1.5]) cup(p, X + d, y); p.piece(blob([[X + 0.85, y, 1], [X + 0.8, y + 0.4], [X + 1.05, y + 0.52], [X + 1.3, y + 0.4], [X + 1.25, y, 1]]), { tone: 0.3, dir: 0, puff: 0.1, edge: 0.04 }); candlestick(p, X - 1.0, y, 1.15); if (!side) candlestick(p, X + 2.1, y, 1.15); }
       }, { from: 'down' }));
       if (state === 'brandy') f.push(put(-3.28, [X - 0.9, 2, 1.2, 1.9], p => bottle(p, X - 0.35, 2.12, 1.5, 0.5), { from: 'down', id: 'brandy' }));
       if (state === 'coffee') {
@@ -182,6 +187,7 @@
       }
       if (state !== 'coffee' && night) f.push(flames(side ? [[X - 1.0, 3.29, 1.1]] : [[X - 1.0, 3.29, 1.1], [X + 2.1, 3.29, 1.1]], -3.25));
     }
+    if (tale) flayed(f);
     f.push(beamTop(9.0, 0.7));
     return { flats: f, floor: FL.wood(47, 0.6) };
   }
@@ -252,7 +258,7 @@
       branch(p, [[2.6, 5.4], [0.8, 6.3], [-1.2, 6.5], [-3.0, 7.0]], 0.34, 0.1, { tone: 0.55, dir: 4 }); branch(p, [[2.6, 5.4], [4.4, 6.3], [6.4, 6.5], [8.0, 7.0]], 0.34, 0.1, { tone: 0.55, dir: 176 }); for (const [x, y, m] of [[-3.0, 7.0, -1], [8.0, 7.0, 1]]) for (const a of [-0.5, -0.1, 0.3, 0.7]) branch(p, [[x, y], [x + m * 0.6 * Math.cos(a), y + 0.6 * Math.sin(a)]], 0.06, 0.02, { tone: 0.5 });
       for (let i = 0; i < 190; i++) { const a = r() * 6.28, d = Math.sqrt(r()); leaf(p, 2.5 + Math.cos(a) * d * 4.6, 9.6 + Math.sin(a) * d * 2.0, 0.42 + r() * 0.25, r() * 6.28, { tone: 0.3 + r() * 0.55 }); }
     }, { from: 'up' }));
-    f.push(put(-4.0, [3.4, 0, 3.4, 1.4], p => { p.piece(rect(3.7, 0.72, 2.7, 0.24), { tone: 0.8, dir: 0, puff: 0.08, edge: 0.05 }); for (const x of [3.95, 6.0]) p.piece(rect(x, 0, 0.2, 0.75), { tone: 0.6, dir: 90, edge: 0.04 }); }, { from: 'down' }));
+    f.push(put(-4.0, [1.7, 0, 5.1, 1.4], p => { p.piece(rect(2.0, 0.72, 4.4, 0.24), { tone: 0.8, dir: 0, puff: 0.08, edge: 0.05 }); for (const x of [2.25, 4.1, 6.0]) p.piece(rect(x, 0, 0.2, 0.75), { tone: 0.6, dir: 90, edge: 0.04 }); }, { from: 'down' }));
     f.push(put(-5.2, [5.4, 0, 4, 3.4], p => imp(p, 7.6, 0, 1.05, -1), { id: 'imp1', self: 0.35, from: 'down' }), put(-4.9, [-0.2, 0, 4, 3.4], p => imp(p, 1.8, 0, 1.0, 1), { id: 'imp2', self: 0.35, from: 'down' }), put(-1.9, [-1.4, -0.6, 3.4, 3.0], p => imp(p, 0.3, -0.5, 0.95, 1), { id: 'imp3', self: 0.35, from: 'down' }));
     return { flats: f, floor: FL.grass(45) };
   }
@@ -267,7 +273,9 @@
     f.push(put(-4.7, [-2.8, 0, 6, 2.4], p => { for (const x of [-2.1, -0.6, 0.9, 2.3]) p.piece(rect(x, 0.1, 0.17, 1.6), { tone: 0.75, dir: 90, edge: 0.04 }); p.piece(rect(-2.4, 1.6, 5.2, 0.2), { tone: 0.95, dir: 0, edge: 0.05 }); p.piece(rect(-2.2, 0.85, 4.8, 0.12), { tone: 0.8, dir: 0, edge: 0.04 }); }, { from: 'down' }));
     f.push({ p: (() => { const p = new Plate(-2.5, 0, 5.4, 2.2, 90); for (let i = 0; i < 13; i++) p.piece(rect(-2.4 + i * 0.4, 0.04, 0.38, 2.1), { tone: 0.72 + (i % 3) * 0.12, dir: 90, puff: 0.05, edge: 0.045 }); return p; })(), z: -4.7, floor: 0.24, from: 'down' });
     f.push(put(-2.48, [-2.6, 0, 5.8, 0.6], p => { p.piece(poly([[-2.4, 0.03], [2.8, 0.03], [2.8, 0.26], [-2.4, 0.26]]), { tone: 0.85, dir: 0, edge: 0.05 }); }, { from: 'down' }));
-    for (let i = 1; i < 8; i++) f.push(put(-3.0 + i * 0.01, [-0.4, -0.4, 0.8, 0.8], p => p.piece(blob([[-0.2, -0.1], [-0.1, 0.16], [0.14, 0.2], [0.24, -0.06], [0.04, -0.2]]), { tone: 1, dir: 30, puff: 0.12, edge: 0.05 }), { id: 's' + i, self: 0.4, from: 'down' }));
+    for (let i = 1; i < 8; i++) f.push(put(-3.0 + i * 0.01, [-0.4, -0.4, 0.8, 0.8], p => p.piece(blob([[-0.17, -0.08], [-0.09, 0.13], [0.12, 0.16], [0.2, -0.05], [0.03, -0.16]]), { tone: 0.5, dir: 30, puff: 0.12, edge: 0.05 }), { id: 's' + i, self: 0.1, from: 'down' }));
+    { const { drops, bead, INK } = KT.BLOOD; f.push(drops('bdrops', [[5.95, -4.35, 0.2], [6.2, -4.05, 0.15], [5.7, -3.95, 0.17], [6.05, -3.5, 0.13]], 61)); // from Alyosha's finger
+      for (let i = 1; i < 4; i++) f.push(put(-4.35 + i * 0.01, [-0.2, -0.3, 0.4, 0.6], p => bead(p, 0, 0, 0.085), { id: 'bd' + i, from: 'down', ...INK })); }
     f.push(put(-1.0, [-12, -0.4, 24, 1.4], p => { const r = seeded(6); for (let i = 0; i < 34; i++) { const x = -12 + r() * 24; if (x > -2.4 && x < 2.6) continue; for (let k = 0; k < 7; k++) { const h = 0.3 + r() * 0.36, b = (r() - 0.5) * 0.5; p.line(open([[x + k * 0.05, -0.12], [x + k * 0.05 + b * 0.3, -0.12 + h * 0.6], [x + k * 0.05 + b, -0.12 + h]]), 0.045, 0.5 + r() * 0.4, 90); } } }, { from: 'down' }));
     return { flats: f, floor: FL.road(27) };
   }
@@ -281,7 +289,7 @@
       const r = seeded(16); for (let x = -13; x < 13; x += 1.05) p.piece(rect(x, 0, 0.17, 2.5 + r() * 0.6), { tone: 0.7, dir: 90, puff: 0.05, edge: 0.04 }); for (let y = 0.25; y < 2.4; y += 0.24) p.line(open(Array.from({ length: 27 }, (_, i) => [-13 + i, y + Math.sin(i * 3.14 + (y * 13 % 2 > 1 ? 1.57 : 0)) * 0.07 + (r() - 0.5) * 0.08])), 0.13, 0.55 + r() * 0.3, 0);
     }, { from: 'right' }));
     f.push(put(-4.4, [0.6, 0, 7.4, 3.2], p => { p.piece(blob([[1.1, 0, 1], [0.95, 0.8, 1], [1.5, 1.75, 1], [2.3, 2.5, 1], [3.9, 2.95, 1], [5.3, 2.5, 1], [6.3, 1.5, 1], [6.95, 0.9, 1], [6.9, 0, 1]]), { tone: snow ? 0.95 : 0.5, dir: 24, puff: 0.4, edge: 0.09 }); p.piece(poly([[1.55, 1.75], [2.35, 2.5], [3.9, 2.93], [4.6, 2.0], [2.9, 1.5]]), { tone: snow ? 1 : 0.85, dir: 8, puff: 0.2, edge: 0.05 }); p.piece(poly([[4.6, 2.0], [3.9, 2.93], [5.3, 2.48], [6.25, 1.5], [5.7, 1.1]]), { tone: snow ? 0.95 : 0.62, dir: 60, puff: 0.2, edge: 0.05 }); p.piece(poly([[1.0, 0.8], [1.5, 1.72], [2.9, 1.5], [2.6, 0.05], [1.15, 0.02]]), { tone: 0.38, dir: 100, puff: 0.15, edge: 0.05 }); for (const l of [[[3.4, 1.5], [3.7, 0.9], [3.5, 0.3]], [[5.0, 1.7], [4.9, 1.0], [5.3, 0.5]]]) p.line(open(l), 0.06); if (snow) p.piece(blob([[1.6, 1.8], [3.1, 2.7], [4.9, 2.6], [6.3, 1.7], [5.2, 2.0], [3.6, 2.1]]), { tone: 1, dir: 0, puff: 0.2, edge: 0.05 }); }, { from: 'down' }));
-    const note = (id, x) => put(-1.9, [x - 0.8, 0, 1.6, 1.0], p => { p.piece(blob([[x - 0.6, 0.06, 1], [x - 0.5, 0.42, 1], [x - 0.12, 0.3, 1], [x + 0.16, 0.6, 1], [x + 0.62, 0.34, 1], [x + 0.52, 0.05, 1], [x, 0.12, 1]]), { tone: 1, dir: 30, puff: 0.1, edge: 0.05 }); p.line(oval(x + 0.05, 0.27, 0.12, 0.08), 0.04); p.line(open([[x - 0.4, 0.2], [x - 0.18, 0.18]]), 0.04); }, { id, self: 0.55, spot: '#f2a8bd', spotK: 0.7, from: 'down' });
+    const note = (id, x) => put(-2.62, [x - 0.36, -0.04, 0.72, 0.62], p => { const at = q => q.map(([a, b, c]) => [x + a * 0.0125, 0.52 + b * 0.0125, c]); p.piece(blob(at([[-16, -10, 1], [-19, -26, 1], [-8, -30], [-4, -40, 1], [9, -34, 1], [18, -30], [16, -14, 1], [6, -6, 1], [-6, -8]])), { tone: 1, dir: 30, puff: 0.07, edge: 0.03 }); for (const l of [[[-10, -14], [-2, -24], [6, -30]], [[4, -12], [6, -22], [13, -24]], [[-14, -24], [-6, -20]]]) p.line(open(at(l)), 0.022); }, { id, self: 0.55, spot: '#f2c8d4', spotK: 0.7, from: 'down' });
     if (kites) f.push(note('n1', -0.9), note('n2', 0.35));
     return { flats: f, floor: snow ? FL.snow(8) : FL.road(48) };
   }
@@ -318,7 +326,7 @@
   /* what somebody tells: a small picture on two strings, let down over the talk and drawn up again */
   const card = (x, y, w, h, id, draw, z = -5.0) => put(z, [x - 0.2, y - 0.2, w + 0.4, 7], p => { for (const u of [0.25, 0.75]) p.line(open([[x + w * u, y + h], [x + w * u, y + 6.6]]), 0.035, 0.9, 90); p.piece(rect(x - 0.06, y - 0.06, w + 0.12, h + 0.12), { tone: 1, dir: 0, puff: 0.03, edge: 0.06 }); draw(p, x, y, w, h); }, { id, from: 'up', self: 0.3 });
   /* The Metropolis: "a place shut off by a screen", "a buffet along the wall", "an old retired military man drinking tea in a corner" (V.3) */
-  function tavern() {
+  function tavern({ cupA = true } = {}) {
     const f = [];
     f.push(put(-7.4, FULL, p => { paper(p, -13, 0, 26, 12.4, { tone: 0.5, motif: 'diamond', dado: 1.8, step: 1.1 }); window_(p, 2.2, 2.9, 3.8, 5.0, { night: false, panes: [3, 3], drapes: 0.75 }); picture(p, 7.2, 4.8, 1.9, 1.5, 0); }));
     f.push(put(-7.0, [-9.6, 0, 7.4, 8.4], p => { p.piece(rect(-9.2, 0, 6.4, 3.0), { tone: 0.5, dir: 90, puff: 0.12, edge: 0.06 }); p.piece(rect(-9.4, 2.95, 6.8, 0.26), { tone: 1, dir: 0, edge: 0.05 }); for (const y of [4.6, 6.2]) p.piece(rect(-9.2, y, 6.4, 0.18), { tone: 0.9, dir: 0, edge: 0.05 }); p.piece(rect(-9.3, 3.2, 0.2, 4.8), { tone: 0.8, dir: 90, edge: 0.05 }); p.piece(rect(-2.95, 3.2, 0.2, 4.8), { tone: 0.8, dir: 90, edge: 0.05 }); const r = seeded(3); for (const y of [4.78, 6.38]) for (let i = 0; i < 11; i++) bottle(p, -8.8 + i * 0.56, y, 1.0 + r() * 0.3, 0.35 + r() * 0.55); samovar(p, -7.6, 3.2, 0.9); for (let i = 0; i < 5; i++) cup(p, -6.4 + i * 0.6, 3.22); }, { from: 'left' }));
@@ -327,24 +335,9 @@
     }, { from: 'left' }));
     f.push(put(-5.2, [-4.6, 0, 3.4, 6.4], p => { for (let i = 0; i < 3; i++) { const x = -4.2 + i * 0.95, o = i % 2 ? 0.18 : 0; p.piece(poly([[x, 0], [x + 0.93, 0], [x + 0.93, 5.6 + 0.18 - o], [x, 5.6 + o]]), { tone: i % 2 ? 0.6 : 0.92, dir: i % 2 ? 74 : 100, puff: 0.1, edge: 0.06 }); p.line(rect(x + 0.14, 0.5, 0.64, 4.6), 0.05); } }, { from: 'up' }));
     f.push(put(-4.3, [-1.6, 0, 7, 3], p => { chair(p, -0.6, 0, 1.12); chair(p, 4.4, 0, 1.12); }, { from: 'down' }));
-    f.push(put(-2.9, [-0.2, 0, 4.4, 4], p => { table(p, 1.9, 0, 3.0, 2.0, { tone: 1 }); p.piece(blob([[1.35, 2.07, 1], [1.2, 2.45], [1.45, 2.8], [2.0, 2.8], [2.25, 2.45], [2.1, 2.07, 1]]), { tone: 0.95, dir: 0, puff: 0.2, edge: 0.05 }); p.piece(oval(1.72, 2.86, 0.14, 0.08), { tone: 1, edge: 0.04 }); p.line(open([[2.2, 2.4], [2.5, 2.55], [2.58, 2.76]]), 0.09, 1, 0); cup(p, 0.8, 2.07); }, { from: 'down' }));
+    f.push(put(-2.9, [-0.2, 0, 4.4, 4], p => { table(p, 1.9, 0, 3.0, 2.0, { tone: 1 }); p.piece(blob([[1.35, 2.07, 1], [1.2, 2.45], [1.45, 2.8], [2.0, 2.8], [2.25, 2.45], [2.1, 2.07, 1]]), { tone: 0.95, dir: 0, puff: 0.2, edge: 0.05 }); p.piece(oval(1.72, 2.86, 0.14, 0.08), { tone: 1, edge: 0.04 }); p.line(open([[2.2, 2.4], [2.5, 2.55], [2.58, 2.76]]), 0.09, 1, 0); if (cupA) cup(p, 0.8, 2.07); }, { from: 'down' }));
     f.push(put(-2.86, [2.6, 1.9, 1.2, 1.4], p => { p.piece(blob([[2.72, 2.36, 1], [3.42, 2.36, 1], [3.28, 2.1], [2.86, 2.1]]), { tone: 1, dir: 0, puff: 0.12, edge: 0.05 }); p.piece(oval(3.07, 2.36, 0.35, 0.07), { tone: 0.6, dir: 0, edge: 0.04 }); for (const x of [2.95, 3.15]) p.line(open([[x, 2.5], [x + 0.06, 2.7], [x - 0.04, 2.9], [x + 0.05, 3.1]]), 0.035, 0.9, 90); }, { id: 'soup', from: 'down' }));
     f.push(put(-2.85, [2.0, 1.9, 1.2, 0.8], p => { p.piece(blob([[2.32, 2.07, 1], [2.3, 2.36], [2.5, 2.46], [2.7, 2.36], [2.68, 2.07, 1]]), { tone: 1, dir: 0, puff: 0.1, edge: 0.04 }); }, { id: 'jam', self: 0.4, spot: '#c2263a', spotK: 0.95, from: 'down' })); // "And cherry jam? They have it here."
-    /* what he tells: small pictures on strings, each let down over the table and drawn up again */
-    f.push(card(-1.2, 5.6, 2.7, 2.7, 'child', (p, x, y, w, h) => { // "shut her up all night in the cold and frost in a privy"
-      p.piece(rect(x, y, w, h), { tone: 0.12, dir: 0, edge: 0.04 }); p.piece(oval(x + 2.2, y + 2.25, 0.2), { tone: 1, edge: 0.04 }); for (const [a, b] of [[0.3, 2.4], [0.7, 2.0], [1.7, 2.5], [2.45, 1.6]]) p.piece(oval(x + a, y + b, 0.035), { tone: 1 });
-      p.piece(poly([[x, y], [x + w, y], [x + w, y + 0.5], [x + 1.6, y + 0.36], [x, y + 0.55]]), { tone: 1, dir: 2, edge: 0.04 });
-      p.piece(poly([[x + 0.75, y + 0.35], [x + 1.95, y + 0.35], [x + 1.95, y + 1.95], [x + 0.75, y + 2.2]]), { tone: 0.6, dir: 90, puff: 0.06, edge: 0.05 }); p.piece(poly([[x + 0.6, y + 2.15], [x + 2.1, y + 1.85], [x + 2.1, y + 2.02], [x + 0.6, y + 2.34]]), { tone: 1, dir: 0, edge: 0.04 });
-      p.piece(rect(x + 0.98, y + 0.4, 0.74, 1.42), { tone: 0.75, dir: 90, edge: 0.05 }); p.piece(rect(x + 1.12, y + 1.08, 0.46, 0.5), { tone: 0.02, edge: 0.05 }); p.piece(oval(x + 1.35, y + 1.28, 0.15, 0.17), { tone: 1, puff: 0.05, edge: 0.03 }); for (const u of [-0.05, 0.06]) p.cut(oval(x + 1.35 + u, y + 1.3, 0.022), { tone: 0 }); for (const u of [-0.17, 0.17]) p.piece(oval(x + 1.35 + u, y + 1.12, 0.05), { tone: 1, edge: 0.025 }); p.piece(rect(x + 0.94, y + 0.86, 0.82, 0.1), { tone: 1, dir: 0, edge: 0.03 });
-    }));
-    f.push(card(2.6, 5.6, 3.4, 2.7, 'hounds', (p, x, y, w, h) => { // "the hounds overtook him" on the general's hunt
-      p.piece(rect(x, y, w, h), { tone: 0.85, dir: 2, edge: 0.04 }); p.piece(poly([[x, y], [x + w, y], [x + w, y + 0.55], [x + 1.8, y + 0.7], [x, y + 0.5]]), { tone: 0.35, dir: 3, edge: 0.04 });
-      const T = { tone: 0.05, edge: 0.02 }, dog = (a, b, s) => { p.piece(blob([[a - 0.3 * s, b], [a - 0.26 * s, b + 0.18 * s], [a + 0.2 * s, b + 0.2 * s], [a + 0.42 * s, b + 0.34 * s], [a + 0.56 * s, b + 0.22 * s], [a + 0.34 * s, b + 0.12 * s], [a + 0.24 * s, b]]), T); for (const [u, v] of [[-0.24, -0.4], [-0.14, -0.26], [0.18, 0.34], [0.24, 0.46]]) p.line(open([[a + u * s, b + 0.06 * s], [a + v * s, b - 0.2 * s]]), 0.06 * s, 0.05, 0); p.line(open([[a - 0.28 * s, b + 0.14 * s], [a - 0.5 * s, b + 0.32 * s]]), 0.05 * s, 0.05, 0); };
-      dog(x + 1.5, y + 0.95, 0.8); dog(x + 1.95, y + 0.8, 0.8); dog(x + 1.0, y + 0.8, 0.75);
-      const a = x + 2.85, b = y + 0.75; p.piece(oval(a + 0.06, b + 0.78, 0.11, 0.12), T); p.piece(blob([[a - 0.1, b + 0.2], [a - 0.06, b + 0.62], [a + 0.12, b + 0.64], [a + 0.1, b + 0.2]]), { tone: 1, dir: 90, edge: 0.04 }); p.line(open([[a + 0.08, b + 0.56], [a + 0.34, b + 0.6]]), 0.06, 0.05, 0); p.line(open([[a, b + 0.22], [a + 0.2, b + 0.02], [a + 0.1, b - 0.16]]), 0.07, 0.05, 0); p.line(open([[a - 0.02, b + 0.22], [a - 0.2, b + 0.02], [a - 0.38, b + 0.04]]), 0.07, 0.05, 0); // the boy
-      const c = x + 0.55, d = y + 0.85; p.piece(blob([[c - 0.35, d + 0.3], [c - 0.3, d + 0.62], [c + 0.2, d + 0.6], [c + 0.42, d + 0.95], [c + 0.62, d + 0.82], [c + 0.4, d + 0.5], [c + 0.3, d + 0.28]]), T); for (const u of [-0.28, -0.16, 0.18, 0.28]) p.line(open([[c + u, d + 0.36], [c + u + 0.03, d - 0.16]]), 0.07, 0.05, 90); p.piece(blob([[c - 0.14, d + 0.56], [c - 0.12, d + 1.1], [c + 0.1, d + 1.1], [c + 0.1, d + 0.56]]), T); p.piece(oval(c, d + 1.24, 0.12, 0.13), T); p.line(open([[c + 0.04, d + 0.98], [c + 0.5, d + 1.12]]), 0.08, 0.05, 0); // the general, pointing
-    }));
-    f.push(put(-3.4, [0.3, 5.0, 1.8, 7.4], p => { p.line(open([[1.0, 5.75], [1.0, 12.2]]), 0.03, 0.95, 90); p.piece(poly([[0.5, 5.1], [1.62, 5.26], [1.54, 5.82], [0.42, 5.66]]), { tone: 1, dir: 8, edge: 0.05 }); p.line(open([[0.66, 5.3], [1.4, 5.41]]), 0.04); p.line(open([[0.62, 5.5], [1.2, 5.59]]), 0.04); }, { id: 'ticket', self: 0.3, spot: '#ffd98a', spotK: 0.9, from: 'up' }));
     f.push(beamTop(8.9, 0.5));
     return { flats: f, floor: FL.wood(63, 0.55) };
   }
@@ -352,8 +345,8 @@
   function dungeon() {
     const f = [];
     f.push(put(-10.4, [-9.6, 0, 8, 7.4], p => { p.piece(rect(-9.6, 0, 8, 7.4), { tone: 0.12, dir: 0, edge: 0.04 }); const r = seeded(4); for (let i = 0; i < 22; i++) p.piece(oval(-9.2 + r() * 7, 3.4 + r() * 3.6, 0.045), { tone: 1 }); p.piece(poly([[-9.6, 0], [-9.6, 4.6], [-7.6, 4.0], [-7.6, 0]]), { tone: 0.5, dir: 0, edge: 0.06 }); p.piece(poly([[-4.6, 0], [-4.6, 3.4], [-1.6, 4.4], [-1.6, 0]]), { tone: 0.42, dir: 0, edge: 0.06 }); bushAt(p, -5.0, 1.2, seeded(6), 20); }, { from: 'left', self: 0.12 })); // the dark alleys of the town, "fragrant with laurel and lemon"
-    f.push(put(-9.0, [-13, 0, 26, 12.4], p => { const r = seeded(5); for (let i = 0; i < 21; i++) for (let j = 0; j < 18; j++) p.piece(rect(-13 + j * 1.5 + (i % 2) * 0.75, i * 0.6, 1.46, 0.56), { tone: 0.2 + r() * 0.2, dir: (r() - 0.5) * 14, puff: 0.12, edge: 0.05 }); for (let i = 1; i < 21; i += 2) p.piece(rect(-13.75, i * 0.6, 1.46, 0.56), { tone: 0.24 + (i % 5) * 0.03, dir: 3, puff: 0.12, edge: 0.05 }); p.piece(blob([[-1.5, 6.4, 1], [-1.5, 7.9], [-0.9, 8.5], [-0.3, 7.9], [-0.3, 6.4, 1]]), { tone: 0.95, dir: 90, edge: 0.07 }); for (const x of [-1.2, -0.9, -0.6]) p.piece(rect(x - 0.04, 6.4, 0.08, 2.0), { tone: 0.03 }); p.piece(blob([[-7.0, 0, 1], [-7.0, 5.6, 1], [-4.2, 5.6, 1], [-4.2, 0, 1]]), { tone: 0.6, dir: 90, edge: 0.08 }); p.hole(rect(-6.8, -0.2, 2.4, 5.6)); }, { self: 0.1 }));
-    f.push(put(-8.9, [-7.0, 0, 2.8, 5.8], p => { p.piece(rect(-6.84, 0.02, 2.5, 5.44), { tone: 0.46, dir: 90, puff: 0.1, edge: 0.07 }); for (const y of [0.8, 2.6, 4.4]) { p.piece(rect(-6.84, y, 2.5, 0.36), { tone: 0.95, dir: 0, puff: 0.04, edge: 0.05 }); for (const x of [-6.5, -5.9, -5.3, -4.7]) p.piece(oval(x, y + 0.18, 0.09), { tone: 1, puff: 0.06, edge: 0.04 }); } p.line(oval(-4.75, 2.25, 0.16, 0.2), 0.08, 1, 0); }, { id: 'door', hinge: -6.8, from: 'left' })); // the iron door
+    f.push(put(-9.0, [-13, 0, 26, 12.4], p => { const r = seeded(5); for (let i = 0; i < 21; i++) for (let j = 0; j < 18; j++) p.piece(rect(-13 + j * 1.5 + (i % 2) * 0.75, i * 0.6, 1.46, 0.56), { tone: 0.2 + r() * 0.2, dir: (r() - 0.5) * 14, puff: 0.12, edge: 0.05 }); for (let i = 1; i < 21; i += 2) p.piece(rect(-13.75, i * 0.6, 1.46, 0.56), { tone: 0.24 + (i % 5) * 0.03, dir: 3, puff: 0.12, edge: 0.05 }); p.piece(blob([[-1.5, 6.4, 1], [-1.5, 7.9], [-0.9, 8.5], [-0.3, 7.9], [-0.3, 6.4, 1]]), { tone: 0.95, dir: 90, edge: 0.07 }); for (const x of [-1.2, -0.9, -0.6]) p.piece(rect(x - 0.04, 6.4, 0.08, 2.0), { tone: 0.03 }); p.piece(blob([[-7.0, 0, 1], [-7.0, 7.2, 1], [-4.2, 7.2, 1], [-4.2, 0, 1]]), { tone: 0.6, dir: 90, edge: 0.08 }); p.hole(rect(-6.8, -0.2, 2.4, 7.2)); }, { self: 0.1 }));
+    f.push(put(-8.9, [-7.0, 0, 2.8, 7.4], p => { p.piece(rect(-6.84, 0.02, 2.5, 7.04), { tone: 0.46, dir: 90, puff: 0.1, edge: 0.07 }); for (const y of [0.8, 2.6, 4.4, 6.2]) { p.piece(rect(-6.84, y, 2.5, 0.36), { tone: 0.95, dir: 0, puff: 0.04, edge: 0.05 }); for (const x of [-6.5, -5.9, -5.3, -4.7]) p.piece(oval(x, y + 0.18, 0.09), { tone: 1, puff: 0.06, edge: 0.04 }); } p.line(oval(-4.75, 2.25, 0.16, 0.2), 0.08, 1, 0); }, { id: 'door', hinge: -6.8, from: 'left' })); // the iron door
     f.push(put(-6.6, [-10, 0, 17.6, 12.4], p => { // the vault
       p.piece(rect(-10, 0, 17.6, 12.4), { tone: 0.4, dir: 0, edge: 0.05 }); const r = seeded(9); for (let i = 0; i < 21; i++) for (let j = 0; j < 14; j++) if (r() > 0.4) p.line(open([[-10 + j * 1.4 + (i % 2) * 0.7, i * 0.6], [-9.1 + j * 1.4 + (i % 2) * 0.7, i * 0.6]]), 0.05); p.hole(blob([[-7.2, -0.2, 1], [-7.2, 4.4], [-6.2, 7.2], [-3.2, 8.8], [-0.2, 7.2], [0.9, 4.4], [0.9, -0.2, 1]]));
       for (let i = 0; i < 15; i++) { const a = Math.PI * (i + 0.5) / 15, x = -3.15 - Math.cos(a) * 4.45, y = 4.4 + Math.sin(a) * 4.8, X = -3.15 - Math.cos(a) * 5.15, Y = 4.4 + Math.sin(a) * 5.55, d = 0.42; p.piece(poly([[x - Math.sin(a) * d, y - Math.cos(a) * d], [X - Math.sin(a) * d * 1.15, Y - Math.cos(a) * d * 1.15], [X + Math.sin(a) * d * 1.15, Y + Math.cos(a) * d * 1.15], [x + Math.sin(a) * d, y + Math.cos(a) * d]]), { tone: 0.7 + (i % 2) * 0.2, dir: 90 - a * 57, puff: 0.12, edge: 0.06 }); }
@@ -393,6 +386,6 @@
     return { flats: f, floor: FL.road(67) };
   }
 
-  Object.assign(KT.SETS, { portico, ikonwall, refectory, summerhouse, dining, katroom, crossroads, hermits, ditch, stone, liseroom, gardenseat, tavern, dungeon, gate });
+  Object.assign(KT.SETS, { ikonwall, refectory, summerhouse, dining, katroom, crossroads, hermits, ditch, stone, liseroom, gardenseat, tavern, dungeon, gate });
   Object.assign(KT.KIT, { card, bush, bushAt, lattice, dome, armchair, armrest, invalid, samovar, bottle, cup, plate, imp, kite });
 })();

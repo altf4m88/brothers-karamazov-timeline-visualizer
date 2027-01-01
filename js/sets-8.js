@@ -29,7 +29,7 @@
     f.push(put(-3.2, [0.5, 0, 3.6, 1.7], p => { for (const x of [0.8, 3.3]) p.piece(rect(x, 0, 0.24, 1.2), { tone: 0.6, dir: 90, puff: 0.06, edge: 0.05 }); p.piece(rect(0.6, 1.16, 3.2, 0.24), { tone: 0.95, dir: 0, puff: 0.08, edge: 0.05 }); }, { id: 'kobench' }));
     f.push(put(-2.6, [-6.6, 0, 5.4, 2.9], p => { table(p, -4.0, 0, 4.6, 1.62, { tone: 0.6 }); // the picture-book
       p.piece(poly([[-4.75, 1.7], [-3.95, 1.62], [-3.95, 2.42], [-4.78, 2.52]]), { tone: 1, dir: 4, edge: 0.04 }); p.piece(poly([[-3.95, 1.62], [-3.15, 1.7], [-3.12, 2.52], [-3.95, 2.42]]), { tone: 1, dir: -4, edge: 0.04 }); p.cut(oval(-4.36, 2.14, 0.2, 0.16), { tone: 0.3, dir: 45 }); for (const y of [1.88, 2.0, 2.12, 2.26]) p.line(open([[-3.78, y - 0.02], [-3.32, y + 0.03]]), 0.03, 0.1); }, { id: 'kotable' }));
-    f.push(put(-2.5, [-1.2, 0, 2.4, 1.3], p => gun(p, 0, 0.02, 0.95, -1), { id: 'kogun', self: 0.3, spot: BRONZE }));
+    f.push(put(-2.5, [-1.2, 0, 2.4, 1.3], p => gun(p, 0, 0.02, 0.74, -1), { id: 'kogun', self: 0.3, spot: BRONZE, spotK: 0.8 }));
     f.push(frontFloor('kofloor', 23, 0.5));
     return f;
   }
@@ -44,7 +44,7 @@
       tree(p, -1.2, 6.6, { lean: 0.4, r: seeded(3), tone: 0.4 });
     }, { id: 'fefar' }));
     f.push(put(-3.68, [5.0, 0, 2.6, 4.4], p => p.piece(rect(5.0, 0, 2.6, 4.4), { tone: 0.04, dir: 90 }), { id: 'fedark' }));
-    f.push(put(-3.64, [2.6, 0, 10.4, 8.6], p => { // the left end has sunk
+    f.push(put(-3.46, [2.6, 0, 10.4, 8.6], p => { // the left end has sunk
       const Y = (x, y) => y - (9.8 - x) * 0.055;
       p.piece(poly([[3.4, 0], [12.6, 0], [12.6, Y(12.6, 5.1)], [3.4, Y(3.4, 5.1)]]), { tone: 0.42, dir: 0, edge: 0.06 }); for (let i = 1; i < 9; i++) p.line(open([[3.4, Y(3.4, i * 0.6)], [12.6, Y(12.6, i * 0.6)]]), 0.05, 0.06, 0); for (let i = 0; i < 9; i++) p.piece(oval(3.42, Y(3.4, 0.3 + i * 0.6), 0.24, 0.26), { tone: 0.75, dir: 20, puff: 0.08, edge: 0.04 });
       p.piece(poly([[2.9, Y(2.9, 5.0)], [13, Y(13, 5.0)], [12.4, Y(12.4, 7.3)], [4.2, Y(4.2, 7.2)]]), { tone: 0.95, dir: 6, puff: 0.3, edge: 0.06 }); p.piece(blob([[2.8, Y(2.8, 4.9), 1], [2.9, Y(2.9, 5.35)], [7, Y(7, 5.3)], [13, Y(13, 5.3), 1], [13, Y(13, 4.95), 1], [8, Y(8, 4.8)]]), { tone: 1, dir: 0, puff: 0.12, edge: 0.05 }); p.piece(rect(9.6, 6.6, 0.9, 1.6), { tone: 0.6, dir: 0, edge: 0.05 });
@@ -74,7 +74,7 @@
       boards(p, -10.1, 0, 2.6, 4.2, { n: 5, vertical: true, dir: 90, tone: 0.5, r: seeded(4) }); for (const x of [-10.3, -7.7]) p.piece(rect(x, 0, 0.32, 4.9), { tone: 0.8, dir: 90, puff: 0.1, edge: 0.06 }); p.piece(poly([[-10.7, 4.8], [-7.0, 4.8], [-7.5, 5.4], [-10.2, 5.4]]), { tone: 1, dir: 0, puff: 0.12, edge: 0.05 }); p.hole(rect(-9.5, 0, 1.4, 3.8));
     }, { from: 'left', id: 'mkgate' }), put(-6.3, [-10.0, 0, 2.4, 4.2], p => p.piece(rect(-10.0, 0, 2.4, 4.2), { tone: 0.06, dir: 90 }), { id: 'mkgatedark' }));
     f.push(put(-5.2, [-8.2, 0, 10.2, 5.6], p => { // a loaded wagon
-      flip(p, -5.3, () => horse(p, -5.3, 0.06, 1.12, { m: 1, tone: 0.6, bow: true })); p.line(open([[-4.6, 1.6], [-2.6, 1.5]]), 0.14, 0.9, 5);
+      flip(p, -5.3, () => horse(p, -5.3, 0.06, 1.12, { m: 1, tone: 0.6, bow: true, walks: false })); p.line(open([[-4.6, 1.6], [-2.6, 1.5]]), 0.14, 0.9, 5);
       p.piece(blob([[-2.9, 1.35, 1], [-3.1, 2.5, 1], [-1.0, 2.35], [1.3, 2.5, 1], [1.1, 1.3, 1]]), { tone: 0.75, dir: 6, puff: 0.25, edge: 0.07 }); for (let i = 0; i < 8; i++) p.line(open([[-2.7 + i * 0.5, 1.4], [-2.75 + i * 0.52, 2.4]]), 0.06);
       for (const [x, y, w] of [[-2.2, 2.35, 1.4], [-0.9, 2.4, 1.5], [0.4, 2.35, 1.3], [-1.5, 3.2, 1.4], [-0.2, 3.2, 1.3]]) p.piece(blob([[x - w / 2, y], [x - w * 0.4, y + 0.8], [x, y + 1.02], [x + w * 0.4, y + 0.8], [x + w / 2, y]]), { tone: 0.9, dir: 70, puff: 0.35, edge: 0.06 });
       wheel(p, -2.1, 0.88, 0.88); wheel(p, 0.4, 0.88, 0.88);
@@ -138,7 +138,7 @@
       f.push(put(-4.95, [-3.7, 0, 2.6, 3.6], p => armchair(p, -2.3, 0, 1.06, 1, 0.5), { id: 'cpchairM' }));
       f.push(put(-5.0, [-6.0, 0, 1.6, 4.4], p => { chair(p, -5.2, 0, 1.0); }, { id: 'cpchairN' }), put(-5.6, [-4.4, 0, 1.0, 4.2], p => { for (const [x, d] of [[-4.0, 0.24], [-3.7, 0.18]]) { p.line(open([[x, 0], [x - d, 3.5]]), 0.12, 0.9, 88); p.piece(rect(x - d - 0.32, 3.46, 0.64, 0.16), { tone: 1, dir: 0, edge: 0.04 }); p.piece(rect(x - d * 0.6 - 0.18, 2.3, 0.36, 0.1), { tone: 0.9, dir: 0, edge: 0.03 }); } }, { id: 'cpcrutch' })); // "Her crutches stood in the corner close by"
       f.push(put(-3.5, [-1.4, -1.2, 2.8, 2.6], p => { p.piece(blob([[-0.3, 1.0], [0.3, 1.05], [0.95, 0.5], [1.15, -0.4], [0.8, -1.0, 1], [0.1, -0.7], [-0.6, -1.0, 1], [-1.1, -0.3], [-0.85, 0.6]]), { tone: 0.32, dir: 80, puff: 0.35, edge: 0.06 }); const r = seeded(4); for (let i = 0; i < 26; i++) { const x = -0.8 + r() * 1.6, y = -0.7 + r() * 1.5; p.piece(blob([[x - 0.07, y + 0.06], [x + 0.07, y + 0.05], [x, y - 0.16, 1]]), { tone: 0.2 + r() * 0.5, dir: 80, edge: 0.02 }); } }, { id: 'cpcoat' }));
-      f.push(put(-2.7, [-1.2, 0, 2.4, 1.3], p => gun(p, 0, 0.02, 1, -1), { id: 'cpgun', self: 0.3, spot: BRONZE }));
+      f.push(put(-2.7, [-1.2, 0, 2.4, 1.3], p => gun(p, 0, 0.02, 0.78, -1), { id: 'cpgun', self: 0.3, spot: BRONZE, spotK: 0.8 }));
       f.push(put(-2.66, [-3.4, 0, 3.4, 2.4], p => { p.piece(blob([[-0.9, 0.72], [-1.5, 1.2], [-2.0, 0.98], [-3.1, 1.3], [-2.3, 0.78], [-3.2, 0.5], [-2.0, 0.54], [-1.5, 0.3]]), { tone: 1, dir: 0, edge: 0.04 }); }, { id: 'cpflash', self: 1, spot: '#ffc766' }));
       f.push(put(-2.68, [-4.6, 0, 4.4, 3.4], p => { const r = seeded(9), B = [[-1.0, 0.75, 0.34], [-1.5, 1.05, 0.46], [-2.1, 0.85, 0.44], [-2.1, 1.5, 0.56], [-2.8, 1.15, 0.52], [-2.75, 1.9, 0.6], [-3.45, 1.55, 0.5], [-3.4, 2.3, 0.46], [-2.0, 2.15, 0.44]]; for (const [x, y, s] of B) p.piece(oval(x, y, s, s * 0.86), { tone: 1, dir: 20, edge: 0.07 }); for (const [x, y, s] of B) p.piece(oval(x, y, s * 0.94, s * 0.8), { tone: 1, dir: 20 }); for (const [x, y, s] of B) { const a = 0.6 + r() * 1.2, q = u => [x + Math.cos(a + u * 4.4) * s * (0.62 - u * 0.4), y + Math.sin(a + u * 4.4) * s * (0.52 - u * 0.34)]; p.line(open([0, 0.2, 0.4, 0.6, 0.8, 1].map(q)), 0.045, 0.05, 20); } }, { id: 'cpsmoke', self: 0.35 }));
     } else { // "Ilusha's little boots, which the landlady had put tidily side by side"
@@ -154,7 +154,7 @@
     const f = [{ ...skyFlat('grey', { seed: 77 }), z: -4.3, id: 'pssky' }];
     f.push(put(-4.26, [-12, 0, 6.6, 6.6], p => { p.piece(rect(-12, 0, 6.6, 0.5), { tone: 1, dir: 0, edge: 0.03 }); house(p, -11.6, 5.6, 3.0, { cols: 3, rows: 1, stone: true, roof: 1.2, tone: 0.75, r: seeded(27) }); p.piece(poly([[-12, 4.0], [-5.8, 4.0], [-6.3, 4.5], [-11.4, 4.5]]), { tone: 1, dir: 0, edge: 0.05 }); }, { id: 'psyard' }));
     f.push(put(-4.1, [-11, 0, 7, 6.6], p => { // Madame Khokhlakova's carriage at the gate
-      p.piece(blob([[-10.8, 1.5, 1], [-10.8, 4.9], [-10.0, 5.5], [-7.0, 5.5], [-6.2, 4.9], [-6.2, 2.4], [-6.8, 1.5, 1]]), { tone: 0.3, dir: 90, puff: 0.3, edge: 0.07 }); p.piece(rect(-9.1, 1.6, 1.7, 3.5), { tone: 0.42, dir: 90, puff: 0.08, edge: 0.06 }); p.piece(rect(-8.86, 3.2, 1.22, 1.5), { tone: 0.95, dir: 118, edge: 0.05 }); p.piece(rect(-8.7, 0.7, 0.9, 0.12), { tone: 1, dir: 0, edge: 0.04 }); p.line(open([[-8.6, 1.5], [-8.6, 0.76]]), 0.07, 0.9, 90); wheel(p, -6.6, 1.0, 1.0); wheel(p, -10.4, 1.0, 1.0);
+      p.piece(blob([[-10.8, 1.5, 1], [-10.8, 4.9], [-10.0, 5.5], [-7.0, 5.5], [-6.2, 4.9], [-6.2, 2.4], [-6.8, 1.5, 1]]), { tone: 0.3, dir: 90, puff: 0.3, edge: 0.07 }); p.piece(rect(-9.1, 1.6, 1.7, 3.5), { tone: 0.42, dir: 90, puff: 0.08, edge: 0.06 }); p.piece(rect(-8.86, 3.2, 1.22, 1.5), { tone: 0.95, dir: 118, edge: 0.05 }); p.piece(rect(-8.7, 0.7, 0.9, 0.12), { tone: 1, dir: 0, edge: 0.04 }); p.line(open([[-8.6, 1.5], [-8.6, 0.76]]), 0.07, 0.9, 90); wheel(p, -6.6, 1.0, 1.0, true); wheel(p, -10.4, 1.0, 1.0, true);
     }, { id: 'pscoach' }));
     f.push(put(-3.6, FULL, p => { boards(p, -13, 0, 26, 12.4, { n: 24, vertical: true, dir: 90, tone: 0.86, r: seeded(63) }); for (const y of [2.6, 7.2]) p.piece(rect(-13, y, 26, 0.34), { tone: 0.5, dir: 0, puff: 0.12, edge: 0.05 }); wayIn(p, -9.3, 2.3, 5.4); wayIn(p, 5.2, 2.2, 5.1); for (const x of [1.6, 2.5, 3.4]) { p.piece(rect(x, 5.2, 0.14, 0.34), { tone: 1, dir: 90, edge: 0.03 }); } p.piece(rect(1.3, 5.1, 2.6, 0.2), { tone: 0.8, dir: 0, edge: 0.04 }); }, { id: 'pswall' }));
     f.push(dark('psdark', 4.4, 4.0, 6.2, -3.98));

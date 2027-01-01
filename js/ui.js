@@ -5,7 +5,7 @@
   const HUE = { iv: '#3987e5', dm: '#d95926', al: '#199e70', zo: '#c98500', gr: '#d55181', sm: '#2f9a2f', ka: '#9085e9', fy: '#e66767', il: '#bdb5a7' };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const store = { get(k) { try { return JSON.parse(localStorage.getItem('kt:' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('kt:' + k, JSON.stringify(v)); } catch { /* private window: nothing is kept */ } } };
-  const opts = { meet: true, names: true, ...store.get('opts') }; // introductions; names over the puppets
+  const opts = { meet: true, names: true, spare: false, ...store.get('opts') }; // introductions; names over the puppets; passing over the scenes behind the warning
   for (const m of KT.MEET) m.meet = true;
 
   /* ---------- where the book tells it ---------- */
@@ -43,6 +43,7 @@
   const readingOrder = SC.filter(e => e.ref && !e.layer).map(e => ({ e, k: told(e) })).sort((a, b) => later(a.k, b.k) || SC.indexOf(a.e) - SC.indexOf(b.e)).map(x => x.e);
 
   /* ---------- the running order: the scenes, and an introduction before the first scene of each person ---------- */
+  const WARN = KT.WARNING, dire = new Set(KT.PLATES.slice(KT.PLATES.indexOf(WARN.before), KT.PLATES.indexOf(WARN.to))), spared = e => opts.spare && dire.has(e.id); // the scenes that somebody may not want to see
   let RUN = SC, at = 0;
   const index = id => RUN.findIndex(e => e.id === id);
   function build() {
@@ -52,31 +53,31 @@
       const who = m.by ? [m.by] : m.who, f = SC.find(e => !veiled(e) && !m.skip?.includes(e.id) && (m.at ? e.id === m.at : KT.CUES[e.id].cast.some(c => who.includes(KT.whoIs(e.id, c.who)?.id))));
       if (f) { (lead[f.id] ||= []).push(m); KT.CUES[m.id].before = f.id; }
     }
-    RUN = SC.flatMap(e => [...(lead[e.id] || []), e]);
+    RUN = SC.flatMap(e => [...(e.id === WARN.before ? [WARN] : []), ...(lead[e.id] || []), e]);
     at = index(here); if (at < 0) at = index(KT.CUES[here].before);
   }
-  const sceneOf = i => { while (RUN[i].meet) i++; return SC.indexOf(RUN[i]); }; // an introduction belongs to the scene after it
+  const sceneOf = i => { while (RUN[i].meet || RUN[i].warn) i++; return SC.indexOf(RUN[i]); }; // an introduction belongs to the scene after it
   function neighbour(i, d) {
-    for (let j = i + d; j >= 0 && j < RUN.length; j += d) if (!veiled(RUN[j])) return j;
+    for (let j = i + d; j >= 0 && j < RUN.length; j += d) if (!veiled(RUN[j]) && !spared(RUN[j])) return j;
     if (d < 0) return -1;
     const n = readingOrder.find(e => veiled(e) && e !== RUN[i]); return n ? RUN.indexOf(n) : -1; // nothing left to see: the next thing the book will tell
   }
   const firstUnmet = i => { while (i > 0 && RUN[i - 1].meet && !been.has(RUN[i - 1].id)) i--; return i; };
   const short = e => veiled(e) ? cap(chapter(told(e))) : e.title;
-  const thumb = e => `img/${veiled(e) ? 'curtain' : e.id}.webp`;
+  const thumb = e => `img/${veiled(e) || e.warn || spared(e) ? 'curtain' : e.id}.webp`; // whoever skipped a scene does not want its picture either
 
   /* ---------- the two sums of money ---------- */
-  const money = e => KT.MONEY.flatMap(m => { const b = m.beats[e.id]; return b && !(b[1] && !known(m.revealAt)) ? [[m.name, b[0]]] : []; });
+  const money = e => KT.MONEY.flatMap(m => { const b = m.beats[e.id]; return b && b[0] && !(b[1] && !known(m.revealAt)) ? [[m.name, b[0]]] : []; });
 
   /* ---------- the caption and the card ---------- */
-  let stage = null, ahead = 0, seen = 0;
+  let stage = null, dark = false, ahead = 0, seen = 0; // dark: no 3D, everything can only be read
   const cast = e => [...e.chars, ...(e.secret && !secret(e) ? e.secret : [])];
-  const onStage = e => [...new Map(KT.CUES[e.id].cast.map(c => KT.whoIs(e.id, c.who)).filter(w => w && !(secret(e) && e.secret?.includes(w.id))).map(w => [w.name, w])).values()];
+  const onStage = e => { const on = new Map(); for (const c of KT.CUES[e.id].cast) { const w = KT.whoIs(e.id, c.who); if (w && !(secret(e) && e.secret?.includes(w.id)) && !(w.part && on.has(w.name))) on.set(w.name, w); } return [...on.values()]; }; // each name once: the person, and only without them a picture of them
   const says = (t, c) => t ? `<blockquote>${esc(t)}<footer>${esc(c)}</footer></blockquote>` : '', para = t => t ? `<p>${esc(t)}</p>` : '', head = (t, html) => html ? `<h3>${esc(t)}</h3>${html}` : '';
   function where(e) {
     if (!e.ref) return 'A dated event in Dostoevsky’s life, outside the novel.';
     const k = `${chapters(e)}, ${esc(titles(e))}`;
-    return e.meet ? `${k}.` : e.layer === 'emb' ? `A story told inside the novel, in ${k}.` : `${k}. ${e.timing === 'stated' ? 'The text gives the time.' : 'The time is worked out from the order of events.'}`;
+    return e.layer === 'emb' ? `A story told inside the novel, in ${k}.` : `${k}.`;
   }
   function company(e) { // everyone on stage, and those the scene is about who are somewhere else
     const on = onStage(e), off = cast(e).filter(i => !on.some(w => w.id === i)).map(i => ({ id: i, name: CH[i].name, role: 'not on stage' })), rest = KT.CROWD[e.id], all = [...on, ...off];
@@ -85,45 +86,80 @@
   function card(e) {
     const c = KT.CUES[e.id], cash = e.meet ? [] : money(e), out = para(e.reveal) + says(e.rquote, e.rcite);
     $('card').innerHTML = `<button id="close" type="button">Close</button><p class="soft">${esc(when(e))}${e.place ? `<br>${esc(e.place)}` : ''}</p><h2>${esc(e.title)}</h2>${para(e.text)}
-      ${e.meet ? head(e.whose, para(e.why)) + head('The name', para(e.names)) : head('Why', para(e.why)) + head('Who is on stage', company(e))}
+      ${e.meet ? head('The name', para(e.names)) : head('Why', para(e.why)) + head(asked(e).length > 1 ? 'The questions behind it' : 'The question behind it', beside(e)) + head('Who is on stage', company(e))}
       ${says(e.quote, e.cite)}
       ${out ? secret(e) ? `<p class="soft">More about this scene comes out in ${esc(chapter(told(EV[e.revealAt])))}. <button class="link" data-tell="${e.id}" type="button">Tell me now</button></p>` : head('What comes out later', out) : ''}
       ${head('The money', cash.map(([n, t]) => `<p><b>${esc(n)}.</b> ${esc(t)}</p>`).join(''))}
       ${head(e.meet ? 'Where the book explains this' : 'Where it is in the book', `<p>${where(e)}</p>`)}
       ${head(e.ref ? 'Taken from the book' : 'What is known', `<ul>${c.book.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`)}
-      ${head('A note on the text', para(e.note))}
-      ${head('Invented for the stage', para(c.ours))}
-      ${e.ref ? '<p class="soft">Quotations are from Constance Garnett’s 1912 translation.</p>' : ''}`;
+      ${head('A note on the text', para(e.note))}`;
   }
-  function openCard(on) { $('card').hidden = !on; $('read').setAttribute('aria-expanded', on); if (on) { $('card').scrollTop = 0; $('close').focus({ preventScroll: true }); } else if (document.activeElement === document.body || $('card').contains(document.activeElement)) $('read').focus(); }
-  const prepare = () => { if (!stage) return; if (stage.busy) return ahead = setTimeout(prepare, 400); const n = neighbour(at, 1); if (n >= 0 && !veiled(RUN[n])) stage.warm(RUN[n].id); }; // the next set waits in the wings
+
+  /* ---------- Ivan and Zosima: ten questions, and what each of them says ---------- */
+  const SIDE = { iv: 'Ivan', zo: 'Zosima', al: 'Alyosha' }, about = l => l[0].split(' ');
+  const asked = e => KT.SIDES.filter(q => Object.keys(SIDE).some(k => about(q[k]).includes(e.id))); // the questions a scene is about
+  const beside = e => asked(e).map(q => `<p><i>${esc(q.q)}</i> <button class="link" data-room="${q.id}" type="button">Three answers</button></p>`).join(''); // on the card only the question: what they say to it stands once, in the room
+  const triptych = q => `<section id="q-${q.id}"><h3>${esc(q.q)}</h3><ol>${Object.keys(SIDE).map(k => { const e = EV[about(q[k])[0]]; return `<li><button type="button" data-go="${e.id}"${e === RUN[at] ? ' aria-current="true"' : ''}><img src="${thumb(e)}" alt="" width="480" height="300" loading="lazy" decoding="async"><i style="--c:${HUE[k]}">${SIDE[k]}</i><b>${esc(short(e))}</b><span>${esc(veiled(e) ? 'Not read yet' : q[k][1])}</span></button></li>`; }).join('')}</ol></section>`;
+  const debate = () => { $('pairs').innerHTML = KT.SIDES.map(triptych).join(''); };
+
+  let stopped = false; // by the card: nothing is missed while it is being read
+  function openCard(on) { if (on === $('card').hidden && stage) { if (on) { stopped = !stage.state.held && !stage.done; if (stopped) stage.hold(true); } else if (stopped) { stopped = false; if (stage.state.held) stage.hold(false); } } $('card').hidden = !on; $('read').setAttribute('aria-expanded', on); drive(); if (on) { $('card').scrollTop = 0; $('close').focus({ preventScroll: true }); } else if (document.activeElement === document.body || $('card').contains(document.activeElement)) $('read').focus(); }
+  const prepare = () => { if (!stage) return; if (stage.busy) return ahead = setTimeout(prepare, 400); let n = neighbour(at, 1); if (RUN[n]?.warn) n = neighbour(n, 1); if (n >= 0 && !veiled(RUN[n])) stage.warm(RUN[n].id); }; // the next set waits in the wings
   const REVEALS = new Set([...KT.EVENTS.map(e => e.revealAt), ...KT.MONEY.map(m => m.revealAt), ...KT.CHARS.map(c => c.end)]);
-  function watched() { const id = RUN[at].id; if (been.has(id) || veiled(RUN[at]) || !$('bill').hidden) return; been.add(id); store.set('been', [...been]); if (REVEALS.has(id)) strip(); }
+  function watched() { const id = RUN[at].id; if (been.has(id) || RUN[at].warn || veiled(RUN[at]) || !$('bill').hidden) return; been.add(id); store.set('been', [...been]); if (REVEALS.has(id)) strip(); }
+
+  /* ---------- the text, step by step: it follows the scene, or the scene follows it ---------- */
+  let steps = [], shown = -1, veil = false;
+  function lay(e, hid) { // all steps lie on top of one another, so that the caption is as high as the longest of them and nothing jumps
+    veil = hid || !!e.warn; steps = hid ? [{ text: 'You have not read this far, so the scene stays covered.' }] : e.warn ? [{ text: e.line }] : KT.steps(e.id); shown = -1;
+    $('line').innerHTML = steps.map(s => `<span>${esc(s.text)}</span>`).join('');
+    $('steps').innerHTML = steps.map((s, k) => `<button type="button" data-step="${k}" aria-label="Step ${k + 1} of ${steps.length}">${k + 1}</button>`).join(''); $('steps').hidden = steps.length < 2 || dark;
+    tell(0); drive();
+  }
+  function tell(k) { // shows step k
+    if (k === shown || !steps[k]) return; shown = k;
+    [...$('line').children].forEach((s, j) => s.classList.toggle('on', j === k)); $('said').textContent = steps[k].text;
+    [...$('steps').children].forEach((b, j) => { b.classList.toggle('been', j < k); if (j === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    const t = $('steps'), b = t.children[k]; if (b) t.scrollLeft = b.offsetLeft - (t.clientWidth - b.offsetWidth) / 2; sides(); // where the row is longer than the screen
+  }
+  const sides = () => { const t = $('steps'); t.classList.toggle('back', t.scrollLeft > 4); t.classList.toggle('on', t.scrollLeft < t.scrollWidth - t.clientWidth - 4); }; // the row fades out where it goes on
+  const step = k => { if (!stage || veil || k < 0 || k >= steps.length) return; stage.step(k); tell(k); drive(); };
+  function drive() { // the button, and how long it is until the next step
+    if (!stage) return; const s = stage.state, p = steps[shown], over = stage.done, w = !$('bill').hidden ? 'Play it' : over ? 'Play it again' : !s.held ? 'Pause' : stage.still ? 'Play it' : 'Play on';
+    if ($('again').textContent !== w) $('again').textContent = w; if (veil || !p || s.id !== RUN[at].id) return;
+    const gone = over ? 1 : ((s.time - p.at) / p.rate + (s.time > p.stop + 0.13 ? p.wait : Math.max(0, Math.min(p.wait, s.read - (p.stop - p.at) / p.rate)))) / p.total; $('steps').children[shown]?.style.setProperty('--p', Math.max(0, Math.min(1, stage.still && s.held ? 1 : gone)).toFixed(3));
+  }
 
   function go(i, o = {}) {
     if (i < 0 || i >= RUN.length) return;
-    at = i; seen = performance.now(); const e = RUN[i], hid = veiled(e), a = neighbour(i, -1), b = neighbour(i, 1);
+    at = i; seen = performance.now(); const e = RUN[i], hid = veiled(e), down = hid || !!e.warn; // down: the curtain
+    if (spared(e)) keep('spare', false); // whoever opens one of them wants to see them after all
+    const a = neighbour(i, -1), b = neighbour(i, 1);
     $('when').textContent = hid ? 'Behind the curtain' : when(e); $('title').textContent = hid ? cap(chapter(told(e))) : e.title;
-    $('line').textContent = hid ? 'You have not read this far, so the scene stays covered.' : e.line; $('line').parentElement.scrollTop = 0;
-    $('acts').hidden = hid; $('gate').hidden = !hid; $('skip').hidden = !e.meet; $('names').hidden = !!e.meet || !onStage(e).length;
-    $('read').textContent = e.meet ? `More about ${e.at ? 'this' : e.who.length > 1 ? 'them' : KT.PEOPLE[e.who[0]].name}` : 'What happens and why';
-    $('stage').setAttribute('aria-label', hid ? 'The stage, with the curtain down' : `On stage: ${onStage(e).map(w => w.name).join(', ') || KT.CROWD[e.id] || 'nobody'}`);
+    $('line').parentElement.scrollTop = 0; stopped = false;
+    $('acts').hidden = down; $('gate').hidden = !hid; $('notice').hidden = !down || hid; $('skip').hidden = !e.meet; $('names').hidden = !!e.meet || down || !onStage(e).length;
+    $('read').innerHTML = `More<span> about ${e.meet ? e.at ? 'this' : e.who.length > 1 ? 'them' : esc(KT.PEOPLE[e.who[0]].name) : 'this scene'}</span>`;
+    $('stage').setAttribute('aria-label', down ? 'The stage, with the curtain down' : `On stage: ${onStage(e).map(w => w.name).join(', ') || KT.CROWD[e.id] || 'nobody'}`);
     for (const [id, j, w] of [['prev', a, 'Previous'], ['next', b, 'Next']]) { $(id).disabled = j < 0; $(id).innerHTML = j < 0 ? '' : `<small>${w}</small>${esc(short(RUN[j]))}`; $(id).dataset.to = j; }
-    if (hid) { openCard(false); $('card').innerHTML = ''; } else card(e);
+    if (down) { openCard(false); $('card').innerHTML = ''; } else card(e);
     mark();
+    const shut = !stage || stage.covered; // nobody sees how the set is put up
     if (stage) {
-      if (hid) stage.curtain(true); else { const was = stage.covered; stage.show(e.id, o); if ($('bill').hidden) { if (was) KT.Sound.curtain(); stage.curtain(false); } }
+      if (down) { if (!shut) KT.Sound.curtain(true); stage.curtain(true); if (!stage.state.id) stage.show(RUN[Math.max(0, a)].id); } else { // the stage is never empty: whoever comes by a link has the scene before it behind the curtain
+        stage.show(e.id, o); if ($('bill').hidden) { if (shut) KT.Sound.curtain(); stage.curtain(false); } }
     }
-    KT.Sound.scene(hid ? null : e.id, !$('bill').hidden);
+    lay(e, hid); if (stage && !down) tell(stage.state.step); if (e.warn && !hid) { $('said').textContent = e.line; $('w-say').focus({ preventScroll: true }); } // so that no stray space bar runs past it
+    KT.Sound.scene(down ? null : e.id, shut || !$('bill').hidden ? 'shut' : stage.still ? 'still' : '');
     clearTimeout(ahead); ahead = setTimeout(prepare, 1500);
-    if (!hid && !o.quiet) store.set('last', e.id);
+    if (!down && !o.quiet) store.set('last', e.id);
     watched();
     try { history.replaceState(null, '', '#' + e.id); } catch { /* sandboxed */ }
   }
   const visit = i => { raise(); go(i); }; // anything a person presses also lifts the curtain
   const turn = d => { const j = neighbour(at, d); if (j >= 0) { tour(false); visit(j); } };
+  const keep = (k, on) => { opts[k] = on; store.set('opts', opts); };
   function set(k, on) { // the two switches: introductions, names
-    opts[k] = on; store.set('opts', opts); label();
+    keep(k, on); label();
     if (k !== 'meet') return;
     const was = RUN[at]; build(); go(at, was === RUN[at] ? { instant: true, quiet: true } : {});
   }
@@ -144,8 +180,9 @@
       s += `<path d="M${(x(p.from) - cw / 2).toFixed(1)} ${y}H${(x(p.to) + cw / 2).toFixed(1)}" stroke="${HUE[c.id]}" stroke-width="1" opacity=".5"/><path d="${SC.map((e, i) => !veiled(e) && cast(e).includes(c.id) ? `M${(x(i) - cw / 2 + (phone ? 0.3 : 1.5)).toFixed(1)} ${y}h${Math.max(1.6, cw - (phone ? 0.6 : 3)).toFixed(1)}` : '').join('')}" stroke="${HUE[c.id]}" stroke-width="${phone ? 2.4 : 3}"/>`;
     });
     if (place) s += SC.map((e, i) => veiled(e) ? `<path d="M${x(i).toFixed(1)} 2v${H - 6}" stroke="#3b362d" stroke-width="${Math.max(1, cw - 2).toFixed(1)}"/>` : '').join('');
-    const names = w < 1180 ? '' : KT.ERAS.map((r, k) => { const l = eraIndex.indexOf(k), z = eraIndex.lastIndexOf(k); return `<span style="left:${(x(l) - cw / 2).toFixed(1)}px;width:${((z - l + 1) * cw + gap).toFixed(1)}px" data-era="${r.id}">${esc(r.short === 'Author' ? 'Dostoevsky' : r.short)}</span>`; }).join('');
+    const names = w < 1180 ? '' : KT.ERAS.map((r, k) => { const l = eraIndex.indexOf(k), z = eraIndex.lastIndexOf(k); return `<span style="left:${(x(l) - cw / 2).toFixed(1)}px;width:${((z - l + 1) * cw + gap - 6).toFixed(1)}px" data-era="${r.id}">${esc(r.short === 'Author' && cw > 14 ? 'Dostoevsky' : r.short)}</span>`; }).join('');
     $('strip').innerHTML = `<svg width="${w}" height="${H}" aria-hidden="true">${s}</svg><i id="here" style="height:${H + 4}px"></i>${names ? `<div class="eras" aria-hidden="true">${names}</div>` : ''}`;
+    for (const s of $('strip').querySelectorAll('.eras span')) s.hidden = s.scrollWidth > s.clientWidth; // a name that has no room would run into the next one
     strip.x = x; strip.cw = cw; mark();
   }
   function mark() {
@@ -218,7 +255,7 @@
   $('gold').onchange = drawChart;
 
   /* ---------- the wall of scenes ---------- */
-  const hay = e => (veiled(e) ? chapter(told(e)) : [e.title, e.text, e.line, e.place, when(e), e.ref && `${chapters(e)} ${titles(e)}`, KT.CROWD[e.id], ...onStage(e).map(w => `${w.name} ${KT.PEOPLE[w.id].full || ''}`)].join(' ')).toLowerCase();
+  const hay = e => (veiled(e) ? chapter(told(e)) : e.warn ? [e.title, ...e.say, e.line].join(' ') : [e.title, e.text, e.line, ...KT.said(e.id), e.place, when(e), e.ref && `${chapters(e)} ${titles(e)}`, KT.CROWD[e.id], ...onStage(e).map(w => `${w.name} ${KT.PEOPLE[w.id].full || ''}`)].join(' ')).toLowerCase();
   function wall() {
     const q = $('find').value.trim().toLowerCase().split(/\s+/).filter(Boolean), hit = RUN.filter(e => { const h = hay(e); return q.every(w => h.includes(w)); });
     $('found').textContent = q.length ? `${hit.length} found` : '';
@@ -228,15 +265,16 @@
 
   /* ---------- the rooms off the stage ---------- */
   let held = false;
-  function room(id) {
+  function room(id, row) {
     tour(false); openCard(false); $('tip').hidden = true; held = !!KT.paused; KT.paused = true; $(id).showModal();
     if (id === 'scenes') { wall(); $('rows').querySelector('[aria-current]')?.scrollIntoView({ block: 'center' }); }
     if (id === 'threads') { chart.sel = sceneOf(at); drawChart(); const p = $('plot'); p.scrollLeft = chart.x(chart.sel) - p.clientWidth / 2; }
     if (id === 'people') { KT.people(); $('people').scrollTop = 0; }
+    if (id === 'debate') { debate(); $('debate').scrollTop = 0; if (row) $('q-' + row).scrollIntoView(); }
   }
   const enter = id => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); const i = index(id); if (i >= 0) visit(i); };
   for (const d of document.querySelectorAll('dialog')) { d.addEventListener('close', () => { KT.paused = held; }); d.addEventListener('click', ev => { const b = ev.target.closest('[data-go]'); if (b) enter(b.dataset.go); else if (ev.target.closest('[data-shut]')) d.close(); }); }
-  for (const id of ['scenes', 'people', 'threads']) $('b-' + id).onclick = () => room(id);
+  for (const id of ['scenes', 'people', 'threads', 'debate']) $('b-' + id).onclick = () => room(id);
   $('o-names').onchange = ev => set('names', ev.target.checked); $('o-meet').onchange = ev => { set('meet', ev.target.checked); KT.people(); };
 
   /* ---------- how far the reader has got ---------- */
@@ -250,15 +288,19 @@
   $('g-peek').onclick = () => { peeked.add(RUN[at].id); build(); strip(); go(firstUnmet(at)); };
 
   /* ---------- the tour ---------- */
-  let touring = false, rested = 0;
-  function tour(on) { if (on === touring) return; touring = on; rested = 0; seen = performance.now(); $('b-tour').setAttribute('aria-pressed', on); $('b-tour').textContent = on ? 'Stop tour' : 'Tour'; }
+  let touring = false;
+  function tour(on) { if (on === touring) return; touring = on; seen = performance.now(); $('b-tour').setAttribute('aria-pressed', on); $('b-tour').textContent = on ? 'Stop tour' : 'Tour'; }
   $('b-tour').onclick = () => { if (touring) return tour(false); raise(); openCard(false); if (at === RUN.length - 1 || veiled(RUN[at])) go(at === RUN.length - 1 ? 0 : RUN.findIndex(e => !veiled(e))); else if (stage?.done) stage.replay(); tour(true); };
   setInterval(() => {
-    if (stage && !stage.covered) KT.Sound.tick(stage.state.run);
-    if (!touring || document.hidden || KT.paused && stage) return;
-    const words = RUN[at].line.split(' ').length, t = performance.now(); if (stage && !stage.done) { rested = 0; return; } rested ||= t;
-    if (t - rested < 1900 || t - seen < 1800 + words * 270) return; // long enough to read the caption
-    const n = neighbour(at, 1); if (n < 0 || veiled(RUN[n])) return tour(false); rested = 0; go(n);
+    if (stage && !stage.covered) KT.Sound.tick(stage.state.run); KT.Sound.hush(!!stage && stage.state.held && !stage.still && !veil);
+    if (stage && !veil && stage.state.id === RUN[at].id) tell(stage.state.step); drive();
+    if (!touring || document.hidden || KT.paused && stage || !$('card').hidden || RUN[at].warn) return; // the tour waits for whoever reads the card, and for an answer to the warning
+    if (!stage) { if (performance.now() - seen < 1000 * steps.reduce((n, p) => n + p.read, 2)) return; } // long enough to read all of it
+    else { // or the last step
+      const s = stage.state, ready = !stage.busy && s.read > steps[shown].read + 1.4;
+      if (stage.still && s.held) { if (!ready) return; if (shown < steps.length - 1) return step(shown + 1); } else if (!stage.done || !ready) return;
+    }
+    const n = neighbour(at, 1); if (n < 0 || veiled(RUN[n])) return tour(false); go(n);
   }, 80);
 
   /* ---------- sound ---------- */
@@ -266,21 +308,32 @@
   $('b-sound').onclick = () => { const on = KT.Sound.toggle(); $('b-sound').setAttribute('aria-pressed', on); $('b-sound').textContent = on ? 'Sound on' : 'Sound'; };
 
   /* ---------- the curtain ---------- */
-  function raise() { if ($('bill').hidden) return; $('bill').hidden = true; $('bill').inert = true; document.body.classList.remove('waiting'); store.set('last', RUN[at].id); if (!veiled(RUN[at])) { KT.Sound.curtain(); stage?.curtain(false); } }
+  function raise() { if ($('bill').hidden) return; $('bill').hidden = true; $('bill').inert = true; document.body.classList.remove('waiting'); if (RUN[at].warn) return; store.set('last', RUN[at].id); if (!veiled(RUN[at])) { KT.Sound.curtain(); stage?.curtain(false); } }
   $('raise').onclick = () => { raise(); go(at); $('next').focus({ preventScroll: true }); };
+  const lift = () => !$('bill').hidden && ($('raise').click(), true); // before the curtain is up, everything that would play the scene raises it
   $('begin').onclick = () => { go(0); raise(); watched(); $('next').focus({ preventScroll: true }); };
 
+  /* ---------- the warning ---------- */
+  $('w-say').innerHTML = WARN.say.map(esc).join('<br>'); $('w-skip').textContent = `Skip to “${EV[WARN.to].title}”`;
+  for (const [id, spare] of [['w-show', false], ['w-skip', true]]) $(id).onclick = () => { keep('spare', spare); go(neighbour(at, 1)); $('next').focus({ preventScroll: true }); }; // a tour goes on from there
+
   $('prev').onclick = $('next').onclick = ev => { const j = +ev.currentTarget.dataset.to; if (j >= 0) { tour(false); visit(j); } };
-  $('again').onclick = () => stage?.replay();
-  $('read').onclick = () => { tour(false); openCard($('card').hidden); };
+  $('again').onclick = () => { if (!stage || lift()) return; stopped = false; if (stage.done) return step(0); stage.hold(!stage.state.held); drive(); };
+  $('steps').onclick = ev => { const k = ev.target.dataset.step; if (k) { lift(); step(+k); } }; $('steps').onscroll = sides;
+  $('line').onclick = () => { if (matchMedia('(hover: none)').matches && !lift()) step(shown + 1); }; // on a touch screen: a tap on the text
+  $('read').onclick = () => openCard($('card').hidden);
   $('names').onclick = () => set('names', !opts.names);
   $('skip').onclick = () => { tour(false); openCard(false); set('meet', false); $('next').focus({ preventScroll: true }); };
-  $('card').onclick = ev => { if (ev.target.id === 'close') openCard(false); if (ev.target.dataset.tell) { peeked.add(ev.target.dataset.tell + '!'); card(RUN[at]); strip(); $('close').focus({ preventScroll: true }); } };
+  $('card').onclick = ev => { if (ev.target.id === 'close') openCard(false); if (ev.target.dataset.go) { openCard(false); tour(false); visit(index(ev.target.dataset.go)); } if (ev.target.dataset.room) room('debate', ev.target.dataset.room); if (ev.target.dataset.tell) { peeked.add(ev.target.dataset.tell + '!'); card(RUN[at]); strip(); $('close').focus({ preventScroll: true }); } };
+  let tabbed = false; addEventListener('pointerdown', () => { tabbed = false; }, true); // has somebody come to this button with the Tab key?
   addEventListener('keydown', ev => {
+    if (ev.key === 'Tab') tabbed = true;
     if (document.querySelector('dialog[open]')) return;
     if (ev.key === 'Escape' && !$('card').hidden) return openCard(false);
     if (ev.metaKey || ev.ctrlKey || ev.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName)) return;
-    if (ev.key === 'ArrowRight') turn(1); else if (ev.key === 'ArrowLeft') turn(-1); else if (ev.key === 'Home') { ev.preventDefault(); tour(false); visit(0); } else if (ev.key === 'End') { ev.preventDefault(); tour(false); visit(RUN.length - 1); }
+    if (ev.key === ' ' && !(tabbed && ev.target.closest('button')) && !ev.target.closest('#card') && stage && !veil) { ev.preventDefault(); ev.target.blur?.(); $('again').click(); } // a button that was only clicked does not keep the space bar
+    else if (/^Arrow(Up|Down)$/.test(ev.key) && !ev.target.closest('#card')) { ev.preventDefault(); if (!lift()) step(shown + (ev.key === 'ArrowDown' ? 1 : -1)); }
+    else if (ev.key === 'ArrowRight') turn(1); else if (ev.key === 'ArrowLeft') turn(-1); else if (ev.key === 'Home') { ev.preventDefault(); tour(false); visit(0); } else if (ev.key === 'End') { ev.preventDefault(); tour(false); visit(RUN.length - 1); }
   });
   addEventListener('hashchange', () => { const i = index(location.hash.slice(1)); if (i >= 0 && i !== at) { tour(false); visit(i); } });
   let sized = 0; new ResizeObserver(() => { cancelAnimationFrame(sized); sized = requestAnimationFrame(() => { strip(); if ($('threads').open) drawChart(); }); }).observe($('strip'));
@@ -294,8 +347,8 @@
     document.body.classList.add('waiting');
   } else $('bill').hidden = true;
   go(at, { quiet: true });
-  import('three').then(THREE => {
+  import('../lib/three-0.160.0.module.min.js').then(THREE => {
     stage = KT.boot(THREE, $('stage')); KT.stage = stage; $('wait').hidden = true; stage.curtain(true, true); go(at, { quiet: true });
-  }).catch(err => { console.error(err); $('bill').hidden = true; document.body.classList.remove('waiting'); $('wait').hidden = false; $('wait').textContent = 'The stage could not open: this browser did not allow 3D graphics. The scenes can still be read below.'; });
-  KT.ui = { $, esc, HUE, EV, SC, opts, store, been, known, veiled, go, visit, enter, index, setPlace, set, when, neighbour, get RUN() { return RUN; }, get at() { return at; }, get place() { return place; }, get touring() { return touring; } };
+  }).catch(err => { console.error(err); $('bill').hidden = true; document.body.classList.remove('waiting'); $('wait').hidden = false; $('wait').textContent = 'The stage could not open: this browser did not allow 3D graphics. The scenes can still be read below.'; dark = true; $('line').classList.add('all'); $('line').removeAttribute('aria-hidden'); $('said').hidden = $('again').hidden = true; lay(RUN[at], veiled(RUN[at])); });
+  KT.ui = { $, esc, HUE, EV, SC, opts, store, been, known, veiled, go, visit, enter, index, setPlace, set, when, neighbour, get RUN() { return RUN; }, get at() { return at; }, get place() { return place; }, get touring() { return touring; }, step, get steps() { return steps; }, get told() { return shown; } };
 })();
