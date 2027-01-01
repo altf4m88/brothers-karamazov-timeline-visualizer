@@ -22,7 +22,35 @@ There is no build step. Serve the folder and open it:
 python3 -m http.server 8000
 ```
 
-Three.js and the typeface load from a CDN, so it needs a connection.
+Everything it needs is in the folder, Three.js and the typeface included, so it also runs without a connection.
+
+## Putting it on Google Cloud Run
+
+The `Dockerfile` packs the page together with a small web server (nginx, without root rights). There are no keys, no database and no settings. With the [gcloud command line](https://docs.cloud.google.com/sdk/docs/install), or in [Cloud Shell](https://shell.cloud.google.com), in this folder:
+
+```bash
+gcloud run deploy karamazov --source . --no-invoker-iam-check --concurrency 1000 --max 3
+```
+
+It asks for a region and whether it may switch on the services it needs, builds the container and prints the address of the page. The same command puts a new version online. Run it again now and then even if the page has not changed: the web server gets its security fixes only when the container is built.
+
+- `--no-invoker-iam-check` opens the page to everybody. Otherwise only people with rights in your Google Cloud project can see it.
+- `--concurrency 1000`: the first visit asks for about 70 files at once, and Cloud Run normally allows an instance only 80 requests at a time. This server can take many more.
+- `--max 3`: at most three instances run at the same time, which limits what they can cost. Traffic is not limited by it. A first visit sends about 1.2 MB, and up to 10 MB with every picture and the sound.
+
+If the build stops because rights are missing, the account that builds needs the role Cloud Run Builder: [how to grant it](https://docs.cloud.google.com/run/docs/deploying-source-code). Cloud Run can also [build every push to GitHub by itself](https://docs.cloud.google.com/run/docs/continuous-deployment).
+
+To try the same container on your own computer, with Docker, and then open http://localhost:8080:
+
+```bash
+docker build -t karamazov . && docker run --rm -p 8080:8080 karamazov
+```
+
+Keep in mind when you change the page:
+
+- A new folder has to be added to the `Dockerfile`, or it is missing online.
+- The browser may not load anything from other servers. To allow an exception, change `Content-Security-Policy` in `nginx.conf.template`.
+- Browsers keep the files in `lib/` and `img/` for a day without asking. So give a new version of Three.js a new file name.
 
 ## Where things are
 
@@ -42,6 +70,8 @@ Three.js and the typeface load from a CDN, so it needs a connection.
 | `snd/` | The recordings of paper, card, fire and rain and of a few sharp noises, and [where they come from](snd/SOURCES.md) |
 | `js/ui.js` | The captions, chart, search, debate, bookmark and tour |
 | `js/names.js` | The names over the puppets and the People room |
-| `img/` | The small pictures and portraits, rendered from the stage |
+| `img/` | The small pictures and portraits, rendered from the stage, and the icon for the browser tab |
+| `lib/` | What others have made: [Three.js](https://threejs.org) 0.160.0 (MIT licence) and the typeface [Old Standard](https://fonts.google.com/specimen/Old+Standard+TT) (SIL Open Font License), each with its licence |
+| `Dockerfile`, `nginx.conf.template`, `.dockerignore` | The container for Cloud Run: what goes into it, and how the files are sent |
 
 Quotations are from Constance Garnett's 1912 translation.

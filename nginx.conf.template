@@ -1,0 +1,48 @@
+# The web server in the container. ${PORT} is filled in when it starts (see Dockerfile).
+daemon off;
+worker_processes auto;
+error_log stderr warn;
+pid /tmp/nginx.pid;
+
+events { worker_connections 2048; }
+
+http {
+  include /etc/nginx/mime.types;
+  default_type application/octet-stream;
+  charset utf-8;
+  sendfile on;
+  server_tokens off;
+
+  # Cloud Run keeps a log of all requests itself
+  access_log off;
+  log_not_found off;
+
+  # without root rights, /tmp is the only place to write to
+  client_body_temp_path /tmp/body;
+  proxy_temp_path /tmp/proxy;
+  fastcgi_temp_path /tmp/fastcgi;
+  uwsgi_temp_path /tmp/uwsgi;
+  scgi_temp_path /tmp/scgi;
+
+  # Page, scripts and recordings only work together, and they keep their names when they change. So the browser keeps
+  # them, but asks every time whether they are still the same (no-cache). Pictures, library and typeface may be a day old.
+  map $uri $keep {
+    default no-cache;
+    ~^/(img|lib)/ max-age=86400;
+  }
+
+  server {
+    listen ${PORT};
+    root /site;
+    absolute_redirect off;
+
+    # send the files that the Dockerfile has compressed
+    gzip_static on;
+    gzip_vary on;
+
+    add_header Cache-Control $keep;
+    add_header X-Content-Type-Options nosniff;
+    # The page needs nothing from other servers, and the browser holds it to that. To load something from elsewhere, allow it here.
+    add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'";
+  }
+}
